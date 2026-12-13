@@ -1,0 +1,19 @@
+== PG(2,9), subgroup of order 7
+difference set [0, 1, 3, 9, 27, 49, 56, 61, 77, 81] orbit matrix OK: A A^T = A^T A = 9I + 7J
+enumA solutions read: 149
+real orbit matrix found among them: True
+== PG(2,9), subgroup of order 13
+difference set [0, 1, 3, 9, 27, 49, 56, 61, 77, 81] orbit matrix OK: A A^T = A^T A = 9I + 13J
+enumA solutions read: 16
+real orbit matrix found among them: True
+== PG(2,7), subgroup of order 19
+difference set [0, 1, 3, 13, 32, 36, 43, 52] orbit matrix OK: A A^T = A^T A = 7I + 19J
+enumA solutions read: 1
+real orbit matrix found among them: True
+== PG(2,11), subgroup of order 19
+difference set [0, 1, 3, 12, 20, 34, 38, 81, 88, 94, 104, 109] orbit matrix OK: A A^T = A^T A = 11I + 19J
+enumA solutions read: 6
+real orbit matrix found among them: True
+== PG(2,9)/Z13: enumA vs isoA classes
+enumA classes 5 isoA classes 5 equal True
+real matrix class in isoA list: True

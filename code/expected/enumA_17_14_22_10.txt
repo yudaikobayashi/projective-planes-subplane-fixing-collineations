@@ -1,0 +1,15 @@
+level 0 nodes 1
+level 1 nodes 3
+level 2 nodes 49
+level 3 nodes 896
+level 4 nodes 6629
+level 5 nodes 11363
+level 6 nodes 4420
+level 7 nodes 1200
+level 8 nodes 664
+level 9 nodes 417
+level 10 nodes 322
+level 11 nodes 225
+level 12 nodes 124
+level 13 nodes 37
+solutions 0

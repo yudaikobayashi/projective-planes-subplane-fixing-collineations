@@ -1,0 +1,18 @@
+row table 532 types [(4, 1, 1, 1, 1, 1, 1), (3, 3, 1, 1, 1, 1), (3, 2, 2, 2, 1)]
+level 1: 3 classes
+level 2: 12 classes
+  level 3: parent 10/12, 17 classes
+level 3: 19 classes
+  level 4: parent 10/19, 13 classes
+level 4: 20 classes
+  level 5: parent 10/20, 12 classes
+level 5: 17 classes
+  level 6: parent 10/17, 7 classes
+level 6: 10 classes
+level 7: 5 classes
+full matrices (up to row/column permutations): 5
+4111111 1411111 1141111 1114111 1111411 1111141 1111114
+4111111 1411111 1141111 1114111 1111330 1111303 1111033
+4111111 1331110 1301113 1031113 1113301 1113031 1110331
+4111111 1322200 1230022 1203022 1200322 1022230 1022203
+3311110 2032201 0223021 0220321 2002231 2120023 1202203

@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, finite projective plane, collineation, Lean 4 formalization}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Collineations of prime order $n-m$ fixing a subplane of order $m$\\ in projective planes of order $(m+2)^2+1$}
+\author{Yudai Kobayashi}
+\newcommand{\repourl}{https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations}
+\date{December 2026\\[4pt]\small Not peer reviewed. \url{\repourl}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m\ge3$ be odd, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only). The hypothesis $m\ge3$ is needed, and on the nearby curve $n=(m+1)(m+3)$ the orbit matrix exists, so the method does not extend to all $(n,m,p)$.
+\end{abstract}
+
+\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, 2026, \url{\repourl} (not peer reviewed).
+
+\section{Introduction}
+
+A \emph{projective plane of order $n$} has $n^2+n+1$ points and as many lines, $n+1$ points on each line and $n+1$ lines through each point, any two points on exactly one line and any two lines through exactly one point; a \emph{subplane} of order $m$ is a subset of points and lines that is itself a projective plane of order $m$. A \emph{collineation} is a permutation of the points that maps lines to lines. For a collineation $\sigma$ of prime order $p$, the \emph{orbit matrix} records, for each $\sigma$-orbit of lines and each $\sigma$-orbit of points, how many points of the point orbit lie on a line of the line orbit.
+
+Let $\Pi$ be a projective plane of order $n$ and $\sigma$ a collineation of prime order $p$ that fixes a subplane $\Pi_0$ of order $m$ pointwise. If $p=n-m$, every line of $\Pi_0$ carries exactly one orbit of non-fixed points, and the orbits of points and lines without fixed points are described by a square non-negative integer matrix $A$ (Section~\ref{s:orbit}). We show that on the curve $n=(m+2)^2+1$ this matrix cannot exist.
+
+\begin{theorem}\label{t:main}
+Let $m\ge3$ be odd, $n=(m+2)^2+1$, and suppose that $p=n-m=m^2+3m+5$ is prime. Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise.
+\end{theorem}
+
+If $p$ is prime then $m\equiv0\pmod3$ (otherwise $3\mid p$), so $m\equiv3\pmod6$. The first cases are $(m,n,p)=(3,26,23)$, $(9,122,113)$, $(21,530,509)$, $(33,1226,1193)$, $(69,5042,4973)$. In each case $n\equiv2\pmod4$ and $n$ is a sum of two squares, so the Bruck--Ryser theorem~\cite{BR} does not exclude a plane of order $n$.
+
+The case $m=3$ answers a question of Cigi\'c; the consequences for the collineation group of a plane of order $26$ are worked out in \url{https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture}. He showed that the full collineation group of a projective plane of order $26$ is a $\{3,5,13,23\}$-group, and that a collineation of order $23$ must fix a subplane of order $3$; he tried to write down the lines without fixed points by hand, always came to a contradiction after a few lines, noted that this is not a proof, and conjectured that the group is a $\{3,5,13\}$-group~\cite[pp.~157--158]{Cig}.
+
+\begin{corollary}\label{c:23}
+A projective plane of order $26$ has no collineation of order $23$.
+\end{corollary}
+
+\begin{corollary}\label{c:group}
+The full collineation group of a projective plane of order $26$ is a $\{3,5,13\}$-group. This was conjectured by Cigi\'c~\cite{Cig}.
+\end{corollary}
+
+The hypotheses of Theorem~\ref{t:main} are needed for the argument: for $m=1$ the orbit matrix exists (Remark~\ref{r:m1}), and on the curve $n=(m+1)(m+3)$, where the orbit matrix has $\lambda=2m+2$ instead of $2m+4$, it exists whenever $4m+3$ is a prime power (Section~\ref{s:limits}). So the orbit matrix alone does not exclude all collineations of prime order $n-m$ fixing a subplane of order $m$.
+
+\emph{Status.} Theorem~\ref{t:main} has a proof by hand, given below; it was re-derived and checked separately. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
+
+\section{The orbit matrix of a collineation fixing a subplane}\label{s:orbit}
+
+Let $\Pi$ be a projective plane of order $n$, and $\sigma$ a collineation of prime order $p$ that fixes a subplane $\Pi_0$ of order $m$ pointwise, where $n-m=p$. Every point or line not fixed by $\sigma$ lies in an orbit of length $p$.
+
+\begin{lemma}\label{l:fixed}
+The fixed points and fixed lines of $\sigma$ are exactly those of $\Pi_0$.
+\end{lemma}
+\begin{proof}
+The fixed points and lines contain $\Pi_0$ and form a closed configuration, hence a subplane $\Pi_1\supseteq\Pi_0$ of some order $m_1\ge m$. A line of $\Pi_1$ has $n-m_1$ non-fixed points, so $p\mid n-m_1$ with $0\le n-m_1\le n-m=p$. As $\sigma\ne1$, $m_1<n$, so $m_1=m$ and $\Pi_1=\Pi_0$.
+\end{proof}
+
+\emph{Orbits.} Each line $\ell$ of $\Pi_0$ contains $m+1$ fixed points and $n-m=p$ non-fixed points, which form one orbit $P_\ell$. Two lines of $\Pi_0$ meet in a fixed point, so the $m^2+m+1$ orbits $P_\ell$ are distinct. A non-fixed point not in any $P_\ell$ lies on no fixed line; we call it \emph{free}. Counting,
+\[
+n^2+n+1-(m^2+m+1)(p+1)=(n-m)(n-m^2),
+\]
+so there are $v=n-m^2$ orbits $Q_1,\dots,Q_v$ of free points. Dually, the non-fixed lines through a fixed point $x$ form one orbit $L_x$; a non-fixed line contains at most one fixed point; and the lines without fixed points, the \emph{free} lines, form $v$ orbits $M_1,\dots,M_v$. Put $a_{kl}=|g\cap Q_l|$ for a line $g\in M_k$; this does not depend on the choice of $g$.
+
+\begin{lemma}\label{l:orbit}
+The $v\times v$ matrix $A=(a_{kl})$ has non-negative integer entries, all row and column sums equal to $K=n-m^2-m$, and
+\[
+AA^{\mathsf T}=A^{\mathsf T}A=nI+\lambda J,\qquad \lambda=n-(m+1)^2 .
+\]
+Equivalently, each row and each column satisfies $\sum a=K$ and $\sum a(a-1)=p-1$, i.e.\ $\sum a(a-2)=m^2-1$; and two distinct rows, or two distinct columns, have inner product $\lambda$.
+\end{lemma}
+
+\begin{proof}
+(a) A free line meets each line $\ell$ of $\Pi_0$ in a non-fixed point, so in exactly one point of $P_\ell$; dually, a free point lies on exactly one line of each $L_x$ (the line joining it to $x$).
+
+(b) A point of $P_\ell$ lies on exactly one line of each $M_k$: by (a) there are $p$ incident pairs, and $\langle\sigma\rangle$ is transitive on $P_\ell$. Likewise a point of $Q_l$ lies on exactly $a_{kl}$ lines of $M_k$. Dually, a line of $L_x$ contains exactly one point of each $Q_l$.
+
+(c) By (a), a free line has $m^2+m+1$ points in the orbits $P_\ell$ and no fixed point, so $\sum_l a_{kl}=n+1-(m^2+m+1)=K$. A free point lies on no fixed line and on the $m^2+m+1$ distinct lines joining it to the fixed points, so on $K$ free lines; by (b), $\sum_k a_{kl}=K$.
+
+(d) Fix $g\in M_k$ and count pairs $(y,g')$ with $y\in g\cap g'$, $g'\in M_{k'}$. By (b) the count is $(m^2+m+1)+\sum_l a_{kl}a_{k'l}$. Each of the $p$ lines $g'\in M_{k'}$ meets $g$ once if $g'\ne g$ and in $n+1$ points if $g'=g$, so the count is $p$ for $k\ne k'$ and $p-1+n+1$ for $k=k'$. With $p=n-m$ this gives $(AA^{\mathsf T})_{kk'}=n-(m+1)^2=\lambda$ for $k\ne k'$ and $n+\lambda$ for $k=k'$. The dual count, for a free point and the points of $Q_{l'}$ on the lines through it, gives $A^{\mathsf T}A=nI+\lambda J$. Finally $\sum a^2=n+\lambda$ and $\sum a=K$ give $\sum a(a-1)=n+\lambda-K=p-1$.
+\end{proof}
+
+For $n=26$, $m=3$ we get $v=17$, $K=14$, $\lambda=10$: $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$. In Cigi\'c's terms~\cite[Lemmas~3.1, 3.2]{Cig}, a row of $A$ together with the entries $1$ for the orbits $P_\ell$ is the orbital representation of a free line; $\sum a(a-1)=p-1$ is his Hamming length and $\lambda+(m^2+m+1)=p$ is his ``Spielprodukt''. Lemma~\ref{l:orbit} adds the same conditions for the columns.
+
+Since all terms are non-negative, \emph{two entries of one row (or one column) have product at most $\lambda$}: they lie in two columns with inner product $\lambda$. For $n=26$ the row types allowed by Lemma~\ref{l:orbit} are, up to order and zeros, Cigi\'c's types a $=(4,2^5)$, b $=(4,3,2^2,1^3)$, c $=(3^3,2^2,1)$, d $=(5,2,1^7)$~\cite[p.~157]{Cig}, and type b is excluded by this product bound ($4\cdot3>10$).
+
+\section{Proof of Theorem~\texorpdfstring{\ref{t:main}}{1}}\label{s:proof}
+
+Let $m\ge3$ be odd and $n=(m+2)^2+1$. Then
+\[
+v=4m+5,\qquad K=3m+5,\qquad \lambda=2m+4,\qquad \textstyle\sum a(a-2)=m^2-1 .
+\]
+By Lemmas~\ref{l:fixed} and~\ref{l:orbit} it suffices to show that no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} exists. The conditions are symmetric in rows and columns, so everything said about rows holds for columns.
+
+\begin{lemma}[row types]\label{l:types}
+Every row of $A$ is, up to order and zeros, of one of the types
+\[
+X=(m+2,\,2,\,1^{2m+1}),\qquad Y=(m+1,\,2^{m+2}),
+\]
+or has largest entry at most $m$ (type $Z$). Type $Z$ occurs only for $m\in\{3,4,6,7,8\}$; for odd $m\ge3$ only for $m=3$, as $(3,3,3,2,2,1)$.
+\end{lemma}
+
+\begin{proof}
+Let $a_1$ be the largest entry of a row. Entries $1$ contribute $-1$ to $\sum a(a-2)$, entries $0$ and $2$ contribute $0$, larger entries contribute positively.
+
+If $a_1\ge m+3$, then $a_1(a_1-2)\ge m^2+4m+3$, so the row has at least $4m+4$ entries $1$ and sum at least $5m+7>K$.
+
+If $a_1=m+2$, the other entries are at most $\lambda/(m+2)=2$; the row has exactly $(m+2)m-(m^2-1)=2m+1$ entries $1$, and the sum $K$ forces exactly one entry $2$: type $X$, with $2m+3$ non-zero entries.
+
+If $a_1=m+1$, the other entries are at most $\lambda/(m+1)<3$; then $(m+1)(m-1)=m^2-1$ leaves no entry $1$, and the sum forces $m+2$ entries $2$: type $Y$.
+
+Let $a_1\le m$ and let $c\le\min(a_1,\lambda/a_1)$ be the largest other entry. For $0\le a\le c$ we have $a(a-2)\le(c-2)a$. If $c\le2$, then $\sum a(a-2)\le a_1(a_1-2)\le m^2-2m<m^2-1$. If $c=a_1$, then $a_1\le\sqrt\lambda$ and $\sum a(a-2)\le(a_1-2)K\le(\sqrt\lambda-2)K$. Otherwise $3\le c\le\lambda/a_1<a_1$, so $\sqrt\lambda<a_1\le\lambda/3$, and
+\[
+\textstyle\sum a(a-2)\le a_1(a_1-2)+(\lambda/a_1-2)(K-a_1)=g(a_1),\qquad g(a)=a^2+\lambda K/a-\lambda-2K,
+\]
+a convex function of $a>0$, so $g(a_1)\le\max(g(\sqrt\lambda),g(\lambda/3))$. Here $g(\sqrt\lambda)=(\sqrt\lambda-2)K$, and $g(\lambda/3)=\lambda^2/9+m+1<m^2-1$ for $m\ge7$. Put $s=\sqrt{2m+4}$; then $(s-2)K<m^2-1$ is equivalent to $s^4-6s^3+4s^2+4s+4>0$, which holds for $s\ge\sqrt{26}$, i.e.\ $m\ge11$ (the left side is positive at $s=\sqrt{26}$ and increasing for $s\ge5$). So type $Z$ does not occur for $m\ge11$. For $m=9$ and $m=10$ this estimate is not sufficient ($(\sqrt\lambda-2)K\approx86.1>80$ and $\approx101.5>99$), so we checked all $m\le10$ by computer, enumerating the possible rows (\texttt{rowtypes.py}): type $Z$ occurs exactly for $m=3,4,6,7,8$, and for $m=3$ only as $(3,3,3,2,2,1)$.
+\end{proof}
+
+\begin{lemma}\label{l:Y}
+There is at most one row of type $Y$ and at most one column of type $Y$, and their numbers are equal.
+\end{lemma}
+\begin{proof}
+For odd $m$, all entries of a $Y$ row are even, so two $Y$ rows have inner product divisible by $4$, while $\lambda=2m+4\equiv2\pmod4$. The entry $m+1$ occurs only in $Y$ rows and $Y$ columns (it is not $2$, $m+2$, or, for $m=3$, an entry of $(3,3,3,2,2,1)$), exactly once in each; so the number of $Y$ rows equals the number of $Y$ columns.
+\end{proof}
+
+\begin{lemma}\label{l:Z3}
+For $m=3$, no row or column has type $Z=(3,3,3,2,2,1)$.
+\end{lemma}
+\begin{proof}
+Here $v=17$, $\lambda=10$. Suppose row $i$ has type $Z$. An entry $3$ can only occur in a $Z$ column, which contains three entries $3$. Two rows with an entry $3$ in the same column have inner product $9+1$, so apart from that column they meet in exactly one column, where both have entry $1$. Row $i$ has three columns with entry $3$, each with two further rows having $3$ there; these six rows are distinct (two common $3$'s would give inner product $\ge18$), and each must have its entry $1$ in the unique column $e$ where row $i$ has $1$. So column $e$ has at least seven entries $1$; it is therefore an $X$ column with exactly seven, and the seven rows are closed under ``sharing a $3$''. Any two of them share exactly one column with entry $3$ and the column $e$, and nothing else. Their $3$'s lie in $7$ columns, their $2$'s in $14$ further columns, pairwise distinct, and none of these is $e$: at least $7+14+1=22>17$ columns. The argument for columns is the same.
+\end{proof}
+
+\emph{End of the proof.} By Lemmas~\ref{l:types}--\ref{l:Z3}, every row and every column is of type $X$, except at most one row and one column of type $Y$. The entry $m+2$ occurs once in each $X$ row and once in each $X$ column and nowhere else, so $\rho(c)=$ the row having $m+2$ in column $c$ is a bijection from the $X$ columns to the $X$ rows. Each $X$ column contains exactly one entry $2$. Write $S(u)$ for the set of columns where row $u$ is non-zero; for an $X$ row, $|S(u)|=2m+3$.
+
+\emph{Complement property.} Let $u$ be an $X$ row whose entry $2$ is in an $X$ column $c$, and $r=\rho(c)$. Then $u\ne r$, and the inner product of $u$ and $r$ is already $2(m+2)=\lambda$ in column $c$, so $S(u)\cap S(r)=\{c\}$; since $2(2m+3)-1=4m+5=v$, $S(u)\cup S(r)$ is the set of all columns.
+
+Now suppose that the entry $2$ of $r$ is also in an $X$ column $c'$, and let $r'=\rho(c')$. Then $c'\ne c$, $c'\in S(r)\setminus\{c\}$, so $c'\notin S(u)$, and by the complement property for $r$, $S(r')=(S(u)\setminus\{c\})\cup\{c'\}$. In particular $r'\ne u$, and $r'$ is non-zero on the $2m+2$ columns of $S(u)\setminus\{c\}$, which carry the entry $m+2$ and the $2m+1$ entries $1$ of $u$. So the inner product of $u$ and $r'$ is at least $(m+2)+(2m+1)=3m+3>2m+4$, as $m>1$. This is a contradiction. Hence: \emph{if $u$ has its $2$ in an $X$ column $q(u)$, then $\rho(q(u))$ has its $2$ in the $Y$ column.}
+
+The map $u\mapsto\rho(q(u))$ is injective, because each $X$ column has only one entry $2$. If there is no $Y$ column, it has no possible values, a contradiction (there are $4m+5>0$ $X$ rows). Otherwise there is exactly one $Y$ row and one $Y$ column. The $Y$ column has $m+2$ entries $2$, all in $X$ rows (its entry $m+1$ is in the $Y$ row); let $E$ be these $m+2$ rows. The $X$ rows not in $E$ have their $2$ in an $X$ column, and there are $(4m+4)-(m+2)=3m+2$ of them; they are mapped injectively into $E$, but $3m+2>m+2$. This contradiction proves Theorem~\ref{t:main}. \qed
+
+\begin{remark}\label{r:m1}
+The hypotheses are used as follows: $m$ odd in Lemma~\ref{l:Y}; $m\ge2$ for type $Y$ and $m>1$ in the inequality $3m+3>2m+4$; and the two identities $2(m+2)=\lambda$, $2(2m+3)-1=v$, which hold exactly when $n=(m+2)^2+1$, in the complement property. For $m=1$ (so $n=10$, $v=9$, $K=8$, $\lambda=6$) a matrix as in Lemma~\ref{l:orbit} exists, for example
+\[
+\begin{smallmatrix}
+3&2&1&1&1&0&0&0&0\\
+2&0&0&0&0&3&1&1&1\\
+1&0&3&0&0&0&2&1&1\\
+1&0&0&3&0&0&1&2&1\\
+1&0&0&0&3&0&1&1&2\\
+0&2&1&1&0&1&0&0&3\\
+0&2&1&0&1&1&0&3&0\\
+0&2&0&1&1&1&3&0&0\\
+0&0&2&2&2&2&0&0&0
+\end{smallmatrix}
+\]
+with $AA^{\mathsf T}=A^{\mathsf T}A=10I+6J$ (found by Implementation~1 of Section~\ref{s:search}); here $p=9$ is not prime, so it does not come from a collineation, but it shows that the matrix argument needs $m\ge3$.
+\end{remark}
+
+\section{Computer confirmation for \texorpdfstring{$m=3$}{m=3}}\label{s:search}
+
+For $n=26$, $m=3$ we also searched for the $17\times17$ matrix $A$ of Lemma~\ref{l:orbit} by computer, without using Section~\ref{s:proof}. A $k$-row \emph{partial matrix} is a $k\times17$ matrix whose rows satisfy the row conditions (sum $14$, sum of squares $36$, pairwise inner products $10$) and whose columns can still be completed: each column has sum $s\le14$ and $\sum a(a-1)=h\le22$, two columns have inner product at most $10$, and $h$ plus the least value of $\sum b(b-1)$ over $17-k$ non-negative integers $b$ with sum $14-s$ is at most $22$. The first $k$ rows of a solution form a partial matrix.
+
+\paragraph{Implementation 1 (\texttt{enumA.c}).} A depth-first search in C that adds one row at a time. Symmetry is removed by a \emph{doubly lexical ordering}: the rows are lexicographically strictly decreasing (rows of a solution are distinct, since $36\ne10$) and the columns lexicographically non-increasing, enforced while a row is built (if two adjacent columns agree in the rows placed so far, the new entry of the right one is at most that of the left one). Every real matrix can be brought to a doubly lexical ordering by permuting rows and columns (Lubiw~\cite{Lub}; Lubiw reads vectors from the other end, which amounts to reversing the order of rows and columns), so no solution is lost. Rows are pruned by partial inner products, by whether the inner product $10$ with each earlier row can still be reached, and by the bounds on $\sum a$ and $\sum a(a-1)$; columns by the conditions above.
+
+\paragraph{Implementation 2 (\texttt{isoA.py}).} A breadth-first search in Python that keeps one representative of each class of $k$-row partial matrices under row and column permutations, with no ordering of rows. Candidate rows are taken from the list of all $2\,567\,136$ vectors of types a, c, d and filtered by the inner products with the existing rows. Columns that agree in the existing rows are interchangeable, so within such a class the new entries are taken non-increasing; the new partial matrices are then reduced up to isomorphism anyway. Isomorphism is tested on the bipartite graph with one vertex for each row and one for each class of equal columns (labelled by its size), with edges labelled by the entries; candidates are sorted by sorted row contents and a Weisfeiler--Lehman hash and compared by VF2 (NetworkX).
+
+\paragraph{Result.} Implementation~1 visits $26\,350$ nodes; $37$ nodes have $13$ rows and none has $14$; it finds no solution. Implementation~2 finds $3,27,270,1184,1412,415,129,73,32,18,9,4,1,0$ classes of partial matrices with $1,\dots,14$ rows. Implementation~1 takes about $20$ seconds and Implementation~2 about one hour on one core.
+
+\paragraph{Comparison.} The nodes of Implementation~1 are partial matrices in doubly lexical order, so their number is not a number of classes. We printed all nodes, kept those whose columns can still be completed (Implementation~1 checks this on entering a node, after counting it), and sorted them into classes under row and column permutations (\texttt{stages.py}). At every number of rows these are exactly the classes of Implementation~2 (Table~\ref{tab:counts}); we compared with the original run of Implementation~2 and with a re-run, with the same result.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+rows $k$ & nodes of Impl.~1 & classes of nodes of Impl.~1 & classes of Impl.~2 \\
+\midrule
+1 & 3 & 3 & 3 \\
+2 & 49 & 27 & 27 \\
+3 & 896 & 270 & 270 \\
+4 & 6\,629 & 1184 & 1184 \\
+5 & 11\,363 & 1412 & 1412 \\
+6 & 4\,420 & 415 & 415 \\
+7 & 1\,200 & 129 & 129 \\
+8 & 664 & 73 & 73 \\
+9 & 417 & 32 & 32 \\
+10 & 322 & 18 & 18 \\
+11 & 225 & 9 & 9 \\
+12 & 124 & 4 & 4 \\
+13 & 37 & 1 & 1 \\
+14 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Partial matrices with $k$ rows for $n=26$, $m=3$.}\label{tab:counts}
+\end{table}
+
+The only class of $13$-row partial matrices is
+\[
+\begin{smallmatrix}
+5&2&1&1&1&1&1&1&1&0&0&0&0&0&0&0&0\\
+2&0&0&0&0&0&0&0&0&5&1&1&1&1&1&1&1\\
+0&2&1&1&1&1&1&1&0&1&5&0&0&0&0&0&0\\
+0&2&1&1&1&1&1&0&1&1&0&5&0&0&0&0&0\\
+1&0&5&0&0&0&0&0&0&0&1&1&2&1&1&1&1\\
+1&0&0&5&0&0&0&0&0&0&1&1&1&2&1&1&1\\
+1&0&0&0&5&0&0&0&0&0&1&1&1&1&2&1&1\\
+1&0&0&0&0&5&0&0&0&0&1&1&1&1&1&2&1\\
+1&0&0&0&0&0&5&0&0&0&1&1&1&1&1&1&2\\
+1&0&0&0&0&0&0&5&0&0&1&2&1&1&1&1&1\\
+1&0&0&0&0&0&0&0&5&0&2&1&1&1&1&1&1\\
+0&2&0&1&1&1&1&1&1&1&0&0&5&0&0&0&0\\
+0&2&1&0&1&1&1&1&1&1&0&0&0&5&0&0&0
+\end{smallmatrix}
+\]
+All its rows have type $X$ (Cigi\'c's type d). Its second column is a $Y$ column whose five entries $2$ are all placed, in rows $1,3,4,12,13$ (counting from $1$), so the set $E$ of Section~\ref{s:proof} is full; rows $7,8,9$ have their $2$ in an $X$ column whose $\rho$-row is not yet placed, and by the proof that $\rho$-row would need a $2$ in the $Y$ column. So the proof already gives a contradiction at $13$ rows; the searches, which prune locally, stop at $14$.
+
+\paragraph{Positive controls.} If $q$ is a prime power and $p$ a prime dividing $q^2+q+1$, the subgroup of order $p$ of a Singer group of $\mathrm{PG}(2,q)$ has $u=(q^2+q+1)/p$ point orbits and $u$ line orbits, all of length $p$, and its orbit matrix satisfies $AA^{\mathsf T}=A^{\mathsf T}A=qI+pJ$ with row and column sums $q+1$. Implementation~1 accepts these parameters. The program \texttt{posctl.py} builds the orbit matrix from a planar difference set, checks the equations, brings it to a doubly lexical ordering and looks it up in the full list of solutions of Implementation~1:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+plane, subgroup & size of $A$ & solutions of Impl.~1 & real matrix among them \\
+\midrule
+$\mathrm{PG}(2,9)$, $\mathbb Z_7$ & $13\times13$ & 149 & yes \\
+$\mathrm{PG}(2,9)$, $\mathbb Z_{13}$ & $7\times7$ & 16 & yes \\
+$\mathrm{PG}(2,7)$, $\mathbb Z_{19}$ & $3\times3$ & 1 & yes \\
+$\mathrm{PG}(2,11)$, $\mathbb Z_{19}$ & $7\times7$ & 6 & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\mathrm{PG}(2,9)$, $\mathbb Z_{13}$, Implementation~2 finds $5$ classes of $7\times7$ solutions; sorting the $16$ solutions of Implementation~1 by a brute-force canonical form gives the same $5$ classes, and the real orbit matrix lies in one of them (\texttt{canon7.py}). So both programs find solutions when they exist.
+
+\section{Formalisation in Lean for \texorpdfstring{$m=3$}{m=3}}\label{s:lean}
+
+The folder \texttt{lean/} contains a Lean~4 / Mathlib formalisation of the case $n=26$, $p=23$. Its main statement (\texttt{Plane26.no\_collineation\_order23\_fixing\_13\_hand}) is that a projective plane of order $26$ has no collineation $\sigma$ with $\sigma^{23}=1$ and exactly $13$ fixed points; it depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Proved in Lean without \texttt{sorry}:
+\begin{itemize}
+\item the fixed structure and the orbit matrix with $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$ and row and column sums $14$ (Lemma~\ref{l:orbit} for $m=3$), from the axioms of a projective plane;
+\item the proof of Section~\ref{s:proof} for $m=3$: the row types $X$, $Y$, $Z$ (Lemma~\ref{l:types}), at most one $Y$ row (Lemma~\ref{l:Y}), no $Z$ row, the complement property, and the final count. Two steps are organised differently: $Z$ rows are excluded by counting instead of the Fano plane (if $R$ is the set of $Z$ rows with their $1$ in a given column, then $|R|\ge6$, while each column satisfies $3\cdot\#\{2\text{s of }R\}+\#\{3\text{s of }R\}\le3$, so $9|R|\le51$); and the complement property already puts the entry $2$ of every $X$ row into the $Y$ column, so the injection of the last step is not needed.
+\end{itemize}
+A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13}) replaces the hand proof by the correctness of a search with the same pruning as Implementation~1 (including a direct proof that a doubly lexical ordering exists), and checks the run of the search by \texttt{native\_decide}, which trusts the Lean compiler; the search reproduces the node counts of Implementation~1 at every level. The reduction to $13$ fixed points (Cigi\'c~\cite{Cig}, see Section~\ref{s:cor}) is not formalised.
+
+\section{Limits of the method}\label{s:limits}
+
+Lemma~\ref{l:orbit} holds for every $(n,m,p)$ with $p=n-m$ prime; it needs $\lambda=n-(m+1)^2\ge0$. On the curve $n=(m+1)(m+3)$ we have
+\[
+v=4m+3,\qquad K=3m+3,\qquad \lambda=2m+2 .
+\]
+If $v=4m+3$ is a prime power, let $T$ be the adjacency matrix of the Paley tournament on $\mathbb F_v$ ($T_{xy}=1$ if $y-x$ is a non-zero square). Then $T+T^{\mathsf T}=J-I$ and $TT^{\mathsf T}=T^{\mathsf T}T=(m+1)I+mJ$ (the quadratic residues form a $(4m+3,2m+1,m)$ difference set), so $A=(m+2)I+T$ has row and column sums $3m+3$ and
+\[
+AA^{\mathsf T}=(m+2)^2I+(m+2)(J-I)+(m+1)I+mJ=nI+(2m+2)J,
+\]
+and likewise $A^{\mathsf T}A$. For example $(m,n,p)=(2,15,13)$, $(4,35,31)$, $(5,48,43)$ with $v=11,19,23$. So on this curve the orbit matrix gives no contradiction, and other arguments are needed. Together with Remark~\ref{r:m1}, this shows that the identities $2(m+2)=\lambda$ and $2(2m+3)-1=v$ used in Section~\ref{s:proof} are essential.
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\emph{Corollary~\ref{c:23}.} Let $\sigma$ be a collineation of order $23$ of a plane $\Pi$ of order $26$. By Cigi\'c~\cite[case (C$_2$)]{Cig}, $\sigma$ fixes a subplane of order $3$ pointwise. For completeness: let $N$ be the number of fixed points. Since $703=30\cdot23+13$, $N\equiv13\pmod{23}$, so $N>0$. A fixed line has $4$ or $27$ fixed points, and dually. If a fixed line $\ell$ consisted of fixed points, two fixed points $x\ne y$ off $\ell$ would make every line through $x$ or $y$ fixed, hence every point off $xy$ fixed and then $\sigma=1$; so $N\in\{27,28\}$, contradicting $N\equiv13$. Dually no fixed point lies on $27$ fixed lines. So every fixed line has $4$ fixed points and every fixed point is on $4$ fixed lines, which gives $N=1+4\cdot3=13$ and a subplane of order $3$. Since $26=(3+2)^2+1$ and $23=26-3$, Theorem~\ref{t:main} with $m=3$ applies. \qed
+
+\emph{Corollary~\ref{c:group}.} By~\cite{Cig} every prime divisor of the order of the full collineation group lies in $\{3,5,13,23\}$. If $23$ divided it, the group would contain an element of order $23$ by Cauchy's theorem, contrary to Corollary~\ref{c:23}. \qed
+
+\section*{Files}
+\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).
+
+\begin{thebibliography}{9}
+\bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
+\bibitem{Cig} V.~Cigi\'c, A study of the full collineation group of the projective plane of order 26, \emph{Publ. Inst. Math. (Beograd) (N.S.)} 40(54) (1986), 153--159.
+\bibitem{Lub} A.~Lubiw, Doubly lexical orderings of matrices, \emph{SIAM J. Comput.} 16 (1987), 854--879.
+\end{thebibliography}
+
+\end{document}

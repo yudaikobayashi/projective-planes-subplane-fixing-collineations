@@ -1,0 +1,9 @@
+SOLUTION 1
+431
+314
+143
+level 0 nodes 1
+level 1 nodes 1
+level 2 nodes 2
+level 3 nodes 1
+solutions 1
