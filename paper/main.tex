@@ -106,7 +106,7 @@ Equivalently, each row and each column satisfies $\sum a=K$ and $\sum a(a-1)=p-1
 (d) Fix $g\in M_k$ and count pairs $(y,g')$ with $y\in g\cap g'$, $g'\in M_{k'}$. By (b) the count is $(m^2+m+1)+\sum_l a_{kl}a_{k'l}$. Each of the $p$ lines $g'\in M_{k'}$ meets $g$ once if $g'\ne g$ and in $n+1$ points if $g'=g$, so the count is $p$ for $k\ne k'$ and $p-1+n+1$ for $k=k'$. With $p=n-m$ this gives $(AA^{\mathsf T})_{kk'}=n-(m+1)^2=\lambda$ for $k\ne k'$ and $n+\lambda$ for $k=k'$. The dual count, for a free point and the points of $Q_{l'}$ on the lines through it, gives $A^{\mathsf T}A=nI+\lambda J$. Finally $\sum a^2=n+\lambda$ and $\sum a=K$ give $\sum a(a-1)=n+\lambda-K=p-1$.
 \end{proof}
 
-For $n=26$, $m=3$ we get $v=17$, $K=14$, $\lambda=10$: $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$. In Cigi\'c's terms~\cite[Lemmas~3.1, 3.2]{Cig}, a row of $A$ together with the entries $1$ for the orbits $P_\ell$ is the orbital representation of a free line; $\sum a(a-1)=p-1$ is his Hamming length and $\lambda+(m^2+m+1)=p$ is his ``Spielprodukt''. Lemma~\ref{l:orbit} adds the same conditions for the columns.
+For $n=26$, $m=3$ we get $v=17$, $K=14$, $\lambda=10$: $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$. In Cigi\'c's terms~\cite[Lemmas~3.1, 3.2]{Cig}, a row of $A$ together with the entries $1$ for the orbits $P_\ell$ is the orbital representation of a free line; $\sum a(a-1)=p-1$ is his Hamming length and $\lambda+(m^2+m+1)=p$ is his ``Spielprodukt''. Lemma~\ref{l:orbit} adds the same conditions for the columns. The orbit structure of a collineation fixing a subplane and the orbit-matrix equations are also special cases of Ho~\cite[Proposition~2.1, Lemma~2.3]{Ho}; we keep the short proof to make the paper self-contained.
 
 Since all terms are non-negative, \emph{two entries of one row (or one column) have product at most $\lambda$}: they lie in two columns with inner product $\lambda$. For $n=26$ the row types allowed by Lemma~\ref{l:orbit} are, up to order and zeros, Cigi\'c's types a $=(4,2^5)$, b $=(4,3,2^2,1^3)$, c $=(3^3,2^2,1)$, d $=(5,2,1^7)$~\cite[p.~157]{Cig}, and type b is excluded by this product bound ($4\cdot3>10$).
 
@@ -339,6 +339,7 @@ A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13})
 \begin{thebibliography}{9}
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
 \bibitem{Cig} V.~Cigi\'c, A study of the full collineation group of the projective plane of order 26, \emph{Publ. Inst. Math. (Beograd) (N.S.)} 40(54) (1986), 153--159.
+\bibitem{Ho} C.~Y.~Ho, Finite projective planes that admit a strongly irreducible collineation group, \emph{Canad. J. Math.} 37 (1985), 579--611.
 \bibitem{Lub} A.~Lubiw, Doubly lexical orderings of matrices, \emph{SIAM J. Comput.} 16 (1987), 854--879.
 \end{thebibliography}
 
