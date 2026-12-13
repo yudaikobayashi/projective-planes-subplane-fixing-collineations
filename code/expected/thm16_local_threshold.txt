@@ -1,0 +1,13 @@
+m= 5 T_ctrl    expected FEAS got FEAS ok
+m= 5 T_negG    expected FEAS got FEAS ok
+m= 5 T_negS    expected FEAS got FEAS ok
+m= 5 Q         expected INF  got INF  ok
+m= 6 T_ctrl    expected FEAS got FEAS ok
+m= 6 T_negG    expected FEAS got FEAS ok
+m= 6 T_negS    expected FEAS got FEAS ok
+m= 6 Q         expected INF  got INF  ok
+m= 7 T_ctrl    expected FEAS got FEAS ok
+m= 7 T_negG    expected INF  got INF  ok
+m= 7 T_negS    expected INF  got INF  ok
+m= 7 Q         expected INF  got INF  ok
+all as expected: True

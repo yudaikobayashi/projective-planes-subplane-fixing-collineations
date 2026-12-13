@@ -4,7 +4,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
-\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes; version 2, December 2026},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, fixed subplane, collineation of prime order, finite projective plane, collineation, row types, Lean 4 formalization},pdfinfo={Version={2}}}
+\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes; version 3, December 2026},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, fixed subplane, collineation of prime order, finite projective plane, collineation, row types, Lean 4 formalization},pdfinfo={Version={3}}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -15,16 +15,16 @@
 \title{Collineations of prime order $n-m$ fixing a subplane of order $m$\\ in projective planes of order $(m+2)^2+1$}
 \author{Yudai Kobayashi}
 \newcommand{\repourl}{https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations}
-\date{December 2026 (version 2)\\[4pt]\small Not peer reviewed. \url{\repourl}}
+\date{December 2026 (version 3)\\[4pt]\small Not peer reviewed. \url{\repourl}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. The first version of this paper assumed $m$ odd; the cases now added are $m\equiv0\pmod 6$; the first of them in which a plane of order $m$ is not excluded are $(n,p)=(401,383)$ and $(677,653)$. We also prove that if $p=n-m$ is prime and $(m+1)^2<n<(m+2)^2-1$, then not even a single row of the orbit matrix exists, so again there is no such collineation; at both ends of this range orbit matrices exist, so the range cannot be widened. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only).
+Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. The first version of this paper assumed $m$ odd; the cases added in version~2 are $m\equiv0\pmod 6$; the first of them in which a plane of order $m$ is not excluded are $(n,p)=(401,383)$ and $(677,653)$. We also prove that if $p=n-m$ is prime and $(m+1)^2<n<(m+2)^2-1$, then not even a single row of the orbit matrix exists, so again there is no such collineation; at both ends of this range orbit matrices exist, so the range cannot be widened. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only). Version~3 adds a result for $n=(m+2)^2+3$: if $m\ge12$ is even and $p=n-m$ is prime, there is again no such collineation; the first case is $(n,m,p)=(327,16,311)$, where a plane of order $16$ exists and the Bruck--Ryser theorem does not exclude a plane of order $327$.
 \end{abstract}
 
-\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, version~2, 2026, \url{\repourl} (not peer reviewed).
+\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, version~3, 2026, \url{\repourl} (not peer reviewed).
 
 \section{Introduction}
 
@@ -41,7 +41,7 @@ If $p$ is prime then $m\equiv0\pmod3$: otherwise $m^2\equiv1$ and $p\equiv0\pmod
 (m,n,p)=(3,26,23),\ (6,65,59),\ (9,122,113),\ (18,401,383),\\
 (21,530,509),\ (24,677,653),\ (33,1226,1193),\ (36,1445,1409).
 \end{gather*}
-In each case $n=(m+2)^2+1$ is a sum of two squares, so the Bruck--Ryser theorem~\cite{BR} does not exclude a plane of order $n$. The first version of this paper assumed $m$ odd. In this version the bound on the number of rows of type $Y$ (Lemma~\ref{l:Y}) is proved without parity, and for $m=6$ one more row type has to be excluded (Lemma~\ref{l:Z6}); this adds the cases $m\equiv0\pmod6$.
+In each case $n=(m+2)^2+1$ is a sum of two squares, so the Bruck--Ryser theorem~\cite{BR} does not exclude a plane of order $n$. The first version of this paper assumed $m$ odd. In version~2 the bound on the number of rows of type $Y$ (Lemma~\ref{l:Y}) is proved without parity, and for $m=6$ one more row type has to be excluded (Lemma~\ref{l:Z6}); this adds the cases $m\equiv0\pmod6$.
 
 Theorem~\ref{t:main} has content only when a projective plane of order $m$ can exist. For $m=6,21,33,54,69,\dots$ the Bruck--Ryser theorem excludes a plane of order $m$, so these cases of Theorem~\ref{t:main} hold trivially; the statement about the orbit matrix (Section~\ref{s:proof}) holds for them all the same. Among the cases listed above, a plane of order $m$ exists for $m=3,9$ and its existence is open for $m=18,24,36$.
 
@@ -69,7 +69,19 @@ For example $(n,m,p)=(20,3,17)$, $(68,7,61)$, $(74,7,67)$, $(87,8,79)$, $(91,8,8
 
 The hypotheses of Theorem~\ref{t:main} are needed for the argument: for $m=1$ the orbit matrix exists (Remark~\ref{r:m1}), and on the curve $n=(m+1)(m+3)=(m+2)^2-1$, where the orbit matrix has $\lambda=2m+2$ instead of $2m+4$, it exists whenever $4m+3$ is a prime power (Section~\ref{s:band}). So the orbit matrix alone does not exclude all collineations of prime order $n-m$ fixing a subplane of order $m$.
 
-\emph{Status.} Theorems~\ref{t:main} and~\ref{t:band} have proofs by hand, given below; each was re-derived and checked separately. The parts new in this version (even $m$, the row type for $m=6$, and Theorem~\ref{t:band}) were also checked by the scripts of Section~\ref{s:checks}. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main} or Theorem~\ref{t:band} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
+For $n=(m+2)^2+2$ the number $n-m=m(m+3)+6$ is even. The next curve is $n=(m+2)^2+3$, where $\lambda=2m+6$. There the orbit matrix has more room (rows with two or with $m+3$ entries $2$), and a longer argument is needed; it works for even $m$.
+
+\begin{theorem}\label{t:three}
+Let $m\ge12$ be even, $n=(m+2)^2+3$, and suppose that $p=n-m=m^2+3m+7$ is prime. Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise.
+\end{theorem}
+
+The even $m\ge12$ for which $p$ is prime begin
+\[
+m=16,\ 20,\ 22,\ 26,\ 30,\ 50,\ 66,\ 72,\ 76,\ \dots;\qquad\text{the first case is }(n,m,p)=(327,16,311).
+\]
+For even $m$ we have $n\equiv3\pmod4$, so the Bruck--Ryser theorem~\cite{BR} never excludes a plane of order $n$; and $327=3\cdot109$ is not a prime power. A plane of order $16$ exists ($\mathrm{PG}(2,16)$), so the first case has content. The Bruck--Ryser theorem excludes a plane of order $m$ for $m=22,30,66$ (there Theorem~\ref{t:three} holds trivially), and for $m=20,26,50,72,76$ its existence is open. As for Theorem~\ref{t:main}, the proof (Section~\ref{s:three}) shows that the orbit matrix does not exist for every even $m\ge12$, whether or not $p$ is prime. For odd $m$ the corresponding statement is open; the proof below uses that $m$ is even in exactly one place (Lemma~\ref{l:rel}(c)).
+
+\emph{Status.} Theorems~\ref{t:main}, \ref{t:band} and~\ref{t:three} have proofs by hand, given below; each was re-derived and checked separately. The parts new in version~2 (even $m$ in Theorem~\ref{t:main}, the row type for $m=6$, and Theorem~\ref{t:band}) and Theorem~\ref{t:three}, new in version~3, were also checked by the scripts of Section~\ref{s:checks}. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main}, \ref{t:band} or~\ref{t:three} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
 
 \section{The orbit matrix of a collineation fixing a subplane}\label{s:orbit}
 
@@ -235,6 +247,146 @@ AA^{\mathsf T}=(m+2)^2I+(m+2)(J-I)+(m+1)I+mJ=nI+(2m+2)J,
 \]
 and likewise $A^{\mathsf T}A$, with $n=(m+1)(m+3)$. For example $(m,n,p)=(2,15,13)$, $(4,35,31)$, $(5,48,43)$ with $v=11,19,23$. So on this curve the orbit matrix gives no contradiction, and other arguments are needed. Together with Remark~\ref{r:m1}, this shows that the identities $2(m+2)=\lambda$ and $2(2m+3)-1=v$ used in Section~\ref{s:proof} are essential. All these matrices were checked by \texttt{controls2.py} (Section~\ref{s:checks}).
 
+\section{Proof of Theorem~\texorpdfstring{\ref{t:three}}{1.6}}\label{s:three}
+
+Let $m\ge12$ be even and $n=(m+2)^2+3$. Then
+\[
+v=4m+7,\qquad K=3m+7,\qquad \lambda=2m+6,\qquad \textstyle\sum a(a-2)=m^2-1 .
+\]
+By Lemmas~\ref{l:fixed} and~\ref{l:orbit} it suffices to show that no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} exists; we show this for every even $m\ge12$, whether or not $p=n-m$ is prime. As before, the conditions are symmetric in rows and columns.
+
+\begin{lemma}[row types]\label{l:types3}
+Let $m\ge12$. Every row and every column of $A$ is, up to order and zeros, of one of the types
+\[
+X=(m+2,\,2^2,\,1^{2m+1}),\qquad Y=(m+1,\,2^{m+3}).
+\]
+\end{lemma}
+\begin{proof}
+We argue as in Lemma~\ref{l:types}. Let $a_1$ be the largest entry of a row. If $a_1\ge m+3$, then $a_1(a_1-2)\ge m^2+4m+3$, so the row has at least $4m+4$ entries $1$ and sum at least $5m+7>K$. If $a_1=m+2$, the other entries are at most $\lambda/(m+2)<3$; there are exactly $(m+2)m-(m^2-1)=2m+1$ entries $1$, and the sum $K$ forces exactly two entries $2$: type $X$. If $a_1=m+1$, the other entries are at most $\lambda/(m+1)<3$ (as $m>3$); then $(m+1)(m-1)=m^2-1$ leaves no entry $1$, and the sum forces $m+3$ entries $2$: type $Y$.
+
+Let $a_1\le m$. Exactly as in the proof of Lemma~\ref{l:types}, $\sum a(a-2)\le\max\bigl((\sqrt\lambda-2)K,\,g(m)\bigr)$ with $g(a)=a^2+\lambda K/a-2K-\lambda$, and now $g(m)=m^2-2m+12+42/m<m^2-1$ for $m\ge9$. Put $s=\sqrt{2m+6}$; then $(s-2)K<m^2-1$ is equivalent to $h(s)=s^4-6s^3+8s+16>0$. Since $h'(s)=2s^2(2s-9)+8>0$ for $s\ge5$ and $h(\sqrt{34})>0$, this holds for $m\ge14$. So for $m\ge14$ no row has $a_1\le m$. For $m=12$ and $m=13$ the estimate is not sufficient ($(s-2)K\approx149.5>143$ and $\approx168.2>168$), and we enumerated all rows by computer (\texttt{thm16\_types.py}, Section~\ref{s:checks}): for $4\le m\le40$ it lists every non-negative integer sequence with sum $K$, $\sum a(a-2)=m^2-1$, at most $v$ non-zero entries and any two entries with product at most $\lambda$; for every $m\ge12$ only $X$ and $Y$ occur, while for each $4\le m\le11$ there are further types (for example $(5^8)$ for $m=11$). The same holds for columns.
+\end{proof}
+
+\emph{Normal form.} The entry $m+2$ occurs only in type $X$ and $m+1$ only in type $Y$, each exactly once per row or column, and the entry $1$ occurs only in type $X$. Hence the entry $m+2$ of an $X$ row lies in an $X$ column, and this gives a bijection between $X$ rows and $X$ columns; likewise for $Y$. Let $x$ and $y$ be the numbers of $X$ rows and $Y$ rows, so there are $x$ $X$ columns and $y$ $Y$ columns, and $x+y=4m+7$. Permuting the columns, we may assume that the entry $m+2$ or $m+1$ of row $i$ is in column $i$. Then row $i$ and column $i$ have the same type, and we speak of $X$ indices and $Y$ indices. Write
+\[
+A=D+B,
+\]
+with $D$ diagonal, $D_{ii}=m+2$ for an $X$ index and $m+1$ for a $Y$ index. The matrix $B$ has zero diagonal and entries in $\{0,1,2\}$; an entry $1$ of $B$ lies in an $X$ row and an $X$ column. The row and the column of an $X$ index $u$ in $B$ have two entries $2$ and $2m+1$ entries $1$; those of a $Y$ index have $m+3$ entries $2$ and no $1$. We write $u\to w$ (an \emph{arrow}) if $B_{uw}=2$. So an $X$ index has two outgoing and two incoming arrows, a $Y$ index $m+3$ of each. Let $R_u$ be the set of columns where row $u$ of $B$ is non-zero, and $C_u$ the set of rows where column $u$ of $B$ is non-zero; for an $X$ index $|R_u|=|C_u|=2m+3$ and $u\notin R_u$. For distinct indices $i,j$, Lemma~\ref{l:orbit} reads
+\begin{equation}\label{e:ip}
+D_iB_{ji}+D_jB_{ij}+(BB^{\mathsf T})_{ij}=\lambda,\qquad D_iB_{ij}+D_jB_{ji}+(B^{\mathsf T}B)_{ij}=\lambda .
+\end{equation}
+\emph{Duality.} $A^{\mathsf T}=D+B^{\mathsf T}$ is again a matrix as in Lemma~\ref{l:orbit} in normal form, with the same types of indices and all arrows reversed. So every statement below has a dual, obtained by exchanging rows and columns and reversing arrows.
+
+\begin{lemma}\label{l:rel}
+\begin{enumerate}
+\item[(a)] Let $u\ne w$ be $X$ indices and $G=B_{uw}+B_{wu}$. Then $G\in\{0,1,2\}$ and $(BB^{\mathsf T})_{uw}=(B^{\mathsf T}B)_{uw}=2m+6-(m+2)G$. In particular, $u\to w$ implies $B_{wu}=0$ and $(BB^{\mathsf T})_{uw}=(B^{\mathsf T}B)_{uw}=2$.
+\item[(b)] Let $u$ be an $X$ index and $w$ a $Y$ index. Then $u\to w$ and $w\to u$ do not both hold, and
+\[
+\textstyle\sum_{l:\,w\to l}B_{ul}=1\ \text{if } w\to u,\qquad 2\ \text{if } u\to w,\qquad m+3\ \text{otherwise.}
+\]
+\item[(c)] If $m$ is even and $w\ne w'$ are $Y$ indices, then exactly one of $w\to w'$, $w'\to w$ holds.
+\item[(d)] Call two distinct $X$ indices $u,w$ \emph{twins} if $B_{uw}=B_{wu}=0$. For twins, let $s=|R_u\cap R_w|$, let $\alpha$ and $\beta$ be the numbers of entries $2$ of row $u$ and of row $w$ in the columns of $R_u\cap R_w$, and $o$ the number of columns where both rows have $2$. Then $s+\alpha+\beta+o=2m+6$ and $2m\le s\le2m+2$. The same holds for the columns $u$, $w$ (with $C_u\cap C_w$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By~\eqref{e:ip}, $(m+2)G+(BB^{\mathsf T})_{uw}=2m+6$; $G\ge3$ would give $3m+6>2m+6$. The same for $B^{\mathsf T}B$. If $B_{uw}=2$ then $G=2$, so $B_{wu}=0$.
+
+(b) $B_{uw},B_{wu}\in\{0,2\}$, since a $Y$ row or column of $B$ has no entry $1$. By~\eqref{e:ip}, $(m+2)B_{wu}+(m+1)B_{uw}+(BB^{\mathsf T})_{uw}=2m+6$. If both entries are $2$, the left side exceeds $4m$. So $(BB^{\mathsf T})_{uw}=2$, $4$ or $2m+6$ according as $w\to u$, $u\to w$ or neither. Row $w$ of $B$ has its entries $2$ exactly in the columns $l$ with $w\to l$, and is $0$ elsewhere, so $\sum_{w\to l}B_{ul}=(BB^{\mathsf T})_{uw}/2$.
+
+(c) Here $(m+1)(B_{ww'}+B_{w'w})+(BB^{\mathsf T})_{ww'}=2m+6$, and all entries of rows $w,w'$ of $B$ are $0$ or $2$, so $(BB^{\mathsf T})_{ww'}\equiv0\pmod4$. Both arrows would give $4m+4>2m+6$. No arrow would give $(BB^{\mathsf T})_{ww'}=2m+6\equiv2\pmod4$, as $m$ is even. (This is the only use of the parity of $m$.)
+
+(d) By (a), $(BB^{\mathsf T})_{uw}=2m+6$. For $l\in R_u\cap R_w$ the product $B_{ul}B_{wl}\in\{1,2,4\}$ equals $1+[B_{ul}=2]+[B_{wl}=2]+[B_{ul}=B_{wl}=2]$; summing gives $s+\alpha+\beta+o=2m+6$. As $\alpha,\beta,o\le2$, $s\ge2m$. If $s\ge2m+3$, then $R_u=R_w$ (both have $2m+3$ elements), so $\alpha=\beta=2$ and $s+\alpha+\beta+o\ge2m+7$; hence $s\le2m+2$. For columns use $B^{\mathsf T}B$.
+\end{proof}
+
+An \emph{$X$-path} is a triple of $X$ indices with $u\to c\to c'$. Then $u\ne c'$, since $B_{cu}=0\ne B_{cc'}$ by Lemma~\ref{l:rel}(a).
+
+\begin{lemma}\label{l:T}
+Let $u\to c\to c'$ be an $X$-path. Then $u$ and $c'$ are twins, $R_u\setminus R_{c'}=\{c\}$, and row $c'$ has its two entries $2$ in the column $c_2$ of the second entry $2$ of row $u$ and in a column where row $u$ has entry $1$; in particular $c'\to e$ for some $X$ index $e$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:rel}(a), $B_{cu}=B_{c'c}=0$ and $(BB^{\mathsf T})_{uc}=(BB^{\mathsf T})_{cc'}=2$, so $|R_u\cap R_c|\le2$ and $|R_c\cap R_{c'}|\le2$. Let $S(i)=R_i\cup\{i\}$ be the set of non-zero columns of row $i$ of $A$; $|S(i)|=2m+4$ for an $X$ index. As $u\notin R_c$, $S(u)\cap S(c)=(R_u\cap R_c)\cup\{c\}$ has at most $3$ elements, so at most $2$ of the $2m+3$ columns outside $S(c)$ are outside $S(u)$. Likewise ($c\notin R_{c'}$) at most $2$ of them are outside $S(c')$. Hence $|S(u)\cap S(c')|\ge2m-1$.
+
+Let $G=B_{uc'}+B_{c'u}$. Now $S(u)\cap S(c')\subseteq(R_u\cap R_{c'})\cup\{u,c'\}$, where $u$ is in it only if $B_{c'u}\ne0$ and $c'$ only if $B_{uc'}\ne0$, and $|R_u\cap R_{c'}|\le(BB^{\mathsf T})_{uc'}$. If $G=1$, Lemma~\ref{l:rel}(a) gives $|S(u)\cap S(c')|\le(m+4)+1$; if $G=2$, it gives $|S(u)\cap S(c')|\le2+2$. Both are less than $2m-1$, as $m\ge7$. So $G=0$: $u$ and $c'$ are twins.
+
+Apply Lemma~\ref{l:rel}(d) to $u,c'$. The column $c$ carries an entry $2$ of row $u$ but $c\notin R_{c'}$, so $\alpha\le1$ and $o\le1$; with $\beta\le2$ we get $s\ge2m+2$. Hence $s=2m+2$, $\alpha=1$, $\beta=2$, $o=1$. As $|R_u|=2m+3$ and $c\in R_u\setminus R_{c'}$, we get $R_u\setminus R_{c'}=\{c\}$. So $c_2\in R_{c'}$, and $o=1$ means that row $c'$ has a $2$ in $c_2$. By $\beta=2$ its other $2$ lies in $R_u\setminus\{c,c_2\}$, where row $u$ has entries $1$; an entry $1$ lies in an $X$ column.
+\end{proof}
+
+\begin{lemma}\label{l:T2}
+There is no $X$ index $u$ with $u\to c$, $u\to c_2$, $c\to c'$, $c_2\to c_2'$, where $c,c_2,c',c_2'$ are $X$ indices.
+\end{lemma}
+\begin{proof}
+Suppose there is. By Lemma~\ref{l:T} for $u\to c\to c'$: $c\notin R_{c'}$, $R_{c'}\supseteq R_u\setminus\{c\}$, and row $c'$ has its $2$'s in $c_2$ and in one further column. For $u\to c_2\to c_2'$: $c_2\notin R_{c_2'}$, $R_{c_2'}\supseteq R_u\setminus\{c_2\}$, and row $c_2'$ has its $2$'s in $c$ and one further column. So $c'\ne c_2'$, and $R_{c'}\cap R_{c_2'}\supseteq R_u\setminus\{c,c_2\}$ has at least $2m+1$ elements. Then $(BB^{\mathsf T})_{c'c_2'}\ge2m+1>m+4$, and Lemma~\ref{l:rel}(a) shows that $c'$ and $c_2'$ are twins. In Lemma~\ref{l:rel}(d) for them, the $2$ of row $c'$ in $c_2\notin R_{c_2'}$ and the $2$ of row $c_2'$ in $c\notin R_{c'}$ are not counted, so $\alpha,\beta,o\le1$ and $s\ge2m+3$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:T3}
+Let $u\to c\to c'$ be an $X$-path. Then the second incoming arrow of $c'$ (besides $c\to c'$) comes from a $Y$ index $r$, and $r\to u$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:T}, $B_{uc'}=B_{c'u}=0$, so by Lemma~\ref{l:rel}(a) the columns $u$ and $c'$ satisfy $(B^{\mathsf T}B)_{uc'}=2m+6$, and Lemma~\ref{l:rel}(d) applies to them: $s'+\alpha'+\beta'+o'=2m+6$, with $s'=|C_u\cap C_{c'}|\le2m+2$. Column $c'$ has its two $2$'s in the rows $c$ and $r$, say, and $c\notin C_u$ as $B_{cu}=0$. So $\beta'\le1$ and $o'\le1$, which forces $s'=2m+2$, $\alpha'=2$, $\beta'=o'=1$. By $o'=1$ some row has $2$ in both columns $u$ and $c'$; it can only be $r$. So $r\to u$ and $r\to c'$. If $r$ were an $X$ index, then $r\to u$, $r\to c'$, $u\to c$ and $c'\to e$ with $c$, $e$ $X$ indices (Lemma~\ref{l:T}), contrary to Lemma~\ref{l:T2}. So $r$ is a $Y$ index.
+\end{proof}
+
+\begin{lemma}\label{l:nopath}
+There is no $X$-path.
+\end{lemma}
+\begin{proof}
+Suppose $u\to c\to c'$ is one.
+
+\emph{Step 1.} In $A^{\mathsf T}$ the triple $c'\to c\to u$ is an $X$-path, so by Lemma~\ref{l:T} for $A^{\mathsf T}$, column $u$ of $B$ has an entry $2$ in a row $f$ where column $c'$ of $B$ has entry $1$. An entry $1$ lies in an $X$ row, so $f$ is an $X$ index with $f\to u$.
+
+\emph{Step 2.} By Lemma~\ref{l:T3} for the $X$-path $f\to u\to c$, the second incoming arrow of $c$ comes from a $Y$ index $s$; by Lemma~\ref{l:T3} for $u\to c\to c'$, the second incoming arrow of $c'$ comes from a $Y$ index $r$. If $r=s$, then $(B^{\mathsf T}B)_{cc'}\ge4$, while Lemma~\ref{l:rel}(a) gives $(B^{\mathsf T}B)_{cc'}=2$. So $r\ne s$.
+
+\emph{Step 3.} Since $(BB^{\mathsf T})_{cc'}=2$, $k=|R_c\cap R_{c'}|\le2$. Neither $R_c$ nor $R_{c'}$ contains $c$ (as $B_{c'c}=0$), so the set $Z$ of columns $l\ne c$ with $B_{cl}=B_{c'l}=0$ has $(4m+6)-(4m+6-k)=k\le2$ elements. We show that $u,r,s\in Z$, a contradiction.
+\begin{itemize}
+\item $u$: $B_{cu}=0$ by Lemma~\ref{l:rel}(a), and $B_{c'u}=0$ as $u$, $c'$ are twins (Lemma~\ref{l:T}).
+\item $r$: $B_{c'r}=0$ by Lemma~\ref{l:rel}(b), since $r\to c'$. Suppose $B_{cr}\ne0$, i.e.\ $c\to r$. By Lemma~\ref{l:rel}(b), $\sum_{r\to l}(B_{cl}+B_{c'l})=2+1=3$. But each of the $m+3$ columns $l$ with $r\to l$ that is not in $Z\cup\{c\}$ contributes at least $1$, so the sum is at least $m+3-(k+1)\ge m>3$.
+\item $s$: $B_{cs}=0$ by Lemma~\ref{l:rel}(b), since $s\to c$. If $c'\to s$, then $\sum_{s\to l}(B_{cl}+B_{c'l})=1+2=3$, and the same count gives a contradiction.
+\end{itemize}
+As $u$ is an $X$ index and $r\ne s$ are $Y$ indices, $|Z|\ge3>k$.
+\end{proof}
+
+\emph{Counting.} For an $X$ index $l$ let $p(l)$ and $q(l)$ be the numbers of $X$ indices $f$ with $f\to l$ and with $l\to f$, and put $n_k=\#\{l:p(l)=k\}$ and $x_k=\#\{l:q(l)=k\}$ ($k=0,1,2$; $l$ runs over $X$ indices). For a $Y$ index $w$ let $\gamma_w$ and $\beta_w$ be the numbers of $Y$ indices $w'$ with $w'\to w$ and with $w\to w'$, and let $e=\sum_w\beta_w=\sum_w\gamma_w$ be the number of arrows between $Y$ indices.
+
+\begin{lemma}\label{l:count}
+With $b=(m+3)y-e$,
+\begin{gather*}
+b=2n_0+n_1=2x_0+x_1,\\
+2n_1=(m+3)y(3-y)+(2m-2)e+2\textstyle\sum_w\gamma_w^2,\\
+2x_1=(m+3)y(3-y)+(2m-2)e+2\textstyle\sum_w\beta_w^2 .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+A $Y$ index $w$ has $m+3-\beta_w$ arrows to $X$ indices, so there are $b$ arrows from $Y$ to $X$; an $X$ index $l$ receives $2-p(l)$ of them, so $b=2n_0+n_1$. Dually, $b$ is the number of arrows from $X$ to $Y$, and $b=2x_0+x_1$.
+
+Count $N=\sum_{w}\sum_{u}\sum_{l:\,w\to l}B_{ul}$, with $w$ over the $Y$ indices and $u$ over the $X$ indices, in two ways. For fixed $w$, by Lemma~\ref{l:rel}(b), the inner sum is $1$ for the $m+3-\beta_w$ indices $u$ with $w\to u$, $2$ for the $m+3-\gamma_w$ indices $u$ with $u\to w$, and $m+3$ for the remaining $x-2(m+3)+\beta_w+\gamma_w$. Summing over $w$, with $x=4m+7-y$,
+\[
+N=3(m+3)y-3e+(m+3)(2m+1-y)y+2(m+3)e .
+\]
+On the other hand, $N=\sum_l t(l)c(l)$ over all indices $l$, where $t(l)$ is the number of $Y$ indices $w$ with $w\to l$ and $c(l)=\sum_{u\in X}B_{ul}$. For an $X$ index $l$, column $l$ has $2m+1$ entries $1$, all in $X$ rows, and $p(l)$ entries $2$ in $X$ rows, so $c(l)=2m+1+2p(l)$ and $t(l)=2-p(l)$. For a $Y$ index $l$, $c(l)=2(m+3-\gamma_l)$ and $t(l)=\gamma_l$. Hence, using $2n_0=b-n_1$,
+\[
+N=2(2m+1)n_0+(2m+3)n_1+2(m+3)e-2\textstyle\sum\gamma_l^2=(2m+1)b+2n_1+2(m+3)e-2\textstyle\sum\gamma_l^2 .
+\]
+Comparing the two expressions gives the formula for $2n_1$. The formula for $2x_1$ is its dual.
+\end{proof}
+
+\emph{End of the proof.} By Lemma~\ref{l:nopath}, no $X$ index $l$ has both $p(l)\ge1$ and $q(l)\ge1$: otherwise $f\to l\to c$ with $X$ indices $f$, $c$ would be an $X$-path. So the $x-x_0$ indices with $q\ge1$ all have $p=0$, i.e.\ $x-x_0\le n_0$, and by Lemma~\ref{l:count}
+\[
+2x\le2n_0+2x_0=2b-n_1-x_1 .
+\]
+Inserting Lemma~\ref{l:count} and $x=4m+7-y$, this becomes
+\begin{equation}\label{e:final}
+2me+\textstyle\sum_w(\beta_w^2+\gamma_w^2)\le(m+3)y^2-(m+1)y-8m-14 .
+\end{equation}
+Now let $m$ be even. By Lemma~\ref{l:rel}(c) the arrows between $Y$ indices form a tournament, so $e=y(y-1)/2$ and $\beta_w+\gamma_w=y-1$, hence $\beta_w^2+\gamma_w^2\ge(y-1)^2/2$. So the left side of~\eqref{e:final} minus the right side is at least
+\[
+my(y-1)+\tfrac12y(y-1)^2-(m+3)y^2+(m+1)y+8m+14=f(y)+8m+14,
+\]
+where $f(y)=\tfrac12y(y-1)^2-3y^2+y$.
+On the integers $y\ge0$, $f$ takes the values $0$, $-2$, $-9$, $-18$, $-26$, $-30$, $-27$ for $y=0,\dots,6$ and is increasing for $y\ge6$ (as $f'(y)=\frac12(3y^2-16y+3)>0$ there), so $f(y)\ge-30$ and the difference is at least $8m-16>0$. This contradicts~\eqref{e:final}, so $A$ does not exist, which proves Theorem~\ref{t:three}. \qed
+
+\begin{remark}\label{r:three}
+The hypotheses are used as follows: $m\ge12$ only in Lemma~\ref{l:types3}; $m\ge7$ in Lemmas~\ref{l:T}--\ref{l:T3} (and $m\ge4$ in Lemma~\ref{l:nopath}); the parity of $m$ only in Lemma~\ref{l:rel}(c); the primality of $p$ only through Lemma~\ref{l:orbit}. Lemma~\ref{l:count} and inequality~\eqref{e:final} hold for odd $m$ as well. Lemmas~\ref{l:T}--\ref{l:nopath} are local statements about at most five indices; they were also confirmed for $m=12,16,20,26$ by an exact integer model of the rows and columns of these indices, which finds solutions when one of the hypotheses is removed (\texttt{thm16\_local.py}, Section~\ref{s:checks}). For $m=5,6$ the same model has solutions in which $u$ and $c'$ of Lemma~\ref{l:T} are not twins, so that lemma needs a lower bound on $m$.
+\end{remark}
+
 \section{Computer confirmation for \texorpdfstring{$m=3$}{m=3}}\label{s:search}
 
 For $n=26$, $m=3$ we also searched for the $17\times17$ matrix $A$ of Lemma~\ref{l:orbit} by computer, without using Section~\ref{s:proof}. A $k$-row \emph{partial matrix} is a $k\times17$ matrix whose rows satisfy the row conditions (sum $14$, sum of squares $36$, pairwise inner products $10$) and whose columns can still be completed: each column has sum $s\le14$ and $\sum a(a-1)=h\le22$, two columns have inner product at most $10$, and $h$ plus the least value of $\sum b(b-1)$ over $17-k$ non-negative integers $b$ with sum $14-s$ is at most $22$. The first $k$ rows of a solution form a partial matrix.
@@ -307,14 +459,17 @@ $\mathrm{PG}(2,11)$, $\mathbb Z_{19}$ & $7\times7$ & 6 & yes \\
 \end{center}
 For $\mathrm{PG}(2,9)$, $\mathbb Z_{13}$, Implementation~2 finds $5$ classes of $7\times7$ solutions; sorting the $16$ solutions of Implementation~1 by a brute-force canonical form gives the same $5$ classes, and the real orbit matrix lies in one of them (\texttt{canon7.py}). So both programs find solutions when they exist.
 
-\section{Computer checks for Theorems~\texorpdfstring{\ref{t:main}}{1.1} and~\texorpdfstring{\ref{t:band}}{1.4}}\label{s:checks}
+\section{Computer checks for Theorems~\texorpdfstring{\ref{t:main}}{1.1}, \texorpdfstring{\ref{t:band}}{1.4} and~\texorpdfstring{\ref{t:three}}{1.6}}\label{s:checks}
 
-The proofs of Theorems~\ref{t:main} and~\ref{t:band} are by hand. The following scripts check their computational steps and test them against examples; each takes seconds, except \texttt{typefree\_map.py} (a few minutes). Two separately written enumerations of row types are used: \texttt{typelib.py} (with \texttt{check\_thm.py}, \texttt{types\_line.py}, \texttt{typefree\_map.py}) and \texttt{vtypes2.py}.
+The proofs of Theorems~\ref{t:main}, \ref{t:band} and~\ref{t:three} are by hand. The following scripts check their computational steps and test them against examples; each takes seconds, except \texttt{typefree\_map.py} and \texttt{thm16\_local.py} (a few minutes). Two separately written enumerations of row types are used: \texttt{typelib.py} (with \texttt{check\_thm.py}, \texttt{types\_line.py}, \texttt{typefree\_map.py}) and \texttt{vtypes2.py}.
 \begin{itemize}
 \item Row types on $\lambda=2m+4$ (Lemma~\ref{l:types}): \texttt{rowtypes.py} for $m\le60$ and the estimate for $11\le m\le200\,000$; \texttt{types\_line.py} and \texttt{vtypes2.py} list all types for $m\le20$ and $m\le18$. They agree: type $Z$ exactly for $m=3,4,6,7,8$, and for $m=6$ the types are $X=(8,2,1^{13})$, $Y=(7,2^8)$, $Z=(4^4,3,2^2)$. \texttt{check\_thm.py} lists which values occur in which type for $m=6$ (used in Lemma~\ref{l:Z6}). \texttt{controls2.py} evaluates the estimate of Lemma~\ref{l:types} for $7\le m\le10^6$: it fails exactly for $m=7,\dots,10$, which are covered by the enumeration.
 \item Lemma~\ref{l:band}: \texttt{check\_thm.py} evaluates the bound $(\sqrt{2m}-2)(3m+1)<m^2-1$ for $m\le10^6$ and finds no row type for any even $\lambda$ with $0<\lambda<2m+2$ and $m\le40$; \texttt{vtypes2.py} finds none for $m\le60$, and finds row types at $\lambda=0$ and $\lambda=2m+2$ for every $m\le60$. \texttt{typefree\_map.py} shows, for $m\le19$ and $0\le\lambda\le6m$, that every even $\lambda$ outside the range $0<\lambda<2m+2$ has a row type (odd $\lambda$ never has one, by parity).
 \item The ends of the range (Section~\ref{s:band}): \texttt{controls2.py} builds the orbit matrices of $\mathrm{PG}(2,4)$ and $\mathrm{PG}(2,8)$ under $\mathrm{diag}(1,g,g^2)$ and the matrices $(m+2)I+T$ for $m=2,4,5$, and checks $AA^{\mathsf T}=A^{\mathsf T}A=nI+\lambda J$.
 \item $m=2$ on $\lambda=2m+4$ (Remark~\ref{r:m1}): \texttt{enumA 13 11 14 8} finds no solution. This case uses the new argument of Lemma~\ref{l:Y} for even $m$.
+\item Theorem~\ref{t:three}, row types (Lemma~\ref{l:types3}): \texttt{thm16\_types.py} enumerates all rows on $\lambda=2m+6$ for $4\le m\le40$ (only $X$ and $Y$ exactly for $m\ge12$; further types for every $m\le11$, which serves as a positive control) and evaluates the two estimates of Lemma~\ref{l:types3} for $m\le10^6$: they fail exactly for $m\le8$ and $m\le13$.
+\item Theorem~\ref{t:three}, Lemmas~\ref{l:T}--\ref{l:nopath}: \texttt{thm16\_local.py} is an exact integer model (CP-SAT) for a few special indices whose rows and columns are complete; every other index enters only through the number of indices with each pattern of entries in the special rows and columns, so all row and column inner products among the special indices are linear constraints. None of the lemmas is built into the model. For $m=12,16,20,26$ the negation of each conclusion of Lemmas~\ref{l:T}, \ref{l:T2}, \ref{l:T3}, of Lemma~\ref{l:T} for $A^{\mathsf T}$, and the configuration of Step~3 of Lemma~\ref{l:nopath} have no solution, while the same configurations with one hypothesis removed (positive controls) have solutions. For $m=5,6$ the negations of Lemma~\ref{l:T} have solutions, for $m=7$ not.
+\item Theorem~\ref{t:three}, counting (Lemma~\ref{l:count} and~\eqref{e:final}): \texttt{thm16\_count.py} re-derives the identities and~\eqref{e:final} with sympy, checks $f(y)\ge-30$, and confirms numerically, for even $12\le m\le200$ and all $y$, that~\eqref{e:final} fails for tournaments. Positive control: for $m=3$ (outside the theorem; $p=25$), $A=4I+2T$ with $T$ the circulant on $\mathbb Z_{19}$ with connection set $\{8,10,12,13,15,18\}$ satisfies $AA^{\mathsf T}=A^{\mathsf T}A=28I+12J$; all its indices have type $(4,2^6)$, the $Y$ indices do not form a tournament, and~\eqref{e:final} holds with equality. The script also lists the even $m$ with $p$ prime and the Bruck--Ryser test for $n$ and $m$.
 \end{itemize}
 
 \section{Formalisation in Lean for \texorpdfstring{$m=3$}{m=3}}\label{s:lean}
@@ -334,7 +489,7 @@ A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13})
 
 \section*{Files}
 {\raggedright
-\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/typelib.py}, \texttt{code/check\_thm.py}, \texttt{code/types\_line.py}, \texttt{code/typefree\_map.py}, \texttt{code/vtypes2.py}, \texttt{code/controls2.py} (checks of Section~\ref{s:checks}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).\par}
+\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/typelib.py}, \texttt{code/check\_thm.py}, \texttt{code/types\_line.py}, \texttt{code/typefree\_map.py}, \texttt{code/vtypes2.py}, \texttt{code/controls2.py} (checks of Section~\ref{s:checks}), \texttt{code/thm16\_types.py}, \texttt{code/thm16\_local.py}, \texttt{code/thm16\_count.py} (checks for Theorem~\ref{t:three}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).\par}
 
 \begin{thebibliography}{9}
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.

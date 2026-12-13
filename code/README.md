@@ -1,6 +1,6 @@
 # Search code
 
-The theorems of the paper (Theorem 1.1 and Theorem 1.4) are proved by hand. `rowtypes.py` and the scripts of the section "Checks for Theorems 1.1 and 1.4" below check the computational steps of the proofs; `enumA.c`, `isoA.py`, `stages.py`, `posctl.py`, `canon7.py` give the computer confirmation for m = 3. There the target is a 17 × 17 non-negative integer matrix A with all row and column sums 14 and A Aᵀ = AᵀA = 26 I + 10 J (Section 4 of the paper). The programs take general parameters `NN K H L`: an NN × NN matrix, every row and column with sum K and sum a(a−1) = H, distinct rows and distinct columns with inner product L. The target is `17 14 22 10`.
+The theorems of the paper (Theorems 1.1, 1.4 and 1.6) are proved by hand. `rowtypes.py` and the scripts of the sections "Checks for Theorems 1.1 and 1.4" and "Checks for Theorem 1.6" below check the computational steps of the proofs; `enumA.c`, `isoA.py`, `stages.py`, `posctl.py`, `canon7.py` give the computer confirmation for m = 3. There the target is a 17 × 17 non-negative integer matrix A with all row and column sums 14 and A Aᵀ = AᵀA = 26 I + 10 J (Section 6 of the paper). The programs take general parameters `NN K H L`: an NN × NN matrix, every row and column with sum K and sum a(a−1) = H, distinct rows and distinct columns with inner product L. The target is `17 14 22 10`.
 
 - `rowtypes.py`: the row types in the proof of Theorem 1.1 (direct enumeration for m <= 60; the estimate of Lemma 3.1 for 11 <= m <= 200000).
 - `enumA.c`: implementation 1 (C, depth-first, doubly lexical ordering). `enumA NN K H L [maxdepth] [maxprint] [dump]` prints the number of nodes per number of rows and the solutions; with `dump` = 1 it also prints every node.
@@ -10,7 +10,7 @@ The theorems of the paper (Theorem 1.1 and Theorem 1.4) are proved by hand. `row
 - `canon7.py`: brute-force canonical forms for 7 × 7 matrices; compares the solutions of `enumA` and `isoA` for PG(2, 9) and the subgroup of order 13.
 - `run.sh`: all runs; outputs go to `out/`.
 
-Checks for Theorems 1.1 and 1.4 (paper, Section 6; seconds each, `typefree_map.py` about 3 minutes):
+Checks for Theorems 1.1 and 1.4 (paper, Section 7; seconds each, `typefree_map.py` about 3 minutes):
 
 - `typelib.py`: enumeration of row types (sum K, sum a(a-1) = H, at most v parts, product of the two largest <= lam). Used by the next three scripts.
 - `check_thm.py`: the bound of Lemma 4.1 for m <= 10^6; no row type for even 0 < lam < 2m+2, m <= 40 (Theorem 1.4); the types for m = 6 and which values occur in which type (Lemma 3.3).
@@ -21,7 +21,13 @@ Checks for Theorems 1.1 and 1.4 (paper, Section 6; seconds each, `typefree_map.p
 - `enumA 13 11 14 8`: m = 2 on lam = 2m+4 (n = 17): no solution (Remark 3.5).
 - `expected/`: the outputs of the runs reported in the paper.
 
-Requirements: gcc; Python 3 with numpy, networkx and sympy (tested with Python 3.12.10, numpy 2.5.2, networkx 3.7, sympy 1.14.0, gcc 16.1 MinGW-w64).
+Checks for Theorem 1.6 (n = (m+2)² + 3, λ = 2m+6, m even ≥ 12; paper, Sections 5 and 7). Each script starts with a comment that says what it checks and which results are expected, including the positive controls.
+
+- `thm16_types.py`: exact enumeration of the row types on λ = 2m+6 for 4 ≤ m ≤ 40 (Lemma 5.1), and the two analytic estimates of Lemma 5.1 for m ≤ 10⁶. The estimates cover m ≥ 14; m = 12, 13 rely on the enumeration. Positive control: other types appear for every m ≤ 11. Seconds.
+- `thm16_local.py full m1 m2 …`: Lemmas 5.3–5.6 as local configurations of at most five indices, in an exact CP-SAT model of their rows and columns (all other indices counted by their pattern; no lemma of the proof is built in). Each negated conclusion must be infeasible; positive controls (a hypothesis removed) must be feasible. `threshold m1 …`: for m = 5, 6 the negations of Lemma 5.3 are feasible, for m = 7 not. Requires ortools; about a minute per m for `full`.
+- `thm16_count.py`: sympy re-derivation of Lemma 5.7 and of the final inequality, f(y) ≥ −30, a numerical scan for even 12 ≤ m ≤ 200 and all y, the even m with p prime and the Bruck–Ryser test. Positive control: for m = 3 the matrix A = 4I + 2T (T the circulant on Z₁₉ with connection set {8, 10, 12, 13, 15, 18}) satisfies A Aᵀ = AᵀA = 28 I + 12 J, has only Y indices which do not form a tournament, and attains the final inequality with equality. Seconds.
+
+Requirements: gcc; Python 3 with numpy, networkx, sympy and ortools (tested with Python 3.12.10, numpy 2.5.2, networkx 3.7, sympy 1.14.0, ortools 9.15, gcc 16.1 MinGW-w64).
 
     bash run.sh
 
@@ -40,5 +46,8 @@ Expected results (`expected/`):
 - `typefree_map.txt`: for m <= 19 the band is free of types, and outside it only odd lam are.
 - `controls2.txt`: all five control matrices satisfy A Aᵀ = AᵀA = nI + lam J; the estimate fails only for m = 7, 8, 9, 10.
 - `enumA_13_11_14_8.txt`: `solutions 0`.
+- `thm16_types.txt`: only X and Y exactly for 12 ≤ m ≤ 40; estimates (2a), (2b) fail exactly for m ≤ 8 and m ≤ 13.
+- `thm16_local_full.txt`, `thm16_local_threshold.txt`: every line `ok`, last line `all as expected: True`.
+- `thm16_count.txt`: all identities `True`, min f = −30 at y = 5, `surviving (m, y): []`; the m = 3 control holds with equality; even m with p prime 16, 20, 22, 26, 30, 50, 66, 72, 76, …
 
 Source licence: MIT (`LICENSE` in this directory).

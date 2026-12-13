@@ -1,17 +1,19 @@
-# Projective planes with no collineation of prime order n − m fixing a subplane of order m (orders (m+2)² + 1, including order 23 in a plane of order 26, and all orders strictly between (m+1)² and (m+2)² − 1; Lean 4 formalization)
+# Projective planes with no collineation of prime order n − m fixing a subplane of order m (orders (m+2)² + 1, including order 23 in a plane of order 26, all orders strictly between (m+1)² and (m+2)² − 1, and orders (m+2)² + 3 for even m ≥ 12; Lean 4 formalization)
 
 **Main theorem (Theorem 1.1).** Let m ≥ 3, n = (m+2)² + 1, and suppose that p = n − m is prime. Then a projective plane of order n has no collineation of order p that fixes a subplane of order m pointwise.
 
 **Theorem 1.4 (no row types).** Let m ≥ 2 and (m+1)² < n < (m+2)² − 1, and suppose that p = n − m is prime. Then a projective plane of order n has no collineation of order p that fixes a subplane of order m pointwise; not even a single row of the orbit matrix exists. The range cannot be widened.
 
-In words: if n − 1 is the square of m + 2, then a projective plane of order n has no collineation of prime order n − m that fixes a subplane of order m pointwise. The cases with content (a plane of order m exists or is not excluded) begin with (n, m, p) = (26, 3, 23), (122, 9, 113), (401, 18, 383), (677, 24, 653); other cases such as (65, 6, 59) and (530, 21, 509) hold trivially, since Bruck–Ryser excludes a plane of order m (the statement about the orbit matrix still holds). The same holds whenever n lies strictly between (m+1)² and (m+2)² − 1, for example (n, m, p) = (20, 3, 17), (68, 7, 61), (91, 8, 83). The first case answers a question of Cigić (1986): a projective plane of order 26 has no collineation of order 23 (Corollary 1.2), so the collineation group of a projective plane of order 26 is a {3, 5, 13}-group, as Cigić conjectured (Corollary 1.3; the Cigić conjecture is treated in [projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
+**Theorem 1.6 (n = (m+2)² + 3, m even).** Let m ≥ 12 be even, n = (m+2)² + 3, and suppose that p = n − m = m² + 3m + 7 is prime. Then a projective plane of order n has no collineation of order p that fixes a subplane of order m pointwise.
+
+In words: if n − 1 is the square of m + 2, then a projective plane of order n has no collineation of prime order n − m that fixes a subplane of order m pointwise. The cases with content (a plane of order m exists or is not excluded) begin with (n, m, p) = (26, 3, 23), (122, 9, 113), (401, 18, 383), (677, 24, 653); other cases such as (65, 6, 59) and (530, 21, 509) hold trivially, since Bruck–Ryser excludes a plane of order m (the statement about the orbit matrix still holds). The same holds whenever n lies strictly between (m+1)² and (m+2)² − 1, for example (n, m, p) = (20, 3, 17), (68, 7, 61), (91, 8, 83). One step further, n = (m+2)² + 3, the same holds for even m ≥ 12; the first case is (n, m, p) = (327, 16, 311), where a plane of order 16 exists and Bruck–Ryser does not exclude a plane of order 327. The first case answers a question of Cigić (1986): a projective plane of order 26 has no collineation of order 23 (Corollary 1.2), so the collineation group of a projective plane of order 26 is a {3, 5, 13}-group, as Cigić conjectured (Corollary 1.3; the Cigić conjecture is treated in [projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
 
 Why it matters: the existence of a projective plane of order 26 is open, and only partial information on its collineations was known; this result settles the case of order 23 left open since 1986, and it does so for infinite families of orders with short proofs by hand. The Lean 4 formalization is the case m = 3 (n = 26).
 
-> **Status.** **Not peer reviewed.** Version 2 (December 2026). Both theorems have proofs by hand (in the paper), re-derived and checked separately; the computational steps of the proofs are checked by scripts in [`code/`](code/).
-> Version 1 assumed m odd; version 2 removes this assumption (new cases m ≡ 0 mod 6) and adds Theorem 1.4.
-> For m = 3 (n = 26, p = 23) Theorem 1.1 was also confirmed by an exhaustive computer search with two separately written programs that agree at every stage, and by a Lean 4 formalization of the proof that uses only the standard axioms. Lean covers only m = 3 (n = 26); the other cases and Theorem 1.4 are not formalized.
-> Novelty checked by a search of the literature we could access; we found no earlier statement of either theorem or of a proof of Cigić's conjecture.
+> **Status.** **Not peer reviewed.** Version 3 (December 2026). All three theorems have proofs by hand (in the paper), re-derived and checked separately; the computational steps of the proofs are checked by scripts in [`code/`](code/).
+> Version 1 assumed m odd; version 2 removes this assumption (new cases m ≡ 0 mod 6) and adds Theorem 1.4. Version 3 adds Theorem 1.6.
+> For m = 3 (n = 26, p = 23) Theorem 1.1 was also confirmed by an exhaustive computer search with two separately written programs that agree at every stage, and by a Lean 4 formalization of the proof that uses only the standard axioms. Lean covers only m = 3 (n = 26); the other cases and Theorems 1.4 and 1.6 are not formalized.
+> Novelty checked by a search of the literature we could access; we found no earlier statement of any of the three theorems or of a proof of Cigić's conjecture.
 > Most derivations, programs and the formalization were made by AI (Claude, Anthropic) under the author's direction. The result does not decide whether a projective plane of order 26 exists.
 
 ## Terms
@@ -29,8 +31,9 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 - **Corollary 1.3.** The collineation group of a projective plane of order 26 is a {3, 5, 13}-group (Cigić's conjecture).
 - **Theorem 1.4.** Let m ≥ 2, (m+1)² < n < (m+2)² − 1, and p = n − m prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise: no row of the orbit matrix exists.
 - **Corollary 1.5.** If n ≥ 10 is neither a square nor one less than a square, m = ⌊√n⌋ − 1 and n − m is prime, then a projective plane of order n has no collineation of order n − m fixing a subplane of order m pointwise.
+- **Theorem 1.6.** Let m ≥ 12 be even, n = (m+2)² + 3, and p = n − m = m² + 3m + 7 prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise. Cases (m, n, p) = (16, 327, 311), (20, 487, 467), (22, 579, 557), (26, 787, 761), (30, 1027, 997), (50, 2707, 2657), (66, 4627, 4561), (72, 5479, 5407), …; n ≡ 3 mod 4, so Bruck–Ryser never applies to n. A plane of order m exists for m = 16 (PG(2, 16)), is excluded by Bruck–Ryser for m = 22, 30, 66 (those cases hold trivially), and is open for m = 20, 26, 50, 72. The orbit matrix (v = 4m+7, λ = 2m+6) does not exist for any even m ≥ 12. For odd m the question is open.
 
-*Proof idea.* Theorem 1.1: the row and column sums and A Aᵀ = n I + (2m+4) J leave the row types X = (m+2, 2, 1^(2m+1)), Y = (m+1, 2^(m+2)) and, only for m = 3 and m = 6 (among m with p prime), one more type, which a short counting argument excludes. Two rows of type Y would need a common column with entry 2, which the entries 2 of the X columns do not allow, so there is at most one; a complement property of type X (which holds exactly on the curve n = (m+2)² + 1) then gives a contradiction. Theorem 1.4: for 0 < λ < 2m + 2, a convexity estimate shows that no single row can satisfy the row conditions.
+*Proof idea.* Theorem 1.1: the row and column sums and A Aᵀ = n I + (2m+4) J leave the row types X = (m+2, 2, 1^(2m+1)), Y = (m+1, 2^(m+2)) and, only for m = 3 and m = 6 (among m with p prime), one more type, which a short counting argument excludes. Two rows of type Y would need a common column with entry 2, which the entries 2 of the X columns do not allow, so there is at most one; a complement property of type X (which holds exactly on the curve n = (m+2)² + 1) then gives a contradiction. Theorem 1.4: for 0 < λ < 2m + 2, a convexity estimate shows that no single row can satisfy the row conditions. Theorem 1.6: for m ≥ 12 the row types are X = (m+2, 2², 1^(2m+1)) and Y = (m+1, 2^(m+3)) (m = 12, 13 by enumeration); for even m two Y indices are always joined by exactly one entry 2 (a tournament). Local lemmas about at most five indices show that the entries 2 between X indices contain no path of length two; double counting then turns this into an inequality in the number y of Y rows, which fails for tournaments: the difference of its sides is at least f(y) + 8m + 14 with min f = f(5) = −30.
 
 **Limits.** In Theorem 1.1, m ≥ 3 is needed: for m = 1 the matrix exists. At the ends of the range of Theorem 1.4 the orbit matrix exists: for n = (m+1)² (λ = 0), A = (m+1) I, which for m = 1 comes from a collineation of order 3 of PG(2, 4); for n = (m+1)(m+3) = (m+2)² − 1 (λ = 2m+2), A = (m+2) I + Paley tournament whenever 4m+3 is a prime power, e.g. (n, m, p) = (15, 2, 13), (35, 4, 31), (48, 5, 43), and for m = 1 a collineation of order 7 of PG(2, 8). So for p = n − m prime and (m+1)² ≤ n ≤ (m+2)² + 1, the orbit matrix exists only at these two ends.
 
@@ -38,7 +41,7 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 
 - Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`).
 - Lean 4 formalization of the case m = 3 (n = 26): [`lean/`](lean/). Main theorem `Plane26.no_collineation_order23_fixing_13_hand` in `lean/Plane26/HandProof.lean`, a formalization of the hand proof; `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound` (no `native_decide`, no `sorry`). An older version checks the computer search with one `native_decide`. See [`lean/README.md`](lean/README.md).
-- Code: [`code/`](code/): `rowtypes.py` (row types in the proof of Theorem 1.1), `typelib.py`, `check_thm.py`, `types_line.py`, `typefree_map.py`, `vtypes2.py`, `controls2.py` (checks for Theorems 1.1 and 1.4), `enumA.c` (implementation 1, C, doubly lexical ordering), `isoA.py` (implementation 2, Python, isomorphism classes), `stages.py` (stage-by-stage comparison), `posctl.py` / `canon7.py` (positive controls in PG(2, q)); expected outputs in `code/expected/`.
+- Code: [`code/`](code/): `rowtypes.py` (row types in the proof of Theorem 1.1), `typelib.py`, `check_thm.py`, `types_line.py`, `typefree_map.py`, `vtypes2.py`, `controls2.py` (checks for Theorems 1.1 and 1.4), `enumA.c` (implementation 1, C, doubly lexical ordering), `isoA.py` (implementation 2, Python, isomorphism classes), `stages.py` (stage-by-stage comparison), `posctl.py` / `canon7.py` (positive controls in PG(2, q)), `thm16_types.py`, `thm16_local.py`, `thm16_count.py` (checks for Theorem 1.6); expected outputs in `code/expected/`.
 
 ## Reproduction
 
@@ -64,6 +67,16 @@ python vtypes2.py band 60 > out/vtypes2_band.txt
 python controls2.py > out/controls2.txt
 python typefree_map.py 19 6 > out/typefree_map.txt
 ./enumA 13 11 14 8 > out/enumA_13_11_14_8.txt               # m = 2: 0 solutions
+```
+
+Checks for Theorem 1.6 (Python 3 with sympy and ortools; seconds each, `thm16_local.py full` about 4 min):
+
+```
+cd code
+python thm16_types.py > out/thm16_types.txt
+python thm16_count.py > out/thm16_count.txt
+python thm16_local.py full 12 16 20 26 > out/thm16_local_full.txt
+python thm16_local.py threshold 5 6 7 > out/thm16_local_threshold.txt
 ```
 
 Computer search for m = 3 (gcc; Python 3 with numpy, networkx):
@@ -93,8 +106,8 @@ python stages.py 17 14 22 10 out/nodes.txt isoA_out > out/stages.txt   # about 1
   title        = {Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$},
   year         = {2026},
   howpublished = {\url{https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations}},
-  version      = {2},
-  note         = {Version 2. Not peer reviewed}
+  version      = {3},
+  note         = {Version 3. Not peer reviewed}
 }
 ```
 

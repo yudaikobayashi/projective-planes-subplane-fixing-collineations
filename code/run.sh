@@ -1,6 +1,6 @@
 #!/bin/bash
 # All runs reported in the paper. Outputs go to out/; compare with expected/.
-# Requirements: gcc, Python 3 with numpy, networkx and sympy.
+# Requirements: gcc, Python 3 with numpy, networkx, sympy and ortools.
 set -e
 cd "$(dirname "$0")"
 mkdir -p out
@@ -9,7 +9,7 @@ mkdir -p out
 python rowtypes.py > out/rowtypes.txt
 gcc -O2 -o enumA enumA.c
 
-# Checks for Theorems 1.1 and 1.4 (paper, Section 6). Seconds each, typefree_map.py about 3 min.
+# Checks for Theorems 1.1 and 1.4 (paper, Section 7). Seconds each, typefree_map.py about 3 min.
 python check_thm.py > out/check_thm.txt
 python types_line.py 1 20 > out/types_line_1.txt                 # requires sympy
 python vtypes2.py line 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 > out/vtypes2_line.txt
@@ -18,6 +18,12 @@ python controls2.py > out/controls2.txt
 python typefree_map.py 19 6 > out/typefree_map.txt
 # m = 2 on lam = 2m+4 (13 x 13, A A^T = 17I + 8J): no solution (paper, Remark 3.5).
 ./enumA 13 11 14 8 > out/enumA_13_11_14_8.txt
+
+# Checks for Theorem 1.6 (paper, Sections 5 and 7): n = (m+2)^2 + 3, lam = 2m+6, m even.
+python thm16_types.py > out/thm16_types.txt                        # row types (Lemma 5.1), seconds
+python thm16_count.py > out/thm16_count.txt                        # counting and final inequality, seconds; sympy
+python thm16_local.py full 12 16 20 26 > out/thm16_local_full.txt  # Lemmas 5.3-5.6, a few minutes; ortools
+python thm16_local.py threshold 5 6 7 > out/thm16_local_threshold.txt
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt
