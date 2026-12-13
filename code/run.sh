@@ -1,13 +1,23 @@
 #!/bin/bash
 # All runs reported in the paper. Outputs go to out/; compare with expected/.
-# Requirements: gcc, Python 3 with numpy and networkx.
+# Requirements: gcc, Python 3 with numpy, networkx and sympy.
 set -e
 cd "$(dirname "$0")"
 mkdir -p out
 
-# Row types in the proof of the main theorem (seconds).
+# Row types in the proof of Theorem 1.1 (seconds).
 python rowtypes.py > out/rowtypes.txt
 gcc -O2 -o enumA enumA.c
+
+# Checks for Theorems 1.1 and 1.4 (paper, Section 6). Seconds each, typefree_map.py about 3 min.
+python check_thm.py > out/check_thm.txt
+python types_line.py 1 20 > out/types_line_1.txt                 # requires sympy
+python vtypes2.py line 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 > out/vtypes2_line.txt
+python vtypes2.py band 60 > out/vtypes2_band.txt
+python controls2.py > out/controls2.txt
+python typefree_map.py 19 6 > out/typefree_map.txt
+# m = 2 on lam = 2m+4 (13 x 13, A A^T = 17I + 8J): no solution (paper, Remark 3.5).
+./enumA 13 11 14 8 > out/enumA_13_11_14_8.txt
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt

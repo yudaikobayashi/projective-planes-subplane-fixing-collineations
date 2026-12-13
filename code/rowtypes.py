@@ -2,7 +2,7 @@
 
 For n = (m+2)^2 + 1 a row of the orbit matrix has sum K = 3m+5 and sum a(a-2) = m^2-1, and two entries
 of one row have product <= lam = 2m+4.  A row whose largest entry a1 is <= m ("type Z") has all other
-entries <= c = min(a1, floor(lam/a1)).
+entries <= c = min(a1, floor(lam/a1)).  (Odd m and even m alike.)
 1. Exact check for small m: for every a1 <= m, decide by dynamic programming whether such a row exists.
    Expected: Z rows exist only for m = 3, 4, 6, 7, 8 (m = 3: the row 3,3,3,2,2,1).
 2. The estimate of the paper for m >= 11, evaluated numerically for 11 <= m <= 200000 (the paper proves it).
@@ -39,10 +39,8 @@ bad = []
 for m in range(11, 200001):
     lam, K, T = 2 * m + 4, 3 * m + 5, m * m - 1
     s = math.sqrt(lam)
-    bound = max(m * m - 2 * m,                              # c <= 2
-                (s - 2) * K,                                # c = a1 <= sqrt(lam)
-                s * s + lam * K / s - 8 * m - 14,           # g at sqrt(lam)
-                (lam / 3) ** 2 + 3 * K - 8 * m - 14)        # g at lam/3
+    bound = max((s - 2) * K,                                # a1 <= sqrt(lam); also g at sqrt(lam)
+                m * m + K * (lam / m - 2) - lam)            # g at m
     if bound >= T:
         bad.append(m)
 print("estimate fails for 11 <= m <= 200000 at:", bad)

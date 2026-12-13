@@ -3,7 +3,8 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, finite projective plane, collineation, Lean 4 formalization}}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
+\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes; version 2, December 2026},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, fixed subplane, collineation of prime order, finite projective plane, collineation, row types, Lean 4 formalization},pdfinfo={Version={2}}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,16 +15,16 @@
 \title{Collineations of prime order $n-m$ fixing a subplane of order $m$\\ in projective planes of order $(m+2)^2+1$}
 \author{Yudai Kobayashi}
 \newcommand{\repourl}{https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations}
-\date{December 2026\\[4pt]\small Not peer reviewed. \url{\repourl}}
+\date{December 2026 (version 2)\\[4pt]\small Not peer reviewed. \url{\repourl}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $m\ge3$ be odd, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only). The hypothesis $m\ge3$ is needed, and on the nearby curve $n=(m+1)(m+3)$ the orbit matrix exists, so the method does not extend to all $(n,m,p)$.
+Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. The first version of this paper assumed $m$ odd; the cases now added are $m\equiv0\pmod 6$; the first of them in which a plane of order $m$ is not excluded are $(n,p)=(401,383)$ and $(677,653)$. We also prove that if $p=n-m$ is prime and $(m+1)^2<n<(m+2)^2-1$, then not even a single row of the orbit matrix exists, so again there is no such collineation; at both ends of this range orbit matrices exist, so the range cannot be widened. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only).
 \end{abstract}
 
-\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, 2026, \url{\repourl} (not peer reviewed).
+\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, version~2, 2026, \url{\repourl} (not peer reviewed).
 
 \section{Introduction}
 
@@ -32,10 +33,17 @@ A \emph{projective plane of order $n$} has $n^2+n+1$ points and as many lines, $
 Let $\Pi$ be a projective plane of order $n$ and $\sigma$ a collineation of prime order $p$ that fixes a subplane $\Pi_0$ of order $m$ pointwise. If $p=n-m$, every line of $\Pi_0$ carries exactly one orbit of non-fixed points, and the orbits of points and lines without fixed points are described by a square non-negative integer matrix $A$ (Section~\ref{s:orbit}). We show that on the curve $n=(m+2)^2+1$ this matrix cannot exist.
 
 \begin{theorem}\label{t:main}
-Let $m\ge3$ be odd, $n=(m+2)^2+1$, and suppose that $p=n-m=m^2+3m+5$ is prime. Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise.
+Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m=m^2+3m+5$ is prime. Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise.
 \end{theorem}
 
-If $p$ is prime then $m\equiv0\pmod3$ (otherwise $3\mid p$), so $m\equiv3\pmod6$. The first cases are $(m,n,p)=(3,26,23)$, $(9,122,113)$, $(21,530,509)$, $(33,1226,1193)$, $(69,5042,4973)$. In each case $n\equiv2\pmod4$ and $n$ is a sum of two squares, so the Bruck--Ryser theorem~\cite{BR} does not exclude a plane of order $n$.
+If $p$ is prime then $m\equiv0\pmod3$: otherwise $m^2\equiv1$ and $p\equiv0\pmod3$, with $p>3$. So $m\equiv3$ or $0\pmod 6$. The first cases are
+\begin{gather*}
+(m,n,p)=(3,26,23),\ (6,65,59),\ (9,122,113),\ (18,401,383),\\
+(21,530,509),\ (24,677,653),\ (33,1226,1193),\ (36,1445,1409).
+\end{gather*}
+In each case $n=(m+2)^2+1$ is a sum of two squares, so the Bruck--Ryser theorem~\cite{BR} does not exclude a plane of order $n$. The first version of this paper assumed $m$ odd. In this version the bound on the number of rows of type $Y$ (Lemma~\ref{l:Y}) is proved without parity, and for $m=6$ one more row type has to be excluded (Lemma~\ref{l:Z6}); this adds the cases $m\equiv0\pmod6$.
+
+Theorem~\ref{t:main} has content only when a projective plane of order $m$ can exist. For $m=6,21,33,54,69,\dots$ the Bruck--Ryser theorem excludes a plane of order $m$, so these cases of Theorem~\ref{t:main} hold trivially; the statement about the orbit matrix (Section~\ref{s:proof}) holds for them all the same. Among the cases listed above, a plane of order $m$ exists for $m=3,9$ and its existence is open for $m=18,24,36$.
 
 The case $m=3$ answers a question of Cigi\'c; the consequences for the collineation group of a plane of order $26$ are worked out in \url{https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture}. He showed that the full collineation group of a projective plane of order $26$ is a $\{3,5,13,23\}$-group, and that a collineation of order $23$ must fix a subplane of order $3$; he tried to write down the lines without fixed points by hand, always came to a contradiction after a few lines, noted that this is not a proof, and conjectured that the group is a $\{3,5,13\}$-group~\cite[pp.~157--158]{Cig}.
 
@@ -47,13 +55,25 @@ A projective plane of order $26$ has no collineation of order $23$.
 The full collineation group of a projective plane of order $26$ is a $\{3,5,13\}$-group. This was conjectured by Cigi\'c~\cite{Cig}.
 \end{corollary}
 
-The hypotheses of Theorem~\ref{t:main} are needed for the argument: for $m=1$ the orbit matrix exists (Remark~\ref{r:m1}), and on the curve $n=(m+1)(m+3)$, where the orbit matrix has $\lambda=2m+2$ instead of $2m+4$, it exists whenever $4m+3$ is a prime power (Section~\ref{s:limits}). So the orbit matrix alone does not exclude all collineations of prime order $n-m$ fixing a subplane of order $m$.
+The same method gives a second result, for all orders strictly between a square and one less than the next square. Here $\lambda=n-(m+1)^2$ is the parameter of the orbit matrix (Lemma~\ref{l:orbit}).
 
-\emph{Status.} Theorem~\ref{t:main} has a proof by hand, given below; it was re-derived and checked separately. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
+\begin{theorem}\label{t:band}
+Let $m\ge2$ and $(m+1)^2<n<(m+2)^2-1$, and suppose that $p=n-m$ is prime. Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. In fact, not even a single row of the orbit matrix of Lemma~\ref{l:orbit} can exist.
+\end{theorem}
+
+\begin{corollary}\label{c:band}
+Let $n\ge10$ be neither a square nor one less than a square, and $m=\lfloor\sqrt n\rfloor-1$. If $n-m$ is prime, then a projective plane of order $n$ has no collineation of order $n-m$ that fixes a subplane of order $m$ pointwise.
+\end{corollary}
+
+For example $(n,m,p)=(20,3,17)$, $(68,7,61)$, $(74,7,67)$, $(87,8,79)$, $(91,8,83)$, $(106,9,97)$: in these cases $n$ is not a prime power, the Bruck--Ryser theorem does not exclude a plane of order $n$, and a plane of order $m$ exists. The range in Theorem~\ref{t:band} cannot be widened: at its two ends, $n=(m+1)^2$ and $n=(m+2)^2-1$ (that is, $\lambda=0$ and $\lambda=2m+2$), orbit matrices exist, some of them coming from real collineations (Section~\ref{s:band}). For $n=(m+2)^2$ the number $p=n-m$ is even, and for $n=(m+2)^2+1$ with $m\le2$ it is $9$ or $15$. So, together with Theorem~\ref{t:main}: if $p=n-m$ is prime and $(m+1)^2\le n\le(m+2)^2+1$, the orbit matrix can exist only for $n=(m+1)^2$ and $n=(m+2)^2-1$.
+
+The hypotheses of Theorem~\ref{t:main} are needed for the argument: for $m=1$ the orbit matrix exists (Remark~\ref{r:m1}), and on the curve $n=(m+1)(m+3)=(m+2)^2-1$, where the orbit matrix has $\lambda=2m+2$ instead of $2m+4$, it exists whenever $4m+3$ is a prime power (Section~\ref{s:band}). So the orbit matrix alone does not exclude all collineations of prime order $n-m$ fixing a subplane of order $m$.
+
+\emph{Status.} Theorems~\ref{t:main} and~\ref{t:band} have proofs by hand, given below; each was re-derived and checked separately. The parts new in this version (even $m$, the row type for $m=6$, and Theorem~\ref{t:band}) were also checked by the scripts of Section~\ref{s:checks}. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main} or Theorem~\ref{t:band} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
 
 \section{The orbit matrix of a collineation fixing a subplane}\label{s:orbit}
 
-Let $\Pi$ be a projective plane of order $n$, and $\sigma$ a collineation of prime order $p$ that fixes a subplane $\Pi_0$ of order $m$ pointwise, where $n-m=p$. Every point or line not fixed by $\sigma$ lies in an orbit of length $p$.
+Let $\Pi$ be a projective plane of order $n$, and $\sigma$ a collineation of prime order $p$ that fixes a subplane $\Pi_0$ of order $m\ge2$ pointwise, where $n-m=p$. Every point or line not fixed by $\sigma$ lies in an orbit of length $p$.
 
 \begin{lemma}\label{l:fixed}
 The fixed points and fixed lines of $\sigma$ are exactly those of $\Pi_0$.
@@ -90,20 +110,20 @@ For $n=26$, $m=3$ we get $v=17$, $K=14$, $\lambda=10$: $AA^{\mathsf T}=A^{\maths
 
 Since all terms are non-negative, \emph{two entries of one row (or one column) have product at most $\lambda$}: they lie in two columns with inner product $\lambda$. For $n=26$ the row types allowed by Lemma~\ref{l:orbit} are, up to order and zeros, Cigi\'c's types a $=(4,2^5)$, b $=(4,3,2^2,1^3)$, c $=(3^3,2^2,1)$, d $=(5,2,1^7)$~\cite[p.~157]{Cig}, and type b is excluded by this product bound ($4\cdot3>10$).
 
-\section{Proof of Theorem~\texorpdfstring{\ref{t:main}}{1}}\label{s:proof}
+\section{Proof of Theorem~\texorpdfstring{\ref{t:main}}{1.1}}\label{s:proof}
 
-Let $m\ge3$ be odd and $n=(m+2)^2+1$. Then
+Let $m\ge3$, $n=(m+2)^2+1$, and $p=n-m$ prime; as noted after Theorem~\ref{t:main}, $m$ is a multiple of $3$. Then
 \[
 v=4m+5,\qquad K=3m+5,\qquad \lambda=2m+4,\qquad \textstyle\sum a(a-2)=m^2-1 .
 \]
-By Lemmas~\ref{l:fixed} and~\ref{l:orbit} it suffices to show that no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} exists. The conditions are symmetric in rows and columns, so everything said about rows holds for columns.
+By Lemmas~\ref{l:fixed} and~\ref{l:orbit} it suffices to show that no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} exists. The conditions are symmetric in rows and columns, so everything said about rows holds for columns. Lemmas~\ref{l:types} and~\ref{l:Y} and the end of the proof use only $m\ge2$ and the parameters above, not the primality of $p$.
 
 \begin{lemma}[row types]\label{l:types}
-Every row of $A$ is, up to order and zeros, of one of the types
+Let $m\ge2$. Every row of $A$ is, up to order and zeros, of one of the types
 \[
 X=(m+2,\,2,\,1^{2m+1}),\qquad Y=(m+1,\,2^{m+2}),
 \]
-or has largest entry at most $m$ (type $Z$). Type $Z$ occurs only for $m\in\{3,4,6,7,8\}$; for odd $m\ge3$ only for $m=3$, as $(3,3,3,2,2,1)$.
+or has largest entry at most $m$ (type $Z$). Type $Z$ occurs only for $m\in\{3,4,6,7,8\}$; for $m=3$ only as $(3^3,2^2,1)$, and for $m=6$ only as $(4^4,3,2^2)$.
 \end{lemma}
 
 \begin{proof}
@@ -113,21 +133,16 @@ If $a_1\ge m+3$, then $a_1(a_1-2)\ge m^2+4m+3$, so the row has at least $4m+4$ e
 
 If $a_1=m+2$, the other entries are at most $\lambda/(m+2)=2$; the row has exactly $(m+2)m-(m^2-1)=2m+1$ entries $1$, and the sum $K$ forces exactly one entry $2$: type $X$, with $2m+3$ non-zero entries.
 
-If $a_1=m+1$, the other entries are at most $\lambda/(m+1)<3$; then $(m+1)(m-1)=m^2-1$ leaves no entry $1$, and the sum forces $m+2$ entries $2$: type $Y$.
+If $a_1=m+1$, the other entries are at most $\lambda/(m+1)<3$ (as $m>1$); then $(m+1)(m-1)=m^2-1$ leaves no entry $1$, and the sum forces $m+2$ entries $2$: type $Y$.
 
-Let $a_1\le m$ and let $c\le\min(a_1,\lambda/a_1)$ be the largest other entry. For $0\le a\le c$ we have $a(a-2)\le(c-2)a$. If $c\le2$, then $\sum a(a-2)\le a_1(a_1-2)\le m^2-2m<m^2-1$. If $c=a_1$, then $a_1\le\sqrt\lambda$ and $\sum a(a-2)\le(a_1-2)K\le(\sqrt\lambda-2)K$. Otherwise $3\le c\le\lambda/a_1<a_1$, so $\sqrt\lambda<a_1\le\lambda/3$, and
+Let $a_1\le m$. If $a_1^2\le\lambda$, all entries are at most $a_1$, and $a(a-2)\le(a_1-2)a$ for $0\le a\le a_1$, so $\sum a(a-2)\le(a_1-2)K\le(\sqrt\lambda-2)K$. If $a_1^2>\lambda$, the other entries are at most $c=\lambda/a_1<a_1$, and $a(a-2)\le(c-2)a$ for $0\le a\le c$, so
 \[
-\textstyle\sum a(a-2)\le a_1(a_1-2)+(\lambda/a_1-2)(K-a_1)=g(a_1),\qquad g(a)=a^2+\lambda K/a-\lambda-2K,
+\textstyle\sum a(a-2)\le a_1(a_1-2)+(\lambda/a_1-2)(K-a_1)=g(a_1),\qquad g(a)=a^2+\lambda K/a-2K-\lambda .
 \]
-a convex function of $a>0$, so $g(a_1)\le\max(g(\sqrt\lambda),g(\lambda/3))$. Here $g(\sqrt\lambda)=(\sqrt\lambda-2)K$, and $g(\lambda/3)=\lambda^2/9+m+1<m^2-1$ for $m\ge7$. Put $s=\sqrt{2m+4}$; then $(s-2)K<m^2-1$ is equivalent to $s^4-6s^3+4s^2+4s+4>0$, which holds for $s\ge\sqrt{26}$, i.e.\ $m\ge11$ (the left side is positive at $s=\sqrt{26}$ and increasing for $s\ge5$). So type $Z$ does not occur for $m\ge11$. For $m=9$ and $m=10$ this estimate is not sufficient ($(\sqrt\lambda-2)K\approx86.1>80$ and $\approx101.5>99$), so we checked all $m\le10$ by computer, enumerating the possible rows (\texttt{rowtypes.py}): type $Z$ occurs exactly for $m=3,4,6,7,8$, and for $m=3$ only as $(3,3,3,2,2,1)$.
+The function $g$ is convex for $a>0$, so on $\sqrt\lambda<a_1\le m$ we have $g(a_1)\le\max(g(\sqrt\lambda),g(m))$, with $g(\sqrt\lambda)=(\sqrt\lambda-2)K$ and $g(m)=m^2-2m+8+20/m$. Now $g(m)<m^2-1$ if and only if $2m^2-9m-20>0$, which holds for $m\ge7$. Put $s=\sqrt{2m+4}$; then $(s-2)K<m^2-1$ is equivalent to $s^4-6s^3+4s^2+4s+4>0$, which holds for $s\ge\sqrt{26}$, i.e.\ $m\ge11$ (the left side is positive at $s=\sqrt{26}$ and increasing for $s\ge5$). So type $Z$ does not occur for $m\ge11$. For $m\le10$ this estimate is not sufficient (for $m=9$ and $m=10$, $(\sqrt\lambda-2)K\approx86.1>80$ and $\approx101.5>99$), so we enumerated the possible rows by computer for all $m\le10$ (\texttt{rowtypes.py}, and independently \texttt{vtypes2.py}, Section~\ref{s:checks}): type $Z$ occurs exactly for $m=3,4,6,7,8$, for $m=3$ only as $(3^3,2^2,1)$ and for $m=6$ only as $(4^4,3,2^2)$.
 \end{proof}
 
-\begin{lemma}\label{l:Y}
-There is at most one row of type $Y$ and at most one column of type $Y$, and their numbers are equal.
-\end{lemma}
-\begin{proof}
-For odd $m$, all entries of a $Y$ row are even, so two $Y$ rows have inner product divisible by $4$, while $\lambda=2m+4\equiv2\pmod4$. The entry $m+1$ occurs only in $Y$ rows and $Y$ columns (it is not $2$, $m+2$, or, for $m=3$, an entry of $(3,3,3,2,2,1)$), exactly once in each; so the number of $Y$ rows equals the number of $Y$ columns.
-\end{proof}
+Since $m$ is a multiple of $3$, type $Z$ can occur only for $m=3$ and $m=6$ ($p=33,75,93$ for $m=4,7,8$). We exclude it in these two cases and then show that there is at most one row of type $Y$.
 
 \begin{lemma}\label{l:Z3}
 For $m=3$, no row or column has type $Z=(3,3,3,2,2,1)$.
@@ -136,7 +151,35 @@ For $m=3$, no row or column has type $Z=(3,3,3,2,2,1)$.
 Here $v=17$, $\lambda=10$. Suppose row $i$ has type $Z$. An entry $3$ can only occur in a $Z$ column, which contains three entries $3$. Two rows with an entry $3$ in the same column have inner product $9+1$, so apart from that column they meet in exactly one column, where both have entry $1$. Row $i$ has three columns with entry $3$, each with two further rows having $3$ there; these six rows are distinct (two common $3$'s would give inner product $\ge18$), and each must have its entry $1$ in the unique column $e$ where row $i$ has $1$. So column $e$ has at least seven entries $1$; it is therefore an $X$ column with exactly seven, and the seven rows are closed under ``sharing a $3$''. Any two of them share exactly one column with entry $3$ and the column $e$, and nothing else. Their $3$'s lie in $7$ columns, their $2$'s in $14$ further columns, pairwise distinct, and none of these is $e$: at least $7+14+1=22>17$ columns. The argument for columns is the same.
 \end{proof}
 
-\emph{End of the proof.} By Lemmas~\ref{l:types}--\ref{l:Z3}, every row and every column is of type $X$, except at most one row and one column of type $Y$. The entry $m+2$ occurs once in each $X$ row and once in each $X$ column and nowhere else, so $\rho(c)=$ the row having $m+2$ in column $c$ is a bijection from the $X$ columns to the $X$ rows. Each $X$ column contains exactly one entry $2$. Write $S(u)$ for the set of columns where row $u$ is non-zero; for an $X$ row, $|S(u)|=2m+3$.
+\begin{lemma}\label{l:Z6}
+For $m=6$, no row or column has type $Z=(4^4,3,2^2)$.
+\end{lemma}
+\begin{proof}
+Here $v=29$, $K=23$, $\lambda=16$, and the types are $X=(8,2,1^{13})$, $Y=(7,2^8)$, $Z=(4^4,3,2^2)$ (Lemma~\ref{l:types}). The entries $8$ and $1$ occur only in type $X$, $7$ only in type $Y$, and $3$ and $4$ only in type $Z$; so an entry $8$ or $1$ lies in an $X$ row and an $X$ column, an entry $7$ in a $Y$ row and a $Y$ column, and an entry $3$ or $4$ in a $Z$ row and a $Z$ column.
+
+Let $s$ be a $Z$ row. First, $s$ is zero in every $Y$ column $\beta$. Indeed, the entry $7$ of $\beta$ lies in a $Y$ row $w\ne s$, and the entry of $s$ in $\beta$ is $0$ or $2$. If it is $2$, the inner product of $s$ and $w$ is $2\cdot7$ plus twice the sum of the entries of $s$ in the other columns where $w$ has its entries $2$; as the non-zero entries of $s$ are at least $2$, this is $14$ or at least $18$, never $16$.
+
+Let $d$ be the column where $s$ has its entry $3$. It is a $Z$ column, so it has four entries $4$, in $Z$ rows $t_1,\dots,t_4$ different from $s$. The inner product of $s$ and $t_i$ is $12$ in column $d$, so the other columns contribute exactly $4$. The non-zero entries of $Z$ rows lie in $\{2,3,4\}$, so their products are at least $4$, and the product $4$ arises only as $2\cdot2$. Hence each $t_i$ has an entry $2$ in one of the two columns $e_1,e_2$ where $s$ has its entries $2$. These are not $Y$ columns (shown above). An $X$ column has only one entry $2$, which is that of $s$; a $Z$ column has two entries $2$, so besides $s$ only one row has a $2$ there. So at most two rows other than $s$ have a $2$ in $e_1$ or $e_2$, but the four rows $t_1,\dots,t_4$ need one. This contradiction shows that there is no $Z$ row. Then there is no entry $4$ at all, so there is no $Z$ column either.
+\end{proof}
+
+\begin{lemma}\label{l:Y}
+Let $m\ge2$, and suppose that every row and every column of $A$ has type $X$ or $Y$. Then there is at most one row of type $Y$ and at most one column of type $Y$, and their numbers are equal.
+\end{lemma}
+\begin{proof}
+The entry $m+1$ is different from $m+2$, $2$ and $1$, so it occurs only in $Y$ rows and $Y$ columns, exactly once in each. Hence the number of $Y$ rows equals the number of $Y$ columns, and $w\mapsto\beta(w)=$ the column of the entry $m+1$ of $w$ is a bijection from the $Y$ rows to the $Y$ columns. The entries of a $Y$ column other than its $m+1$ are $0$ or $2$.
+
+Suppose there are two $Y$ rows $w\ne w'$, and put $\beta=\beta(w)$, $\beta'=\beta(w')$. The entry of $w'$ in $\beta$ is $2\varepsilon$ and that of $w$ in $\beta'$ is $2\varepsilon'$, with $\varepsilon,\varepsilon'\in\{0,1\}$; in all other columns both rows have entries $0$ or $2$. Let $t$ be the number of other columns where both have $2$. Then
+\[
+2(m+1)(\varepsilon+\varepsilon')+4t=\lambda=2m+4 .
+\]
+If $\varepsilon+\varepsilon'=2$ the left side is too large, and if $\varepsilon+\varepsilon'=1$ we get $4t=2$. So $\varepsilon=\varepsilon'=0$ and $t=(m+2)/2>0$.
+
+This holds for every pair of distinct $Y$ rows. Every $Y$ column is $\beta(w)$ for some $Y$ row $w$, because its entry $m+1$ lies in a $Y$ row. So a $Y$ row $w'$ is zero in every $Y$ column except $\beta(w')$, where it has $m+1$, and all its $m+2$ entries $2$ lie in $X$ columns. An $X$ column has only one entry $2$, so two distinct $Y$ rows have no column where both have $2$: $t=0$, a contradiction. Hence there is at most one $Y$ row, and so at most one $Y$ column.
+\end{proof}
+
+For odd $m$, Lemma~\ref{l:Y} also follows from parity, as in the first version of this paper: all entries of a $Y$ row are even, so two $Y$ rows have inner product divisible by $4$, while $\lambda=2m+4\equiv2\pmod4$. This is the argument used in the Lean formalisation for $m=3$ (Section~\ref{s:lean}).
+
+\emph{End of the proof.} By Lemmas~\ref{l:types}--\ref{l:Y}, every row and every column is of type $X$, except at most one row and one column of type $Y$. The entry $m+2$ occurs once in each $X$ row and once in each $X$ column and nowhere else, so $\rho(c)=$ the row having $m+2$ in column $c$ is a bijection from the $X$ columns to the $X$ rows. Each $X$ column contains exactly one entry $2$. Write $S(u)$ for the set of columns where row $u$ is non-zero; for an $X$ row, $|S(u)|=2m+3$.
 
 \emph{Complement property.} Let $u$ be an $X$ row whose entry $2$ is in an $X$ column $c$, and $r=\rho(c)$. Then $u\ne r$, and the inner product of $u$ and $r$ is already $2(m+2)=\lambda$ in column $c$, so $S(u)\cap S(r)=\{c\}$; since $2(2m+3)-1=4m+5=v$, $S(u)\cup S(r)$ is the set of all columns.
 
@@ -145,7 +188,7 @@ Now suppose that the entry $2$ of $r$ is also in an $X$ column $c'$, and let $r'
 The map $u\mapsto\rho(q(u))$ is injective, because each $X$ column has only one entry $2$. If there is no $Y$ column, it has no possible values, a contradiction (there are $4m+5>0$ $X$ rows). Otherwise there is exactly one $Y$ row and one $Y$ column. The $Y$ column has $m+2$ entries $2$, all in $X$ rows (its entry $m+1$ is in the $Y$ row); let $E$ be these $m+2$ rows. The $X$ rows not in $E$ have their $2$ in an $X$ column, and there are $(4m+4)-(m+2)=3m+2$ of them; they are mapped injectively into $E$, but $3m+2>m+2$. This contradiction proves Theorem~\ref{t:main}. \qed
 
 \begin{remark}\label{r:m1}
-The hypotheses are used as follows: $m$ odd in Lemma~\ref{l:Y}; $m\ge2$ for type $Y$ and $m>1$ in the inequality $3m+3>2m+4$; and the two identities $2(m+2)=\lambda$, $2(2m+3)-1=v$, which hold exactly when $n=(m+2)^2+1$, in the complement property. For $m=1$ (so $n=10$, $v=9$, $K=8$, $\lambda=6$) a matrix as in Lemma~\ref{l:orbit} exists, for example
+The proof shows more than Theorem~\ref{t:main}: for every $m\ge2$ with $m\notin\{4,7,8\}$, no matrix as in Lemma~\ref{l:orbit} with $v=4m+5$, $K=3m+5$, $\lambda=2m+4$ exists, whether or not $p$ is prime (for $m\ne3,6$ there is no type $Z$, and Lemma~\ref{l:Y} and the end of the proof need only $m\ge2$). For $m=2$ ($n=17$, $13\times13$, $\lambda=8$; here $p=15$) Implementation~1 of Section~\ref{s:search} confirms this: it finds no solution (\texttt{enumA 13 11 14 8}, a fraction of a second). For $m=4,7,8$ we did not decide whether the matrix exists; there $p$ is not prime. The hypotheses are used as follows: $m\ge2$ for type $Y$ and in Lemma~\ref{l:Y}; $m>1$ in the inequality $3m+3>2m+4$; and the two identities $2(m+2)=\lambda$, $2(2m+3)-1=v$, which hold exactly when $n=(m+2)^2+1$, in the complement property. For $m=1$ (so $n=10$, $v=9$, $K=8$, $\lambda=6$) a matrix as in Lemma~\ref{l:orbit} exists, for example
 \[
 \begin{smallmatrix}
 3&2&1&1&1&0&0&0&0\\
@@ -161,6 +204,36 @@ The hypotheses are used as follows: $m$ odd in Lemma~\ref{l:Y}; $m\ge2$ for type
 \]
 with $AA^{\mathsf T}=A^{\mathsf T}A=10I+6J$ (found by Implementation~1 of Section~\ref{s:search}); here $p=9$ is not prime, so it does not come from a collineation, but it shows that the matrix argument needs $m\ge3$.
 \end{remark}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{t:band}}{1.4}: no row types}\label{s:band}
+
+\begin{lemma}\label{l:band}
+Let $m\ge1$ and $0<\lambda<2m+2$ be integers, and $S=m+1+\lambda$. There is no finite sequence of non-negative integers with sum $S$ and $\sum a(a-2)=m^2-1$ in which any two entries have product at most $\lambda$.
+\end{lemma}
+\begin{proof}
+Suppose there is one. Since $a(a-2)\equiv a\pmod 2$, we get $m^2-1\equiv S=m+1+\lambda$, and $m^2-1\equiv m+1\pmod2$, so $\lambda$ is even. (So for odd $\lambda$, in particular for $\lambda=2m+1$, there is nothing more to prove.) Hence $2\le\lambda\le2m$. Let $a_1$ be the largest entry.
+
+If $a_1\ge m+2$, the other entries are at most $\lambda/a_1\le2m/(m+2)<2$, so they are $0$ or $1$, and there are $S-a_1$ entries $1$. Then $a_1(a_1-2)-(S-a_1)=m^2-1$, i.e.\ $a_1^2-a_1=m^2+m+\lambda$. But $a_1^2-a_1\ge(m+2)(m+1)=m^2+3m+2>m^2+m+\lambda$.
+
+If $a_1=m+1$, the other entries are at most $\lambda/(m+1)<2$. As $a_1(a_1-2)=m^2-1$, there is no entry $1$, so $S=m+1$ and $\lambda=0$, a contradiction.
+
+Let $a_1\le m$. If $a_1^2\le\lambda$, then as in the proof of Lemma~\ref{l:types}, $\sum a(a-2)\le(a_1-2)S\le(\sqrt\lambda-2)S$. If $\sqrt\lambda<2$ this is negative, hence less than $m^2-1$. Otherwise it is at most $(\sqrt{2m}-2)(3m+1)$, as $\lambda\le2m$ and $S\le3m+1$, and this is less than $m^2-1$: with $s=\sqrt{2m}$ the inequality reads $s^4-6s^3+12s^2-4s+4>0$, and $s^4-6s^3+12s^2=s^2\bigl((s-3)^2+3\bigr)\ge3s^2$, while $3s^2-4s+4>0$. If $a_1^2>\lambda$, the other entries are at most $c=\lambda/a_1<a_1$ and, as in Lemma~\ref{l:types}, $\sum a(a-2)\le g(a_1)$ with the convex function $g(a)=a^2+\lambda S/a-2S-\lambda$. On $\sqrt\lambda<a_1\le m$ we have $g(a_1)\le\max(g(\sqrt\lambda),g(m))$, where $g(\sqrt\lambda)=(\sqrt\lambda-2)S<m^2-1$ as just shown, and $g(m)=m^2+S(\lambda/m-2)-\lambda\le m^2-\lambda\le m^2-2$, as $\lambda\le2m$. In all cases $\sum a(a-2)<m^2-1$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{t:band}.} Let $\sigma$ be a collineation of prime order $p=n-m$ of a plane of order $n$ fixing a subplane of order $m\ge2$ pointwise. By Lemmas~\ref{l:fixed} and~\ref{l:orbit} there is a $v\times v$ matrix $A$ with $v=n-m^2\ge1$, and each row has sum $K=n-m^2-m=m+1+\lambda$ and $\sum a(a-2)=m^2-1$, with $\lambda=n-(m+1)^2$; two entries of a row have product at most $\lambda$ (Section~\ref{s:orbit}). The hypothesis $(m+1)^2<n<(m+2)^2-1$ means $0<\lambda<2m+2$, so Lemma~\ref{l:band} shows that no row exists. \qed
+
+\emph{Proof of Corollary~\ref{c:band}.} Let $r=\lfloor\sqrt n\rfloor\ge3$ and $m=r-1\ge2$. Then $(m+1)^2=r^2<n$, as $n$ is not a square, and $n<(r+1)^2-1=(m+2)^2-1$, as $n\le(r+1)^2-1$ and $n$ is not one less than a square. Apply Theorem~\ref{t:band}. \qed
+
+\paragraph{The ends of the range.} Lemma~\ref{l:band} fails at both ends, $\lambda=0$ and $\lambda=2m+2$, and there orbit matrices exist. So the range cannot be widened; at the ends, the proof of Lemma~\ref{l:band} breaks where one of its strict inequalities becomes an equality.
+\begin{itemize}
+\item $\lambda=0$, i.e.\ $n=(m+1)^2$: the row $(m+1)$ satisfies the conditions (this is the case $a_1=m+1$), and $A=(m+1)I$ satisfies $AA^{\mathsf T}=A^{\mathsf T}A=nI$. For $m=1$ it is the orbit matrix of the collineation $\mathrm{diag}(1,g,g^2)$ of order $3$ of $\mathrm{PG}(2,4)$, with $g$ of order $3$ in $\mathbb F_4^\times$; its fixed points and lines are exactly those of a triangle (a ``subplane of order $1$''), and the proof of Lemma~\ref{l:orbit} applies unchanged.
+\item $\lambda=2m+2$, i.e.\ $n=(m+2)^2-1=(m+1)(m+3)$: the row $(m+2,1^{2m+1})$ satisfies the conditions for every $m$ (this is the equality case of $a_1=m+2$). For $m=1$, the collineation $\mathrm{diag}(1,g,g^2)$ of order $7$ of $\mathrm{PG}(2,8)$, with $g$ of order $7$ in $\mathbb F_8^\times$, fixes exactly a triangle and has an orbit matrix with $AA^{\mathsf T}=A^{\mathsf T}A=8I+4J$ and rows $(2,2,2)$ (in the case $a_1=m+1$, $\lambda/(m+1)=2$). For general $m$, see the Paley matrices below.
+\end{itemize}
+If $v=4m+3$ is a prime power, let $T$ be the adjacency matrix of the Paley tournament on $\mathbb F_v$ ($T_{xy}=1$ if $y-x$ is a non-zero square). Then $T+T^{\mathsf T}=J-I$ and $TT^{\mathsf T}=T^{\mathsf T}T=(m+1)I+mJ$ (the quadratic residues form a $(4m+3,2m+1,m)$ difference set), so $A=(m+2)I+T$ has row and column sums $3m+3$ and
+\[
+AA^{\mathsf T}=(m+2)^2I+(m+2)(J-I)+(m+1)I+mJ=nI+(2m+2)J,
+\]
+and likewise $A^{\mathsf T}A$, with $n=(m+1)(m+3)$. For example $(m,n,p)=(2,15,13)$, $(4,35,31)$, $(5,48,43)$ with $v=11,19,23$. So on this curve the orbit matrix gives no contradiction, and other arguments are needed. Together with Remark~\ref{r:m1}, this shows that the identities $2(m+2)=\lambda$ and $2(2m+3)-1=v$ used in Section~\ref{s:proof} are essential. All these matrices were checked by \texttt{controls2.py} (Section~\ref{s:checks}).
 
 \section{Computer confirmation for \texorpdfstring{$m=3$}{m=3}}\label{s:search}
 
@@ -234,26 +307,24 @@ $\mathrm{PG}(2,11)$, $\mathbb Z_{19}$ & $7\times7$ & 6 & yes \\
 \end{center}
 For $\mathrm{PG}(2,9)$, $\mathbb Z_{13}$, Implementation~2 finds $5$ classes of $7\times7$ solutions; sorting the $16$ solutions of Implementation~1 by a brute-force canonical form gives the same $5$ classes, and the real orbit matrix lies in one of them (\texttt{canon7.py}). So both programs find solutions when they exist.
 
+\section{Computer checks for Theorems~\texorpdfstring{\ref{t:main}}{1.1} and~\texorpdfstring{\ref{t:band}}{1.4}}\label{s:checks}
+
+The proofs of Theorems~\ref{t:main} and~\ref{t:band} are by hand. The following scripts check their computational steps and test them against examples; each takes seconds, except \texttt{typefree\_map.py} (a few minutes). Two separately written enumerations of row types are used: \texttt{typelib.py} (with \texttt{check\_thm.py}, \texttt{types\_line.py}, \texttt{typefree\_map.py}) and \texttt{vtypes2.py}.
+\begin{itemize}
+\item Row types on $\lambda=2m+4$ (Lemma~\ref{l:types}): \texttt{rowtypes.py} for $m\le60$ and the estimate for $11\le m\le200\,000$; \texttt{types\_line.py} and \texttt{vtypes2.py} list all types for $m\le20$ and $m\le18$. They agree: type $Z$ exactly for $m=3,4,6,7,8$, and for $m=6$ the types are $X=(8,2,1^{13})$, $Y=(7,2^8)$, $Z=(4^4,3,2^2)$. \texttt{check\_thm.py} lists which values occur in which type for $m=6$ (used in Lemma~\ref{l:Z6}). \texttt{controls2.py} evaluates the estimate of Lemma~\ref{l:types} for $7\le m\le10^6$: it fails exactly for $m=7,\dots,10$, which are covered by the enumeration.
+\item Lemma~\ref{l:band}: \texttt{check\_thm.py} evaluates the bound $(\sqrt{2m}-2)(3m+1)<m^2-1$ for $m\le10^6$ and finds no row type for any even $\lambda$ with $0<\lambda<2m+2$ and $m\le40$; \texttt{vtypes2.py} finds none for $m\le60$, and finds row types at $\lambda=0$ and $\lambda=2m+2$ for every $m\le60$. \texttt{typefree\_map.py} shows, for $m\le19$ and $0\le\lambda\le6m$, that every even $\lambda$ outside the range $0<\lambda<2m+2$ has a row type (odd $\lambda$ never has one, by parity).
+\item The ends of the range (Section~\ref{s:band}): \texttt{controls2.py} builds the orbit matrices of $\mathrm{PG}(2,4)$ and $\mathrm{PG}(2,8)$ under $\mathrm{diag}(1,g,g^2)$ and the matrices $(m+2)I+T$ for $m=2,4,5$, and checks $AA^{\mathsf T}=A^{\mathsf T}A=nI+\lambda J$.
+\item $m=2$ on $\lambda=2m+4$ (Remark~\ref{r:m1}): \texttt{enumA 13 11 14 8} finds no solution. This case uses the new argument of Lemma~\ref{l:Y} for even $m$.
+\end{itemize}
+
 \section{Formalisation in Lean for \texorpdfstring{$m=3$}{m=3}}\label{s:lean}
 
 The folder \texttt{lean/} contains a Lean~4 / Mathlib formalisation of the case $n=26$, $p=23$. Its main statement (\texttt{Plane26.no\_collineation\_order23\_fixing\_13\_hand}) is that a projective plane of order $26$ has no collineation $\sigma$ with $\sigma^{23}=1$ and exactly $13$ fixed points; it depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Proved in Lean without \texttt{sorry}:
 \begin{itemize}
 \item the fixed structure and the orbit matrix with $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$ and row and column sums $14$ (Lemma~\ref{l:orbit} for $m=3$), from the axioms of a projective plane;
-\item the proof of Section~\ref{s:proof} for $m=3$: the row types $X$, $Y$, $Z$ (Lemma~\ref{l:types}), at most one $Y$ row (Lemma~\ref{l:Y}), no $Z$ row, the complement property, and the final count. Two steps are organised differently: $Z$ rows are excluded by counting instead of the Fano plane (if $R$ is the set of $Z$ rows with their $1$ in a given column, then $|R|\ge6$, while each column satisfies $3\cdot\#\{2\text{s of }R\}+\#\{3\text{s of }R\}\le3$, so $9|R|\le51$); and the complement property already puts the entry $2$ of every $X$ row into the $Y$ column, so the injection of the last step is not needed.
+\item the proof of Section~\ref{s:proof} for $m=3$: the row types $X$, $Y$, $Z$ (Lemma~\ref{l:types}), at most one $Y$ row (by the parity argument for odd $m$ after Lemma~\ref{l:Y}), no $Z$ row, the complement property, and the final count. Two steps are organised differently: $Z$ rows are excluded by counting instead of the Fano plane (if $R$ is the set of $Z$ rows with their $1$ in a given column, then $|R|\ge6$, while each column satisfies $3\cdot\#\{2\text{s of }R\}+\#\{3\text{s of }R\}\le3$, so $9|R|\le51$); and the complement property already puts the entry $2$ of every $X$ row into the $Y$ column, so the injection of the last step is not needed.
 \end{itemize}
-A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13}) replaces the hand proof by the correctness of a search with the same pruning as Implementation~1 (including a direct proof that a doubly lexical ordering exists), and checks the run of the search by \texttt{native\_decide}, which trusts the Lean compiler; the search reproduces the node counts of Implementation~1 at every level. The reduction to $13$ fixed points (Cigi\'c~\cite{Cig}, see Section~\ref{s:cor}) is not formalised.
-
-\section{Limits of the method}\label{s:limits}
-
-Lemma~\ref{l:orbit} holds for every $(n,m,p)$ with $p=n-m$ prime; it needs $\lambda=n-(m+1)^2\ge0$. On the curve $n=(m+1)(m+3)$ we have
-\[
-v=4m+3,\qquad K=3m+3,\qquad \lambda=2m+2 .
-\]
-If $v=4m+3$ is a prime power, let $T$ be the adjacency matrix of the Paley tournament on $\mathbb F_v$ ($T_{xy}=1$ if $y-x$ is a non-zero square). Then $T+T^{\mathsf T}=J-I$ and $TT^{\mathsf T}=T^{\mathsf T}T=(m+1)I+mJ$ (the quadratic residues form a $(4m+3,2m+1,m)$ difference set), so $A=(m+2)I+T$ has row and column sums $3m+3$ and
-\[
-AA^{\mathsf T}=(m+2)^2I+(m+2)(J-I)+(m+1)I+mJ=nI+(2m+2)J,
-\]
-and likewise $A^{\mathsf T}A$. For example $(m,n,p)=(2,15,13)$, $(4,35,31)$, $(5,48,43)$ with $v=11,19,23$. So on this curve the orbit matrix gives no contradiction, and other arguments are needed. Together with Remark~\ref{r:m1}, this shows that the identities $2(m+2)=\lambda$ and $2(2m+3)-1=v$ used in Section~\ref{s:proof} are essential.
+A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13}) replaces the hand proof by the correctness of a search with the same pruning as Implementation~1 (including a direct proof that a doubly lexical ordering exists), and checks the run of the search by \texttt{native\_decide}, which trusts the Lean compiler; the search reproduces the node counts of Implementation~1 at every level. The reduction to $13$ fixed points (Cigi\'c~\cite{Cig}, see Section~\ref{s:cor}) is not formalised. The formalisation covers only $m=3$; the other cases of Theorem~\ref{t:main}, Lemma~\ref{l:Z6} and Theorem~\ref{t:band} are not formalised.
 
 \section{Proofs of the corollaries}\label{s:cor}
 
@@ -262,7 +333,8 @@ and likewise $A^{\mathsf T}A$. For example $(m,n,p)=(2,15,13)$, $(4,35,31)$, $(5
 \emph{Corollary~\ref{c:group}.} By~\cite{Cig} every prime divisor of the order of the full collineation group lies in $\{3,5,13,23\}$. If $23$ divided it, the group would contain an element of order $23$ by Cauchy's theorem, contrary to Corollary~\ref{c:23}. \qed
 
 \section*{Files}
-\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).
+{\raggedright
+\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/typelib.py}, \texttt{code/check\_thm.py}, \texttt{code/types\_line.py}, \texttt{code/typefree\_map.py}, \texttt{code/vtypes2.py}, \texttt{code/controls2.py} (checks of Section~\ref{s:checks}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).\par}
 
 \begin{thebibliography}{9}
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.

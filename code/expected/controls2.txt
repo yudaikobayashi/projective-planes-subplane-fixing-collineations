@@ -1,0 +1,6 @@
+PG(2,4)/Z3: v=3 lam=0 (2m+2=4) AAt=nI+lamJ: True rowtypes [(2,)]
+PG(2,8)/Z7: v=7 lam=4 (2m+2=4) AAt=nI+lamJ: True rowtypes [(2, 2, 2)]
+Paley m=2 v=11 n=15 lam=6: AAt=nI+lamJ: True rowtypes [(4, 1, 1, 1, 1, 1)]
+Paley m=4 v=19 n=35 lam=10: AAt=nI+lamJ: True rowtypes [(6, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+Paley m=5 v=23 n=48 lam=12: AAt=nI+lamJ: True rowtypes [(7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+lam=2m+4: endpoint bound fails for m in [7,1e6]: [7, 8, 9, 10]

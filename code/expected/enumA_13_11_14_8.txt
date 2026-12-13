@@ -1,0 +1,12 @@
+level 0 nodes 1
+level 1 nodes 2
+level 2 nodes 18
+level 3 nodes 125
+level 4 nodes 372
+level 5 nodes 358
+level 6 nodes 243
+level 7 nodes 160
+level 8 nodes 97
+level 9 nodes 46
+level 10 nodes 12
+solutions 0

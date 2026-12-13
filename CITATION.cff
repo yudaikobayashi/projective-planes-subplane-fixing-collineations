@@ -6,7 +6,8 @@ authors:
   - family-names: "Kobayashi"
     given-names: "Yudai"
     alias: "yudaikobayashi"
-abstract: "Let m >= 3 be odd, n = (m+2)^2 + 1, and p = n - m prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise: the orbit matrix A with A A^T = A^T A = nI + (2m+4)J does not exist. The first case m = 3 shows that a projective plane of order 26 has no collineation of order 23, so its collineation group is a {3,5,13}-group, as conjectured by Cigic (1986). For m = 3 the result was also confirmed by an exhaustive computer search with two separately written programs and by a Lean 4 formalization of the proof (standard axioms only). Derivations, programs and the formalization were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+abstract: "Let m >= 3, n = (m+2)^2 + 1, and p = n - m prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise: the orbit matrix A with A A^T = A^T A = nI + (2m+4)J does not exist. Version 1 assumed m odd; version 2 removes this assumption (new cases m = 0 mod 6, e.g. (n, p) = (65, 59), (401, 383), (677, 653)). Version 2 also proves that if p = n - m is prime and (m+1)^2 < n < (m+2)^2 - 1, not even a single row of the orbit matrix exists, so there is no such collineation; at both ends of this range orbit matrices exist. The first case m = 3 shows that a projective plane of order 26 has no collineation of order 23, so its collineation group is a {3,5,13}-group, as conjectured by Cigic (1986). For m = 3 the result was also confirmed by an exhaustive computer search with two separately written programs and by a Lean 4 formalization of the proof (standard axioms only; Lean covers only m = 3). Derivations, programs and the formalization were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+version: "2"
 date-released: 2026-12-14
 url: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
 repository-code: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
@@ -20,6 +21,8 @@ keywords:
   - "collineation of order 23"
   - "orbit matrix"
   - "subplane"
+  - "fixed subplane"
+  - "collineation of prime order"
   - "Cigic conjecture"
   - "Lean 4"
   - "formalization"
@@ -31,4 +34,5 @@ preferred-citation:
       given-names: "Yudai"
   year: 2026
   url: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
-  notes: "Not peer reviewed"
+  version: "2"
+  notes: "Version 2. Not peer reviewed"
