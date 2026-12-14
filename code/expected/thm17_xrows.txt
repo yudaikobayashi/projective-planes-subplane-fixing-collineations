@@ -1,0 +1,69 @@
+== (A) identity: True
+   > 0 for 2 <= j <= 300, 5j-1 <= m < 5j+199, 0 <= y <= 2j+1: True
+   j = 1: > 0 for 7 <= m < 500, 0 <= y <= 3: True
+== (B) arithmetically consistent class data with x >= 1
+   j=1 (no Y-Y arrows), m in 1..44: [4]
+   j=3 (no Y-Y arrows), m in 1..54: [2]
+   j=5 (no Y-Y arrows), m in 1..64: [2, 4]
+   j=7 (no Y-Y arrows), m in 1..74: [2, 3, 4, 6]
+   j=2 (e >= 0 Y-Y arrows), m in 1..49: [1, 2, 3]
+   j=4 (e >= 0 Y-Y arrows), m in 1..59: [1, 2, 3, 4, 5]
+== (D) Paley (m=2, j=0): A A^T = A^T A = nI + lam J: True ; identity sum G = 4m+2+2(p+q): True ; twins: 0 (classes are single indices, |C| = 2j+1-y = 1 )
+== (E) one arrow between Y indices needs 4t = 2j: {1: False, 2: True, 3: False, 4: True, 5: False, 6: True, 7: False, 8: True}
+   p = n - m even for even k (k = 0..12, m = 1..60): True
+== (F) cases: (n, m, p) with p prime, m >= m0; flags: BR(n) / BR(m) = Bruck-Ryser excludes that order,
+   m pp / n pp = prime power (a plane of that order exists)
+   k=5, m >= 12: (329,16,313)[BR(n),m pp] (366,17,349)[BR(n),m pp] (630,23,607)[BR(n),m pp] (734,25,709)[BR(n),m pp] (905,28,877) (966,29,937)[BR(n),m pp] (1094,31,1063)[BR(n),m pp] (1161,32,1129)[BR(n),m pp] (1526,37,1489)[BR(n),m pp] (1605,38,1567)[BR(n),BR(m)] (2030,43,1987)[BR(n),m pp] (2606,49,2557)[BR(n),m pp]
+     neither order excluded by Bruck-Ryser: [(905, 28, 877), (4361, 64, 4297), (8105, 88, 8017), (13001, 112, 12889)]
+   k=7, m >= 19: (683,24,659)[n pp] (848,27,821)[m pp] (1943,42,1901)[BR(m)] (2507,48,2459) (3143,54,3089)[BR(m)] (5936,75,5861) (6407,78,6329)[BR(m)] (7928,87,7841) (11456,105,11351)[BR(m)] (14168,117,14051) (14891,120,14771)[n pp] (19607,138,19469)[BR(m)]
+     neither order excluded by Bruck-Ryser: [(683, 24, 659), (848, 27, 821), (2507, 48, 2459), (5936, 75, 5861)]
+   k=9, m >= 24: (685,24,661) (850,27,823)[m pp] (909,28,881) (970,29,941)[m pp] (1234,33,1201)[BR(m)] (1530,37,1493)[m pp] (1609,38,1571)[BR(m),n pp] (1773,40,1733) (2125,44,2081) (2313,46,2267)[BR(m)] (2713,50,2663)[n pp] (2818,51,2767)
+     neither order excluded by Bruck-Ryser: [(685, 24, 661), (850, 27, 823), (909, 28, 881), (970, 29, 941)]
+   k=11, m >= 29: (1100,31,1069)[m pp] (2036,43,1993)[m pp] (2127,44,2083) (2315,46,2269)[BR(m)] (3375,56,3319) (3732,59,3673)[m pp] (3980,61,3919)[m pp] (5636,73,5563)[m pp] (7755,86,7669)[BR(m)] (9227,94,9133)[BR(m),n pp] (14411,118,14293)[BR(m),n pp] (14652,119,14533)
+     neither order excluded by Bruck-Ryser: [(1100, 31, 1069), (2036, 43, 1993), (2127, 44, 2083), (3375, 56, 3319)]
+   k=13, m >= 34: (1949,42,1907)[BR(m),n pp] (3857,60,3797)[BR(n)] (5489,72,5417)[BR(n)] (5942,75,5867)[BR(n)] (8477,90,8387) (9617,96,9521)[BR(n)] (12782,111,12671)[BR(n)] (14174,117,14057)[BR(n)] (17969,132,17837)[BR(n)] (22214,147,22067)[BR(n)] (24977,156,24821)[n pp] (27902,165,27737)[BR(n),BR(m)]
+     neither order excluded by Bruck-Ryser: [(8477, 90, 8387), (24977, 156, 24821), (33137, 180, 32957)]
+   k=15, m >= 39: (1696,39,1657) (1864,41,1823)[m pp] (2040,43,1997)[m pp] (2131,44,2087)[n pp] (2224,45,2179) (2319,46,2273)[BR(m)] (2515,48,2467) (2931,52,2879) (3264,55,3209) (3379,56,3323) (3615,58,3557) (3736,59,3677)[m pp]
+     neither order excluded by Bruck-Ryser: [(1696, 39, 1657), (1864, 41, 1823), (2040, 43, 1997), (2131, 44, 2087)]
+== (C) local models (three X rows)
+   j=3 m= 2: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 3: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 4: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 5: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 6: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 7: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 8: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m= 9: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m=10: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m=11: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=3 m=12: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=13: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=14: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=15: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=16: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=17: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3 m=18: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=3: infeasible from m = {'a': 7, 'b': 7, 'c': 12}  (hand bounds a, b: 5j-2 = 13; c: 5j-1 = 14)
+   j=4 m= 2: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 3: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 4: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 5: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 6: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 7: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 8: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m= 9: {'a': 'FEAS', 'b': 'FEAS', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=10: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=11: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=12: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=13: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=14: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=15: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=16: {'a': 'INF', 'b': 'INF', 'c': 'FEAS', 'ctrl': 'FEAS'}
+   j=4 m=17: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=18: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=19: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=20: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=21: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=22: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4 m=23: {'a': 'INF', 'b': 'INF', 'c': 'INF', 'ctrl': 'FEAS'}
+   j=4: infeasible from m = {'a': 10, 'b': 10, 'c': 17}  (hand bounds a, b: 5j-2 = 18; c: 5j-1 = 19)

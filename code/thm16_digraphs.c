@@ -17,7 +17,7 @@
 
    usage: thm16_digraphs y mask mlo sym
           mask: 1 = (L), 2 = (N), 4 = (Pi); 7 = all three
-   Expected (paper, Section 7, and code/README.md):
+   Expected (paper, Section 8, and code/README.md):
      mask 7, mlo 13, y = 1..7: 0 survivors (Lemma 5.12; y <= 4 are also covered by Lemma 5.11);
      mask 5 (L)+(Pi), y = 5: 0;  mask 3 (L)+(N), y = 6, 7: 0  -- the conditions used in the proof;
      controls: mask 3, y = 5 and mask 5, y = 6 have survivors (the other condition is needed),

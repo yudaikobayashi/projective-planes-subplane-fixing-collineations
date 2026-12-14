@@ -1,0 +1,37 @@
+== (A) positive controls
+   j=2 m=3 v=19 n=28 lam=12 mu=3 h=1 eps=0.2915 lambda2(S)=1.2851 max|X_r & X_r'|=1
+      {'AAt': True, 'oriented': True, 'deg 2mu': True, 'TTt': True, 'normal': True, 'lam2(S)<=1+eps': True, 'eps formula': True, 'lammin(J-I-S)>=-2-eps': True, 'local (a),(c),(d),(e)': True, '(C_h)': True}
+      (conclusions needing mu > 5h) G_i bipartite for all i: False; all degrees <= 1: False; mu > 5h: False
+   j=8 m=3 v=31 n=40 lam=24 mu=6 h=4 eps=1.3246 lambda2(S)=1.5109 max|X_r & X_r'|=4
+      {'AAt': True, 'oriented': True, 'deg 2mu': True, 'TTt': True, 'normal': True, 'lam2(S)<=1+eps': True, 'eps formula': True, 'lammin(J-I-S)>=-2-eps': True, 'local (a),(c),(d),(e)': True, '(C_h)': True}
+      (conclusions needing mu > 5h) G_i bipartite for all i: False; all degrees <= 1: False; mu > 5h: False
+   all identities hold in both: True
+== (B) chi(-theta) identity: True
+   end values t=3, t=s-2: True True
+   chi(-theta) > 0  <=>  lambda_min < -theta: mismatches 0
+   end values at s=24, eps=1/5: 0.072 3.872
+== (C) lambda_1(P3) = 1.414214  lambda_2(C7) = 1.24698  lambda_2(S(3,3)) = 1.302776
+== (D) Lemma 6.12: the three ranges
+   h=2, 14 <= mu < 1000, z0=14: True {'(i) mu>5h, eps<2cos(2pi/7)-1': True, '(ii) clique ends': True, '(iii) |R|-z0>2mu, |R|>=2z0-1': True, '(iv) L conditions': True}
+   h=3, 18 <= mu < 1000, z0=19: True {'(i) mu>5h, eps<2cos(2pi/7)-1': True, '(ii) clique ends': True, '(iii) |R|-z0>2mu, |R|>=2z0-1': True, '(iv) L conditions': True}
+   h>=4, mu>=6h, z0=23, eps<1/5 (4 <= h <= 200, 6h <= mu <= 6h+300): True
+   f3, f4 at (s, eps) = (15, 7/50), (20, 11/62), (24, 1/5): [(0.0449, 1.4449), (0.239, 2.9002), (0.072, 3.872)]
+   the drop-the-positive-term bound 4mu^2-(26+20h)mu+16h^2+36h+18 at (h,mu)=(2,14),(3,18): [14, 18]
+== (E) least mu0 with all conditions for mu0 <= mu < 400 (exact eps, least z0)
+   h= 1 j= 2: mu0=  9  odd m >=  15  z0=11  5j-1=9
+   h= 2 j= 4: mu0= 14  odd m >=  23  z0=14  5j-1=19
+   h= 3 j= 6: mu0= 18  odd m >=  29  z0=19  5j-1=29
+   h= 4 j= 8: mu0= 22  odd m >=  35  z0=24  5j-1=39
+   h= 5 j=10: mu0= 26  odd m >=  41  z0=29  5j-1=49
+   h= 6 j=12: mu0= 31  odd m >=  49  z0=31  5j-1=59
+   h= 7 j=14: mu0= 36  odd m >=  57  z0=33  5j-1=69
+   h= 8 j=16: mu0= 41  odd m >=  65  z0=34  5j-1=79
+   h= 9 j=18: mu0= 46  odd m >=  73  z0=35  5j-1=89
+   h=10 j=20: mu0= 51  odd m >=  81  z0=36  5j-1=99
+   h=11 j=22: mu0= 56  odd m >=  89  z0=36  5j-1=109
+   h=12 j=24: mu0= 61  odd m >=  97  z0=37  5j-1=119
+   h=13 j=26: mu0= 66  odd m >= 105  z0=38  5j-1=129
+   h=14 j=28: mu0= 71  odd m >= 113  z0=38  5j-1=139
+   h=15 j=30: mu0= 76  odd m >= 121  z0=38  5j-1=149
+== (F) uniform h >= 4, mu >= 6h: min coefficient of (L(c0)-RHS)2mu|R|: 32 ; of L'(c0)mu|R|: 16
+== (G) k = 7: {19: (429, {3: 1, 11: 1, 13: 1}), 21: (515, {5: 1, 103: 1})}

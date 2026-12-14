@@ -9,7 +9,7 @@ mkdir -p out
 python rowtypes.py > out/rowtypes.txt
 gcc -O2 -o enumA enumA.c
 
-# Checks for Theorems 1.1 and 1.4 (paper, Section 7). Seconds each, typefree_map.py about 3 min.
+# Checks for Theorems 1.1 and 1.4 (paper, Section 8). Seconds each, typefree_map.py about 3 min.
 python check_thm.py > out/check_thm.txt
 python types_line.py 1 20 > out/types_line_1.txt                 # requires sympy
 python vtypes2.py line 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 > out/vtypes2_line.txt
@@ -19,7 +19,7 @@ python typefree_map.py 19 6 > out/typefree_map.txt
 # m = 2 on lam = 2m+4 (13 x 13, A A^T = 17I + 8J): no solution (paper, Remark 3.5).
 ./enumA 13 11 14 8 > out/enumA_13_11_14_8.txt
 
-# Checks for Theorem 1.6 (paper, Sections 5 and 7): n = (m+2)^2 + 3, lam = 2m+6, m >= 12.
+# Checks for Theorem 1.6 (paper, Sections 5 and 8): n = (m+2)^2 + 3, lam = 2m+6, m >= 12.
 python thm16_types.py > out/thm16_types.txt                        # row types (Lemma 5.2), seconds
 python thm16_count.py > out/thm16_count.txt                        # Lemmas 5.8, 5.9, 5.11, Remark 5.13; seconds; sympy
 python thm16_local.py full 12 15 16 20 26 > out/thm16_local_full.txt  # Lemmas 5.4-5.7, a few minutes; ortools
@@ -41,6 +41,11 @@ gcc -O2 -o thm16_digraphs thm16_digraphs.c
   for y in 3 4 5 6 7; do ./thm16_digraphs $y 7 1 1; done
 } > out/thm16_digraphs.txt
 python thm16_allY.py > out/thm16_allY.txt                         # all rows of type Y (Section 5.4), seconds
+
+# Checks for Theorem 1.7 (paper, Sections 6 and 8): n = (m+2)^2 + k, k = 2j - 1 >= 5, lam = 2m+2+2j.
+python thm17_types.py > out/thm17_types.txt                        # row types (Lemma 6.2), seconds
+python thm17_xrows.py > out/thm17_xrows.txt                        # rows of type X (Lemmas 6.4-6.7), cases; under a minute; sympy, ortools
+python thm17_allY.py > out/thm17_allY.txt                          # all rows of type Y (Section 6.3), seconds; numpy, sympy
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt
