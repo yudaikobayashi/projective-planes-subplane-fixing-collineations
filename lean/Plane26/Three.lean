@@ -23,8 +23,9 @@ collineation of order `p` fixing a subplane of order `m` pointwise gives a `v ×
    indices, contradicting the row and column sums.
 5. **All rows `Y`, `m` odd**: reduced to an oriented graph (`allY_graph`, Lemma `l:allY`,
    structure `AllYGraph`). The rest of Section `s:allY` (Lemmas `l:spec`--`l:components`) is
-   **not** formalised; its statement is `AllYGraphExcluded μ`, a hypothesis of
-   `Three.no_collineation_of`. Lemma `l:spec`(a) is proved as a quadratic-form inequality
+   stated here as `AllYGraphExcluded μ`, a hypothesis of `Three.no_collineation_of`; it is proved
+   for `μ ≥ 9` in `Plane26/ThreeAllY.lean` (`Three.allYGraphExcluded`), which also gives the
+   hypothesis-free `Three.no_collineation`. Lemma `l:spec`(a) is proved as a quadratic-form inequality
    without eigenvalues (`AllYGraph.quad`), with the test-vector form used for `λ₂`
    (`AllYGraph.two_sets`).
 
@@ -851,8 +852,8 @@ structure AllYGraph (μ : ℕ) (T : ι → ι → ℕ) : Prop where
   cogram : ∀ i j, i ≠ j → ∑ l, T l i * T l j = if T i j + T j i = 1 then 1 else μ
 
 /-- The open part of Theorem 1.6 (Section `s:allY` of the paper, Lemmas `l:spec`--`l:components`):
-no oriented graph as in `AllYGraph μ` exists. The paper proves this for `μ ≥ 9`; it is not
-formalised here. -/
+no oriented graph as in `AllYGraph μ` exists. The paper proves this for `μ ≥ 9`; the Lean proof
+is `Three.allYGraphExcluded` in `Plane26/ThreeAllY.lean`. -/
 def AllYGraphExcluded (μ : ℕ) : Prop :=
   ∀ (κ : Type) [Fintype κ] (T : κ → κ → ℕ), AllYGraph μ T → False
 
@@ -1148,7 +1149,8 @@ end Three
 
 /-- **Theorem 1.6**, with the spectral part as a hypothesis. Let `m ≥ 12`, `n = (m + 2)² + 3`, and
 let `p = n - m` be prime. Assume `Three.AllYGraphExcluded μ` for all `μ ≥ 9` (Lemmas
-`l:spec`--`l:components` of the paper, not formalised). Then a projective plane of order `n` has no
+`l:spec`--`l:components` of the paper, proved in `Plane26/ThreeAllY.lean`; see `Three.no_collineation`
+there for the version without this hypothesis). Then a projective plane of order `n` has no
 collineation `σ` of order `p` (`σ ^ p = 1`, `σ ≠ 1`) that fixes a subplane of order `m` pointwise.
 The hypothesis is used only for odd `m` and an orbit matrix all of whose rows have type `Y`. -/
 theorem Three.no_collineation_of {P L : Type*} [Fintype P] [Fintype L] {n : ℕ}
