@@ -1,4 +1,4 @@
-"""thm16_local.py -- local configurations in the proof of Theorem 1.6 (paper, Section 5, Lemmas 5.3-5.6).
+"""thm16_local.py -- local configurations in the proof of Theorem 1.6 (paper, Section 5, Lemmas 5.4-5.7).
 
 Setting: lam = 2m+6, v = 4m+7, every row and column of type X = (m+2, 2^2, 1^(2m+1)) or Y = (m+1, 2^(m+3)),
 normal form A = D + B (D_ii = m+2 for X, m+1 for Y; B in {0,1,2}, zero diagonal; an entry 1 only in an X row
@@ -10,28 +10,28 @@ The rows and columns of S are complete: every other index l is described only by
 profile.  Imposed: the entry restrictions above, the type of every row and column of S, at most 2 (X) or
 m+3 (Y) entries 2 in every other row and column, D_i B_li + D_l B_il <= lam, and the exact row and column
 inner products lam for every pair in S (these are linear in the N_profile).  Nothing from the proof
-(twins, Lemmas 5.3-5.6) is put into the model.
+(twins, Lemmas 5.4-5.7) is put into the model.
 
 Checks (expected result in brackets; INF = no solution, FEAS = a solution exists):
   T_ctrl   path u -> c -> c' in X only                                         [FEAS]  positive control
-  T_negG   ... and B_uc' + B_c'u >= 1            (Lemma 5.3: u, c' are twins)    [INF]
-  T_negS   ... and |R_u cap R_c'| != 2m+2         (Lemma 5.3)                   [INF]
+  T_negG   ... and B_uc' + B_c'u >= 1            (Lemma 5.4: u, c' are twins)    [INF]
+  T_negS   ... and |R_u cap R_c'| != 2m+2         (Lemma 5.4)                   [INF]
   T_neg2a  ... and c' has no 2 in a column where u has 2, other than c          [INF]
   T_neg2b  ... and c' has a 2 in a column where u is 0                          [INF]
-  T2       u -> c, u -> c2, c -> c', c2 -> c2' all X                 (Lemma 5.4) [INF]
+  T2       u -> c, u -> c2, c -> c', c2 -> c2' all X                 (Lemma 5.5) [INF]
   T2_ctrl  the same without c2 -> c2'                                           [FEAS]  positive control
-  T3_negX  path u -> c -> c', X row r -> c', c' -> e (e X)           (Lemma 5.5) [INF]
-  T3_negX4 the same without e (4 indices; Lemma 5.4 needs the row of e)         [FEAS]  shows e is needed
-  T3_negY  path u -> c -> c', Y row r -> c', not r -> u              (Lemma 5.5) [INF]
+  T3_negX  path u -> c -> c', X row r -> c', c' -> e (e X)           (Lemma 5.6) [INF]
+  T3_negX4 the same without e (4 indices; Lemma 5.5 needs the row of e)         [FEAS]  shows e is needed
+  T3_negY  path u -> c -> c', Y row r -> c', not r -> u              (Lemma 5.6) [INF]
   T3_ctrl  path u -> c -> c', Y row r -> c' and r -> u                         [FEAS]  positive control
-  Q        path u -> c -> c', Y rows r -> c', s -> c                 (Lemma 5.6) [INF]
+  Q        path u -> c -> c', Y rows r -> c', s -> c                 (Lemma 5.7) [INF]
   Q_ctrl1  without s                                                            [FEAS]  positive control
   Q_ctrl2  with s but not s -> c                                                [FEAS]  positive control
-  Pt_negG  path c' -> c -> u (transposed) and B_uc' + B_c'u >= 1   (Lemma 5.3, A^T) [INF]
-  NoPath4  path f -> u -> c -> c' in X alone                                    [FEAS]  (Corollary 5.7 needs r, s)
+  Pt_negG  path c' -> c -> u (transposed) and B_uc' + B_c'u >= 1   (Lemma 5.4, A^T) [INF]
+  NoPath4  path f -> u -> c -> c' in X alone                                    [FEAS]  (Lemma 5.7 needs r, s)
 Usage: python thm16_local.py full m1 m2 ...       all checks (expected as above; needs m >= 7)
        python thm16_local.py threshold m1 m2 ... T_ctrl, T_negG, T_negS, Q only; for m = 5, 6 T_negG and
-                                                  T_negS are expected FEAS (so "m >= 7" in Lemma 5.3 is sharp)
+                                                  T_negS are expected FEAS (so "m >= 7" in Lemma 5.4 is sharp)
 Requires ortools (CP-SAT).  Each check takes seconds, the 5-index ones up to about a minute.
 """
 import itertools

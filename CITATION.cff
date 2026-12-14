@@ -6,8 +6,8 @@ authors:
   - family-names: "Kobayashi"
     given-names: "Yudai"
     alias: "yudaikobayashi"
-abstract: "Let m >= 3, n = (m+2)^2 + 1, and p = n - m prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise: the orbit matrix A with A A^T = A^T A = nI + (2m+4)J does not exist. Version 1 assumed m odd; version 2 removes this assumption (new cases m = 0 mod 6, e.g. (n, p) = (65, 59), (401, 383), (677, 653)). Version 2 also proves that if p = n - m is prime and (m+1)^2 < n < (m+2)^2 - 1, not even a single row of the orbit matrix exists, so there is no such collineation; at both ends of this range orbit matrices exist. Version 3 adds: if m >= 12 is even, n = (m+2)^2 + 3 and p = n - m = m^2 + 3m + 7 is prime, there is again no such collineation (the orbit matrix with A A^T = A^T A = nI + (2m+6)J does not exist); the first case is (n, m, p) = (327, 16, 311); odd m is open. The first case m = 3 shows that a projective plane of order 26 has no collineation of order 23, so its collineation group is a {3,5,13}-group, as conjectured by Cigic (1986). For m = 3 the result was also confirmed by an exhaustive computer search with two separately written programs and by a Lean 4 formalization of the proof (standard axioms only; Lean covers only m = 3). Derivations, programs and the formalization were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
-version: "3"
+abstract: "Let m >= 3, n = (m+2)^2 + 1, and p = n - m prime. A projective plane of order n has no collineation of order p fixing a subplane of order m pointwise: the orbit matrix A with A A^T = A^T A = nI + (2m+4)J does not exist. Version 1 assumed m odd; version 2 removes this assumption (new cases m = 0 mod 6, e.g. (n, p) = (65, 59), (401, 383), (677, 653)). Version 2 also proves that if p = n - m is prime and (m+1)^2 < n < (m+2)^2 - 1, not even a single row of the orbit matrix exists, so there is no such collineation; at both ends of this range orbit matrices exist. Version 3 added the case n = (m+2)^2 + 3 for even m >= 12; version 4 extends it to all m >= 12: if m >= 12, n = (m+2)^2 + 3 and p = n - m = m^2 + 3m + 7 is prime, there is again no such collineation (the orbit matrix with A A^T = A^T A = nI + (2m+6)J does not exist for any m >= 12 other than m = 13); the first cases are (n, m, p) = (292, 15, 277), (327, 16, 311), (364, 17, 347). For odd m the orbit matrices all of whose rows have the type (m+1, 2^(m+3)) are excluded by a spectral argument for m >= 15; for m = 3 such a matrix exists. The first case m = 3 shows that a projective plane of order 26 has no collineation of order 23, so its collineation group is a {3,5,13}-group, as conjectured by Cigic (1986). For m = 3 the result was also confirmed by an exhaustive computer search with two separately written programs and by a Lean 4 formalization of the proof (standard axioms only; Lean covers only m = 3). Derivations, programs and the formalization were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+version: "4"
 date-released: 2026-12-14
 url: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
 repository-code: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
@@ -34,5 +34,5 @@ preferred-citation:
       given-names: "Yudai"
   year: 2026
   url: "https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations"
-  version: "3"
-  notes: "Version 3. Not peer reviewed"
+  version: "4"
+  notes: "Version 4. Not peer reviewed"

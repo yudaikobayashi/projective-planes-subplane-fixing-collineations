@@ -1,28 +1,48 @@
 (1) symbolic derivation
-    2 n_1 identity: True
-    x <= n_0 + x_0  <=>  2me + sum(g^2+b^2) <= (m+3)y^2-(m+1)y-8m-14: True
-    even m, LHS - RHS >= f(y) + 8m + 14: True
-    f(y), y = 0..11: [0, -2, -9, -18, -26, -30, -27, -14, 12, 54, 115, 198]
-    f increasing for y >= 6 (f' = 3y^2/2 - 8y + 3/2 > 0): True ; min f = -30 at y = [5]
-(2) even m in [12,200], all y in [0,4m+7]
-    surviving (m, y): []
-(3) positive control m = 3, v = 19
+    2P_w = (m+3)(3-y) + (m-3)beta + (m+1)gamma + 2S+: True
+    2P_w = (2-f_w)m + 3(3-y) - 3beta + gamma + 2S+: True
+    sum_w 2P_w = (m+3)y(3-y) + (2m-2)e + 2 sum gamma^2: True
+    4n_2 = m(16-4y+F) + 5y^2-21y+28-2F-2 sum gamma^2: True
+    no X-path <=> 2me + Q <= (m+3)y^2-(m+1)y-8m-14: True
+    the same <=> m(8-F) + Q <= 3y^2-y-14: True
+(2) Lemma 5.11: y outside {5,6,7}, 12 <= m <= 401, 0 <= y <= 2m+2
+    y = 4: survives for 1 values of m in [12, 12] (m = [12])
+    y = 5: survives for 390 values of m in [12, 401]
+    y = 6: survives for 390 values of m in [12, 401]
+    y = 7: survives for 390 values of m in [12, 401]
+(3) even m (tournament)
+    LHS - RHS >= psi(y) + 8m + 14: True
+    psi(y), y = 0..11: [0, -2, -9, -18, -26, -30, -27, -14, 12, 54, 115, 198]
+    psi increasing for y >= 6: True ; min psi = -30 at y = [5]
+    even m in [12,200], all y in [0,4m+7], surviving (m, y): []
+(4) positive control m = 3, v = 19
     A A^T = A^T A = 28I + 12J: True ; row sums: [16] (K = 3m+7 = 16)
     every row of type Y = (m+1, 2^(m+3)) = (4, 2^6): True
     y = 19, x = 0, e = 114, non-adjacent Y pairs = 57 (so not a tournament)
     identity: 2 n_1 = 0 = 0
-    inequality: LHS = 2052, RHS = 2052, holds: True, equality: True
-(4) even m in [12,100] with p = m^2+3m+7 prime
+    (Pi): LHS = 2052, RHS = 2052, holds: True, equality: True
+(5) m in [12,100] with p = m^2+3m+7 prime
+    m= 15 n=  292 p=  277  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 16 n=  327 p=  311  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: True
+    m= 17 n=  364 p=  347  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
     m= 20 n=  487 p=  467  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 22 n=  579 p=  557  n mod 4 = 3  BR excludes order n: False  BR excludes order m: True  m prime power: False
     m= 26 n=  787 p=  761  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 30 n= 1027 p=  997  n mod 4 = 3  BR excludes order n: False  BR excludes order m: True  m prime power: False
+    m= 31 n= 1092 p= 1061  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
+    m= 37 n= 1524 p= 1487  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
+    m= 41 n= 1852 p= 1811  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
+    m= 47 n= 2404 p= 2357  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
     m= 50 n= 2707 p= 2657  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
+    m= 61 n= 3972 p= 3911  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
     m= 66 n= 4627 p= 4561  n mod 4 = 3  BR excludes order n: False  BR excludes order m: True  m prime power: False
+    m= 71 n= 5332 p= 5261  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: True
     m= 72 n= 5479 p= 5407  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
+    m= 75 n= 5932 p= 5857  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 76 n= 6087 p= 6011  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 82 n= 7059 p= 6977  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
+    m= 85 n= 7572 p= 7487  n mod 4 = 0  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 90 n= 8467 p= 8377  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 92 n= 8839 p= 8747  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
     m= 96 n= 9607 p= 9511  n mod 4 = 3  BR excludes order n: False  BR excludes order m: False  m prime power: False
+    p for m = 12, 13, 14: [(12, 187, {11: 1, 17: 1}), (13, 215, {5: 1, 43: 1}), (14, 245, {5: 1, 7: 2})]

@@ -1,0 +1,27 @@
+(0) symbolic identities
+    4q - (2mu-1)^2 = 3: True
+    row identity of Lemma 5.16(e): 2mu^2 + 4mu^3 - (mu-1)*4mu = 4mu^3 - 2mu^2 + 4mu: True
+    (C) at c = 4mu^2-12mu minus right side >= mu(4mu^2-46mu+95): True ; roots of 4mu^2-46mu+95: [2.698, 8.802]
+(A) positive control m = 3, Z_19, connection set {8,10,12,13,15,18}
+    A A^T = A^T A = 28I + 12J: True; eps = 0.2915; lambda_2(G_T) = 1.2851 <= 1+eps; lambda_min(N) = -2.2851 >= -2-eps
+    all identities hold at all 19 vertices; c_i = [21]
+    conclusions that need larger mu fail here, as they must: max degree of G_i = 3 (>= 2), odd cycle in some G_i: True
+(B) clique lemma
+    closed form vs eigenvalues, mismatches: 0
+    s0 for mu = 3..25: {3: 13, 4: 17, 5: 18, 6: 15, 7: 13, 8: 12, 9: 12, 10: 11, 11: 11, 12: 11, 13: 10, 14: 10, 15: 10, 16: 10, 17: 10, 18: 10, 19: 10, 20: 10, 21: 10, 22: 10, 23: 9, 24: 9, 25: 9}
+    9 <= mu <= 2000, s >= 12, t = 3 and t = s-2 (the ends; the left side is concave in t), violations: 0
+    uniform bound eps < 3/(4mu-2) <= 3/34 for mu >= 9: True; s = 12 at eps = 3/34: t=3 excluded True, t=s-2 excluded True
+(C) Lemma 5.18 conditions
+    mu=   6 m=   9: case II False, min edges 48 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu False
+    mu=   7 m=  11: case II False, min edges 84 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu False
+    mu=   8 m=  13: case II False, min edges 128 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu False
+    mu=   9 m=  15: case II True, min edges 180 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu True
+    mu=  10 m=  17: case II True, min edges 240 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu True
+    mu=  20 m=  37: case II True, min edges 1280 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu True
+    mu= 100 m= 197: case II True, min edges 38400 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu True
+    mu=1000 m=1997: case II True, min edges 3984000 >= 4mu^2-16mu True, (C) violated for all c >= 4mu^2-12mu True
+    mu in [6,1000] where a condition fails (mu, caseII, edges, (C)): [(6, False, True, False), (7, False, True, False), (8, False, True, False)]
+(D) small spectra
+    lambda_1(P_3) = 1.4142; lambda_2(C_7) = 1.2470 = 2cos(2pi/7); lambda_2(S(3,3)) = 1.3028 = (sqrt13-1)/2
+    eps(3) = 0.2915, eps(6) = 0.1355, eps(9) = 0.0880; eps decreasing: True
+done

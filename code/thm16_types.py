@@ -1,4 +1,4 @@
-"""thm16_types.py -- row types on lam = 2m+6 (Theorem 1.6, Lemma 5.1 of the paper).
+"""thm16_types.py -- row types on lam = 2m+6 (Theorem 1.6, Lemma 5.2 of the paper).
 
 Setting: n = (m+2)^2 + 3, v = 4m+7, K = 3m+7, lam = 2m+6.  A row of the orbit matrix is a sequence of
 non-negative integers with sum K, sum a(a-2) = m^2 - 1, at most v non-zero entries, and any two entries with
@@ -8,7 +8,7 @@ product at most lam.  The script checks:
      Expected: for every m >= 12 only the types X = (m+2, 2^2, 1^(2m+1)) and Y = (m+1, 2^(m+3)).
      Positive control: for 4 <= m <= 11 other types (largest entry <= m) are found, e.g. (5^8) for m = 11;
      and X, Y are found for every m >= 4.
- (2) The analytic estimates of Lemma 5.1 for the case "largest entry <= m":
+ (2) The analytic estimates of Lemma 5.2 for the case "largest entry <= m":
        g(m) = m^2 - 2m + 12 + 42/m < m^2 - 1           (holds for m >= 9),
        (sqrt(2m+6) - 2) * (3m+7) < m^2 - 1              (holds for m >= 14).
      Expected: (2a) fails exactly for m <= 8, (2b) fails exactly for m <= 13 in [1, 10^6];

@@ -19,11 +19,28 @@ python typefree_map.py 19 6 > out/typefree_map.txt
 # m = 2 on lam = 2m+4 (13 x 13, A A^T = 17I + 8J): no solution (paper, Remark 3.5).
 ./enumA 13 11 14 8 > out/enumA_13_11_14_8.txt
 
-# Checks for Theorem 1.6 (paper, Sections 5 and 7): n = (m+2)^2 + 3, lam = 2m+6, m even.
-python thm16_types.py > out/thm16_types.txt                        # row types (Lemma 5.1), seconds
-python thm16_count.py > out/thm16_count.txt                        # counting and final inequality, seconds; sympy
-python thm16_local.py full 12 16 20 26 > out/thm16_local_full.txt  # Lemmas 5.3-5.6, a few minutes; ortools
+# Checks for Theorem 1.6 (paper, Sections 5 and 7): n = (m+2)^2 + 3, lam = 2m+6, m >= 12.
+python thm16_types.py > out/thm16_types.txt                        # row types (Lemma 5.2), seconds
+python thm16_count.py > out/thm16_count.txt                        # Lemmas 5.8, 5.9, 5.11, Remark 5.13; seconds; sympy
+python thm16_local.py full 12 15 16 20 26 > out/thm16_local_full.txt  # Lemmas 5.4-5.7, a few minutes; ortools
 python thm16_local.py threshold 5 6 7 > out/thm16_local_threshold.txt
+# Lemma 5.12 (y = 5, 6, 7 Y indices): oriented graphs on y vertices, conditions (L), (N), (Pi); about a minute.
+# Arguments: y, conditions (1 = L, 2 = N, 4 = Pi), least m, symmetry reduction (1) or all labelled graphs (0).
+gcc -O2 -o thm16_digraphs thm16_digraphs.c
+{
+  echo "== all three conditions, m >= 13: no survivors"
+  for y in 1 2 3 4 5 6 7; do ./thm16_digraphs $y 7 13 1; done
+  for y in 1 2 3 4 5 6; do ./thm16_digraphs $y 7 13 0; done
+  echo "== the conditions used in the proof: no survivors"
+  ./thm16_digraphs 5 5 13 0
+  ./thm16_digraphs 6 3 13 0
+  ./thm16_digraphs 7 3 13 1
+  echo "== positive controls: survivors"
+  ./thm16_digraphs 5 3 13 0
+  ./thm16_digraphs 6 5 13 0
+  for y in 3 4 5 6 7; do ./thm16_digraphs $y 7 1 1; done
+} > out/thm16_digraphs.txt
+python thm16_allY.py > out/thm16_allY.txt                         # all rows of type Y (Section 5.4), seconds
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt

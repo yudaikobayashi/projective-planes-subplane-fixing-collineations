@@ -3,6 +3,7 @@ __pycache__/
 code/out/
 code/isoA_out/
 code/enumA
+code/thm16_digraphs
 lean/.lake/
 paper/*.aux
 paper/*.log
