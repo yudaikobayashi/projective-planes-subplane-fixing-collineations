@@ -1,0 +1,116 @@
+== [PC] positive controls (all rows Y, m = 3)
+   (n,m,p)=(40,3,37), j=8, v=31: A A^T = A^T A = nI + lam J: True; inner products {0: [24], 1: [16]} (one arrow: 2j = 16, none: 2M = 24): True; Gram formula mismatches: 0; m >= 3j: False
+   (n,m,p)=(36,3,33), j=6, v=27: A A^T = A^T A = nI + lam J: True; inner products {0: [20], 1: [12]} (one arrow: 2j = 12, none: 2M = 20): True; Gram formula mismatches: 0; m >= 3j: False
+== [RG] integer configurations lie in the regions of the certificates
+   odd m, even j <= 40, m <= 6j+1: 35435 configurations, out of range: 0
+   on the boundary E2 n_I = n_hi (d_P = y_Q): 684
+   on the boundary E3 z + Delta = 2j-3 (d_Q = y-1): 669
+   on the boundary E3 Delta = 2j-3: 645
+   on the boundary E1 y = y_max (d = 0): 27
+   even m, E1 solutions for j <= 200: 243, outside 0 < y <= Y1 or y >= j/2: 0
+== [EV] even m: E1 solutions for even 4 <= j <= 60, E2 for even m in [max(3j, m_type), 4j+2]
+   j=10 m=38 ('E1', 4): excluded
+   j=12 m=84 ('E1', 3): excluded
+   j=16 m=50 ('E1', 7): excluded
+   j=18 m=198 ('E1', 3): excluded
+   j=18 m=140 ('E1', 4): excluded
+   j=20 m=70 ('E1', 8): excluded
+   j=24 m=360 ('E1', 3): excluded
+   j=26 m=306 ('E1', 4): excluded
+   j=26 m=82 ('E1', 11): excluded
+   j=28 m=182 ('E1', 7): excluded
+   j=30 m=570 ('E1', 3): excluded
+   j=30 m=212 ('E1', 7): excluded
+   j=30 m=102 ('E1', 12): excluded
+   j=34 m=536 ('E1', 4): excluded
+   j=36 m=828 ('E1', 3): excluded
+   j=36 m=268 ('E1', 8): excluded
+   j=36 m=114 ('E1', 15): excluded
+   j=40 m=134 ('E1', 16): excluded
+   j=42 m=1134 ('E1', 3): excluded
+   j=42 m=830 ('E1', 4): excluded
+   j=42 m=440 ('E1', 7): excluded
+   j=44 m=486 ('E1', 7): excluded
+   j=44 m=280 ('E1', 11): excluded
+   j=46 m=146 ('E1', 19): excluded
+   j=48 m=1488 ('E1', 3): excluded
+   j=48 m=340 ('E1', 11): excluded
+   j=50 m=1188 ('E1', 4): excluded
+   j=50 m=166 ('E1', 20): excluded
+   j=52 m=594 ('E1', 8): excluded
+   j=54 m=1890 ('E1', 3): excluded
+   j=54 m=396 ('E1', 12): excluded
+   j=56 m=810 ('E1', 7): excluded
+   j=56 m=178 ('E1', 23): excluded
+   j=58 m=1610 ('E1', 4): excluded
+   j=58 m=872 ('E1', 7): excluded
+   j=60 m=2340 ('E1', 3): excluded
+   j=60 m=378 ('E1', 15): excluded
+   j=60 m=198 ('E1', 24): excluded
+   E1 solutions: 38; configurations tested: 557; not excluded: 0
+== [OD] odd m: every configuration for even 4 <= j <= 20, odd m in [max(3j, m_type), 4j+1]
+   j=4 m=15: 7 configurations, not excluded: []
+   j=4 m=17: 8 configurations, not excluded: []
+   j=6 m=19: 11 configurations, not excluded: [('E2', 6, 6, 13)]
+   j=6 m=21: 11 configurations, not excluded: []
+   j=6 m=23: 11 configurations, not excluded: []
+   j=6 m=25: 12 configurations, not excluded: []
+   j=8 m=25: 15 configurations, not excluded: []
+   j=8 m=27: 15 configurations, not excluded: []
+   j=8 m=29: 15 configurations, not excluded: []
+   j=8 m=31: 15 configurations, not excluded: []
+   j=8 m=33: 16 configurations, not excluded: []
+   j=10 m=31: 19 configurations, not excluded: []
+   j=10 m=33: 19 configurations, not excluded: []
+   j=10 m=35: 19 configurations, not excluded: []
+   j=10 m=37: 19 configurations, not excluded: []
+   j=10 m=39: 19 configurations, not excluded: []
+   j=10 m=41: 20 configurations, not excluded: []
+   j=12 m=37: 23 configurations, not excluded: []
+   j=12 m=39: 24 configurations, not excluded: []
+   j=12 m=41: 23 configurations, not excluded: []
+   j=12 m=43: 23 configurations, not excluded: []
+   j=12 m=45: 23 configurations, not excluded: []
+   j=12 m=47: 23 configurations, not excluded: []
+   j=12 m=49: 24 configurations, not excluded: []
+   j=14 m=43: 28 configurations, not excluded: []
+   j=14 m=45: 28 configurations, not excluded: []
+   j=14 m=47: 27 configurations, not excluded: []
+   j=14 m=49: 27 configurations, not excluded: []
+   j=14 m=51: 27 configurations, not excluded: []
+   j=14 m=53: 27 configurations, not excluded: []
+   j=14 m=55: 27 configurations, not excluded: []
+   j=14 m=57: 28 configurations, not excluded: []
+   j=16 m=49: 31 configurations, not excluded: []
+   j=16 m=51: 33 configurations, not excluded: []
+   j=16 m=53: 32 configurations, not excluded: []
+   j=16 m=55: 31 configurations, not excluded: []
+   j=16 m=57: 31 configurations, not excluded: []
+   j=16 m=59: 31 configurations, not excluded: []
+   j=16 m=61: 31 configurations, not excluded: []
+   j=16 m=63: 31 configurations, not excluded: []
+   j=16 m=65: 32 configurations, not excluded: []
+   j=18 m=55: 37 configurations, not excluded: []
+   j=18 m=57: 38 configurations, not excluded: []
+   j=18 m=59: 37 configurations, not excluded: []
+   j=18 m=61: 35 configurations, not excluded: []
+   j=18 m=63: 35 configurations, not excluded: []
+   j=18 m=65: 35 configurations, not excluded: []
+   j=18 m=67: 35 configurations, not excluded: []
+   j=18 m=69: 35 configurations, not excluded: []
+   j=18 m=71: 35 configurations, not excluded: []
+   j=18 m=73: 36 configurations, not excluded: []
+   j=20 m=61: 42 configurations, not excluded: []
+   j=20 m=63: 40 configurations, not excluded: []
+   j=20 m=65: 40 configurations, not excluded: []
+   j=20 m=67: 43 configurations, not excluded: []
+   j=20 m=69: 39 configurations, not excluded: []
+   j=20 m=71: 41 configurations, not excluded: []
+   j=20 m=73: 41 configurations, not excluded: []
+   j=20 m=75: 39 configurations, not excluded: []
+   j=20 m=77: 39 configurations, not excluded: []
+   j=20 m=79: 40 configurations, not excluded: []
+   j=20 m=81: 40 configurations, not excluded: []
+   configurations tested: 1718; not excluded: [(6, 19, ('E2', 6, 6, 13))]
+   (6,19) ('E2', 6, 6, 13): (y_P, y_Q, d_P, d_Q, w, w_P) = (6, 6, 6, 6, 66, 33)
+all as expected: True

@@ -35,8 +35,12 @@ Controls:
     and Lemmas 6.25, 6.26 do not apply; no contradiction is claimed there).
 Expected (paper, Proposition 6.27):
   mu0(h) = 13, 16, 21, 26, 30, 34, 37, 41, 44, 48, 51, 55, 58, 62, 65, 69, 72, 76, 79 for h = 2, ..., 20,
-  that is odd m >= 21, 25, 33, 41, 47, 53, 57, 63, 67, 73, 77, 83, 87, 93, 97, 103, 107, 113, 117 (j = 4, ..., 40).
-Usage: python thm17_allY_sharp.py [h0 h1]     (default 2 20; about a minute for all h, one core)
+  that is odd m >= 21, 25, 33, 41, 47, 53, 57, 63, 67, 73, 77, 83, 87, 93, 97, 103, 107, 113, 117 (j = 4, ..., 40);
+  with the arguments 2 40 (run.sh, version 8) also mu0(h) = 83, 86, 89, 93, 96, 100, 103, 107, 110, 114, 117, 120,
+  124, 127, 131, 134, 138, 141, 144, 148 for h = 21, ..., 40, that is odd m >= 123, 127, ..., 215 (j = 42, ..., 80);
+  at mu0 - 1 condition (H1) fails for every 3 <= h <= 40.
+Usage: python thm17_allY_sharp.py [h0 h1]     (default 2 20; about a minute for h <= 20 and eight minutes for
+       h <= 40, one core)
 """
 import sys
 from fractions import Fraction as F

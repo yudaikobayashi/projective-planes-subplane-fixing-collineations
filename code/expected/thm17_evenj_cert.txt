@@ -1,0 +1,174 @@
+== [H] identities (sympy)
+  E1: d_P = 2(j(2j+1) - y(m+1))/(4j-y): True
+  E1: (d_P - (y-1))(4j-y) = y^2 - (2m+4j+3)y + 4j^2+6j: True
+  E1: q(j/2) = j(9j - 4m + 18)/4: True
+  E2: d_P + d_Q = 4j + 1 - n_I: True
+  E2: d_Q - d_P = w delta/(2j): True
+  E2: (d_P - y_Q) + (2j-1-d_Q) = (2j(j-1) - delta(w-j))/(2j): True
+  E2: d_P - y_Q = (1 - delta/(2j))(n_hi - n_I)/2: True
+  E2: 2j-1 - d_Q = (1 + delta/(2j))(n_I - n_lo)/2: True
+  E2: n_hi(0) = 2j+1, n_lo(0) = 3: True
+  E3: (w_P - w_Q) z = delta x: True
+  E3: d_P + d_Q = 2j + 1 + y: True
+  E3: (y-1) - d_Q = (2j-3 - z - Delta)/2 with Delta = d_Q - d_P: True
+  E2 even m: ||V_P - V_Q||^2 = 2G - 4j^3 = 4j(2m+2+j): True
+  E2 even m, sigma=+1: |b_P| = (s-1)/2: True
+  E2 even m, sigma=+1: |b_P|(M-j)2j - j S_P - j S_Q = j[(m+1)(s-1) - 2(1+s)]: True
+  E2 even m, sigma=-1: |b_P| = (s-1)/2: True
+  E2 even m, sigma=-1: |b_P|(M-j)2j - j S_P - j S_Q = j[(m+1)(s-1) - 2(1+s)]: True
+== [A1] even m, E1: tournament d_P = y-1; y = Y1/(1+u), j = J0+J, s = 3
+ j = 20 + J
+  q(y) = 0 identically: True
+  OK   4j - y > 0: numerator 6 terms, degree 3 (+6/-0); denominator 4 terms; constants 2.744e+04, 386
+  OK   sigma=+1 k > 0: numerator 6 terms, degree 3 (+6/-0); denominator 4 terms; constants 1.161e+04, 386
+  OK   sigma=+1 (i): numerator 30 terms, degree 9 (+30/-0); denominator 25 terms; constants 3.19e+12, 1.414e+10
+  OK   sigma=+1 sign of b_P is -1: numerator 56 terms, degree 13 (+56/-0); denominator 56 terms; constants 3.315e+18, 2.65e+18
+  OK   sigma=+1 LB > 0: numerator 594 terms, degree 47 (+594/-0); denominator 550 terms; constants 2.762e+66, 4.282e+63
+  OK   sigma=+1 ||U||^2 > 0: numerator 86 terms, degree 16 (+86/-0); denominator 64 terms; constants 4.648e+23, 8.171e+19
+  OK   sigma=+1 pen - V > 0: numerator 6929 terms, degree 164 (+6929/-0); denominator 6928 terms; constants 1.03e+230, 4.488e+229
+  OK   sigma=-1 k > 0: numerator 6 terms, degree 3 (+6/-0); denominator 4 terms; constants 1.849e+04, 386
+  OK   sigma=-1 (i): numerator 30 terms, degree 9 (+30/-0); denominator 25 terms; constants 5.138e+12, 1.414e+10
+  OK   sigma=-1 sign of b_P is +1: numerator 56 terms, degree 13 (+56/-0); denominator 56 terms; constants 1.986e+18, 2.65e+18
+  OK   sigma=-1 LB > 0: numerator 594 terms, degree 47 (+594/-0); denominator 550 terms; constants 1.528e+66, 4.282e+63
+  OK   sigma=-1 ||U||^2 > 0: numerator 86 terms, degree 16 (+86/-0); denominator 64 terms; constants 4.648e+23, 8.171e+19
+  OK   sigma=-1 pen - V > 0: numerator 6929 terms, degree 164 (+6929/-0); denominator 6928 terms; constants 9.754e+228, 1.138e+230
+ j = 12 + J  (control: expected to fail)
+  q(y) = 0 identically: True
+  FAIL (expected: control) sigma=-1 pen - V > 0: numerator 6929 terms, degree 164 (+6779/-150); denominator 6928 terms; constants -2.431e+210, 6.084e+210
+== [A2] even m, E2: y_P = y_Q = j, n_I = 3, w = 4m; j = 4+J, m = 3j+t, s = 2, b = -1
+  OK   sigma=+1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 7, 1
+  OK   sigma=+1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 252, 14
+  OK   sigma=+1 sign of b_P is -1: numerator 3 terms, degree 1 (+3/-0); denominator 3 terms; constants 24, 48
+  OK   sigma=+1 LB > 0: numerator 9 terms, degree 3 (+9/-0); denominator 3 terms; constants 1344, 48
+  OK   sigma=+1 ||U||^2 > 0: numerator 5 terms, degree 2 (+5/-0); denominator 1 terms; constants 480, 1
+  OK   sigma=+1 pen - V > 0: numerator 95 terms, degree 13 (+95/-0); denominator 85 terms; constants 3.226e+14, 9.593e+15
+  OK   sigma=-1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 7, 1
+  OK   sigma=-1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 252, 14
+  OK   sigma=-1 sign of b_P is +1: numerator 3 terms, degree 1 (+3/-0); denominator 3 terms; constants 24, 48
+  OK   sigma=-1 LB > 0: numerator 9 terms, degree 3 (+9/-0); denominator 3 terms; constants 1344, 48
+  OK   sigma=-1 ||U||^2 > 0: numerator 5 terms, degree 2 (+5/-0); denominator 1 terms; constants 480, 1
+  OK   sigma=-1 pen - V > 0: numerator 95 terms, degree 13 (+95/-0); denominator 85 terms; constants 3.226e+14, 9.593e+15
+  OK   m - 5 > 0: numerator 3 terms, degree 1 (+3/-0); denominator 1 terms; constants 7, 1
+== [B1] odd m, E1: y in (y_lo2, y_max]; j = 16+J, m = 3j+t
+ sigma = -1, s = 3/2, without penalty
+  OK   sigma=-1 k > 0: numerator 54 terms, degree 7 (+54/-0); denominator 42 terms; constants 1.326e+12, 3.173e+10
+  OK   sigma=-1 (i): numerator 40 terms, degree 6 (+40/-0); denominator 30 terms; constants 6.546e+15, 1.655e+14
+  OK   sigma=-1 -V > 0 (no penalty): numerator 359 terms, degree 15 (+359/-0); denominator 360 terms; constants 1.383e+72, 5.152e+73
+ sigma = +1, s = 2, with penalty (b = 0)
+  OK   sigma=+1 k > 0: numerator 54 terms, degree 7 (+54/-0); denominator 42 terms; constants 6.418e+11, 3.173e+10
+  OK   sigma=+1 (i): numerator 40 terms, degree 6 (+40/-0); denominator 30 terms; constants 8.622e+15, 1.655e+14
+  OK   sigma=+1 sign of b_P is -1: numerator 20 terms, degree 4 (+20/-0); denominator 20 terms; constants 3.323e+18, 4.135e+18
+  OK   sigma=+1 LB > 0: numerator 126 terms, degree 10 (+126/-0); denominator 84 terms; constants 5.708e+63, 1.448e+61
+  OK   sigma=+1 ||U||^2 > 0: numerator 335 terms, degree 15 (+335/-0); denominator 220 terms; constants 5.501e+46, 3.335e+42
+  OK   sigma=+1 pen - V > 0: numerator 1362 terms, degree 25 (+1362/-0); denominator 1361 terms; constants 1.181e+221, 1.667e+223
+== [B2] odd m, E2 (y = 2j): j = 12+J, m = 3j+t, s = 4, b = -1
+ main
+  OK   sigma=+1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 4532, 220
+  OK   sigma=+1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 5.403e+08, 1.839e+06
+  OK   sigma=+1 sign of b_P is -1: numerator 6 terms, degree 2 (+6/-0); denominator 6 terms; constants 7.013e+22, 4.008e+22
+  OK   sigma=+1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 1.267e+28, 8.817e+24
+  OK   sigma=+1 ||U||^2 > 0: numerator 104 terms, degree 7 (+104/-0); denominator 36 terms; constants 1.68e+69, 1.097e+65
+  OK   sigma=+1 pen - V > 0: numerator 2112 terms, degree 21 (+2112/-0); denominator 2101 terms; constants 5.609e+184, 6.899e+183
+  OK   sigma=-1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 5588, 220
+  OK   sigma=-1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 6.709e+08, 1.839e+06
+  OK   sigma=-1 sign of b_P is +1: numerator 6 terms, degree 2 (+6/-0); denominator 6 terms; constants 5.009e+22, 4.008e+22
+  OK   sigma=-1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 8.691e+27, 8.817e+24
+  OK   sigma=-1 ||U||^2 > 0: numerator 104 terms, degree 7 (+104/-0); denominator 36 terms; constants 1.68e+69, 1.097e+65
+  OK   sigma=-1 pen - V > 0: numerator 2112 terms, degree 21 (+2112/-0); denominator 2101 terms; constants 1.488e+184, 8.507e+183
+ edge A (delta = 0)
+  OK   sigma=+1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 46, 2
+  OK   sigma=+1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 5.005e+04, 152
+  OK   sigma=+1 sign of b_P is -1: numerator 15 terms, degree 4 (+15/-0); denominator 15 terms; constants 8784, 5856
+  OK   sigma=+1 LB > 0: numerator 36 terms, degree 6 (+36/-0); denominator 15 terms; constants 1.419e+07, 1.171e+04
+  OK   sigma=+1 ||U||^2 > 0: numerator 64 terms, degree 9 (+64/-0); denominator 18 terms; constants 5.583e+10, 2.359e+06
+  OK   sigma=+1 pen - V > 0: numerator 2325 terms, degree 33 (+2325/-0); denominator 2315 terms; constants 1.313e+37, 1.854e+37
+  OK   sigma=-1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 46, 2
+  OK   sigma=-1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 5.005e+04, 152
+  OK   sigma=-1 sign of b_P is +1: numerator 15 terms, degree 4 (+15/-0); denominator 15 terms; constants 8784, 5856
+  OK   sigma=-1 LB > 0: numerator 36 terms, degree 6 (+36/-0); denominator 15 terms; constants 1.419e+07, 1.171e+04
+  OK   sigma=-1 ||U||^2 > 0: numerator 64 terms, degree 9 (+64/-0); denominator 18 terms; constants 5.583e+10, 2.359e+06
+  OK   sigma=-1 pen - V > 0: numerator 2325 terms, degree 33 (+2325/-0); denominator 2315 terms; constants 1.313e+37, 1.854e+37
+ edge B (n_I = n_lo)
+  OK   sigma=+1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 4532, 220
+  OK   sigma=+1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 5.403e+08, 1.839e+06
+  OK   sigma=+1 sign of b_P is -1: numerator 66 terms, degree 8 (+66/-0); denominator 66 terms; constants 2.458e+14, 1.405e+14
+  OK   sigma=+1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 1.752e+14, 1.219e+11
+  OK   sigma=+1 ||U||^2 > 0: numerator 50 terms, degree 6 (+50/-0); denominator 18 terms; constants 4.209e+34, 2.468e+30
+  OK   sigma=+1 pen - V > 0: numerator 525 terms, degree 17 (+525/-0); denominator 515 terms; constants 4.403e+86, 6.662e+85
+  OK   sigma=-1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 5588, 220
+  OK   sigma=-1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 6.709e+08, 1.839e+06
+  OK   sigma=-1 sign of b_P is +1: numerator 66 terms, degree 8 (+66/-0); denominator 66 terms; constants 1.756e+14, 1.405e+14
+  OK   sigma=-1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 1.202e+14, 1.219e+11
+  OK   sigma=-1 ||U||^2 > 0: numerator 50 terms, degree 6 (+50/-0); denominator 18 terms; constants 4.209e+34, 2.468e+30
+  OK   sigma=-1 pen - V > 0: numerator 525 terms, degree 17 (+525/-0); denominator 515 terms; constants 8.308e+85, 8.214e+85
+ corner (delta = 0, n_I = 3)
+  OK   sigma=+1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 46, 2
+  OK   sigma=+1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 5.005e+04, 152
+  OK   sigma=+1 sign of b_P is -1: numerator 5 terms, degree 2 (+5/-0); denominator 5 terms; constants 1.037e+04, 6912
+  OK   sigma=+1 LB > 0: numerator 12 terms, degree 4 (+12/-0); denominator 5 terms; constants 1.675e+07, 1.382e+04
+  OK   sigma=+1 ||U||^2 > 0: numerator 7 terms, degree 3 (+7/-0); denominator 2 terms; constants 1.268e+07, 3072
+  OK   sigma=+1 pen - V > 0: numerator 135 terms, degree 17 (+135/-0); denominator 125 terms; constants 5.506e+33, 1.703e+32
+  OK   sigma=-1 k > 0: numerator 2 terms, degree 1 (+2/-0); denominator 1 terms; constants 46, 2
+  OK   sigma=-1 (i): numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 5.005e+04, 152
+  OK   sigma=-1 sign of b_P is +1: numerator 5 terms, degree 2 (+5/-0); denominator 5 terms; constants 1.037e+04, 6912
+  OK   sigma=-1 LB > 0: numerator 12 terms, degree 4 (+12/-0); denominator 5 terms; constants 1.675e+07, 1.382e+04
+  OK   sigma=-1 ||U||^2 > 0: numerator 7 terms, degree 3 (+7/-0); denominator 2 terms; constants 1.268e+07, 3072
+  OK   sigma=-1 pen - V > 0: numerator 135 terms, degree 17 (+135/-0); denominator 125 terms; constants 5.506e+33, 1.703e+32
+== [B3] odd m, E3 (n_I = 0, y = 4j - z): j = 6+J, m = 3j+t, s = 6, b = -1
+ main
+  OK   y_Q - 1 > 0: numerator 45 terms, degree 6 (+45/-0); denominator 27 terms; constants 1386, 126
+  OK   sigma=+1 k > 0: numerator 45 terms, degree 6 (+45/-0); denominator 27 terms; constants 1386, 126
+  OK   sigma=+1 (i): numerator 54 terms, degree 6 (+54/-0); denominator 36 terms; constants 1.83e+07, 5.04e+04
+  OK   sigma=+1 sign of b_P is -1: numerator 36 terms, degree 6 (+36/-0); denominator 36 terms; constants 378, 126
+  OK   sigma=+1 LB > 0: numerator 224 terms, degree 10 (+224/-0); denominator 96 terms; constants 3.048e+12, 2.54e+09
+  OK   sigma=+1 ||U||^2 > 0: numerator 446 terms, degree 13 (+446/-0); denominator 150 terms; constants 3.158e+13, 5.08e+09
+  OK   sigma=+1 pen - V > 0: numerator 6480 terms, degree 28 (+6480/-0); denominator 6471 terms; constants 1.875e+47, 6.197e+45
+  OK   sigma=-1 k > 0: numerator 45 terms, degree 6 (+45/-0); denominator 27 terms; constants 1386, 126
+  OK   sigma=-1 (i): numerator 54 terms, degree 6 (+54/-0); denominator 36 terms; constants 1.83e+07, 5.04e+04
+  OK   sigma=-1 sign of b_P is +1: numerator 36 terms, degree 6 (+36/-0); denominator 36 terms; constants 252, 126
+  OK   sigma=-1 LB > 0: numerator 224 terms, degree 10 (+224/-0); denominator 96 terms; constants 1.89e+12, 2.54e+09
+  OK   sigma=-1 ||U||^2 > 0: numerator 446 terms, degree 13 (+446/-0); denominator 150 terms; constants 3.158e+13, 5.08e+09
+  OK   sigma=-1 pen - V > 0: numerator 6480 terms, degree 28 (+6480/-0); denominator 6471 terms; constants 1.073e+46, 6.197e+45
+ edge Delta = 0
+  OK   y_Q - 1 > 0: numerator 20 terms, degree 5 (+20/-0); denominator 12 terms; constants 936, 144
+  OK   sigma=+1 k > 0: numerator 20 terms, degree 5 (+20/-0); denominator 12 terms; constants 1584, 144
+  OK   sigma=+1 (i): numerator 98 terms, degree 10 (+98/-0); denominator 70 terms; constants 1.505e+08, 4.147e+05
+  OK   sigma=+1 sign of b_P is -1: numerator 9 terms, degree 3 (+9/-0); denominator 9 terms; constants 360, 144
+  OK   sigma=+1 LB > 0: numerator 84 terms, degree 9 (+84/-0); denominator 36 terms; constants 1.26e+07, 2.074e+04
+  OK   sigma=+1 ||U||^2 > 0: numerator 3456 terms, degree 46 (+3456/-0); denominator 2244 terms; constants 2.024e+25, 1.534e+22
+  OK   sigma=+1 pen - V > 0: numerator 31104 terms, degree 93 (+31104/-0); denominator 31077 terms; constants 1.768e+58, 4.327e+56
+  OK   sigma=-1 k > 0: numerator 20 terms, degree 5 (+20/-0); denominator 12 terms; constants 1584, 144
+  OK   sigma=-1 (i): numerator 98 terms, degree 10 (+98/-0); denominator 70 terms; constants 1.505e+08, 4.147e+05
+  OK   sigma=-1 sign of b_P is +1: numerator 9 terms, degree 3 (+9/-0); denominator 9 terms; constants 360, 144
+  OK   sigma=-1 LB > 0: numerator 84 terms, degree 9 (+84/-0); denominator 36 terms; constants 1.26e+07, 2.074e+04
+  OK   sigma=-1 ||U||^2 > 0: numerator 3456 terms, degree 46 (+3456/-0); denominator 2244 terms; constants 2.024e+25, 1.534e+22
+  OK   sigma=-1 pen - V > 0: numerator 31104 terms, degree 93 (+31104/-0); denominator 31077 terms; constants 1.768e+58, 4.327e+56
+ edge z = 0
+  OK   y_Q - 1 > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 1386, 126
+  OK   sigma=+1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 1386, 126
+  OK   sigma=+1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 1.153e+08, 3.175e+05
+  OK   sigma=+1 sign of b_P is -1: numerator 6 terms, degree 2 (+6/-0); denominator 6 terms; constants 378, 126
+  OK   sigma=+1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 1.905e+07, 1.588e+04
+  OK   sigma=+1 ||U||^2 > 0: numerator 416 terms, degree 16 (+416/-0); denominator 224 terms; constants 4.975e+16, 8.003e+12
+  OK   sigma=+1 pen - V > 0: numerator 6624 terms, degree 43 (+6624/-0); denominator 6624 terms; constants 3.703e+48, 1.224e+47
+  OK   sigma=-1 k > 0: numerator 10 terms, degree 3 (+10/-0); denominator 6 terms; constants 1386, 126
+  OK   sigma=-1 (i): numerator 42 terms, degree 6 (+42/-0); denominator 30 terms; constants 1.153e+08, 3.175e+05
+  OK   sigma=-1 sign of b_P is +1: numerator 6 terms, degree 2 (+6/-0); denominator 6 terms; constants 252, 126
+  OK   sigma=-1 LB > 0: numerator 42 terms, degree 6 (+42/-0); denominator 18 terms; constants 1.181e+07, 1.588e+04
+  OK   sigma=-1 ||U||^2 > 0: numerator 416 terms, degree 16 (+416/-0); denominator 224 terms; constants 4.975e+16, 8.003e+12
+  OK   sigma=-1 pen - V > 0: numerator 6624 terms, degree 43 (+6624/-0); denominator 6624 terms; constants 2.12e+47, 1.224e+47
+ corner z = Delta = 0
+  OK   y_Q - 1 > 0: numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 1386, 126
+  OK   sigma=+1 k > 0: numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 1386, 126
+  OK   sigma=+1 (i): numerator 14 terms, degree 4 (+14/-0); denominator 10 terms; constants 1.153e+08, 3.175e+05
+  OK   sigma=+1 sign of b_P is -1: numerator 3 terms, degree 1 (+3/-0); denominator 3 terms; constants 315, 126
+  OK   sigma=+1 LB > 0: numerator 14 terms, degree 4 (+14/-0); denominator 6 terms; constants 1.543e+07, 1.588e+04
+  OK   sigma=+1 ||U||^2 > 0: numerator 52 terms, degree 9 (+52/-0); denominator 28 terms; constants 4.975e+16, 8.003e+12
+  OK   sigma=+1 pen - V > 0: numerator 368 terms, degree 26 (+368/-0); denominator 368 terms; constants 1.753e+48, 1.224e+47
+  OK   sigma=-1 k > 0: numerator 5 terms, degree 2 (+5/-0); denominator 3 terms; constants 1386, 126
+  OK   sigma=-1 (i): numerator 14 terms, degree 4 (+14/-0); denominator 10 terms; constants 1.153e+08, 3.175e+05
+  OK   sigma=-1 sign of b_P is +1: numerator 3 terms, degree 1 (+3/-0); denominator 3 terms; constants 315, 126
+  OK   sigma=-1 LB > 0: numerator 14 terms, degree 4 (+14/-0); denominator 6 terms; constants 1.543e+07, 1.588e+04
+  OK   sigma=-1 ||U||^2 > 0: numerator 52 terms, degree 9 (+52/-0); denominator 28 terms; constants 4.975e+16, 8.003e+12
+  OK   sigma=-1 pen - V > 0: numerator 368 terms, degree 26 (+368/-0); denominator 368 terms; constants 1.753e+48, 1.224e+47
+all as expected: True

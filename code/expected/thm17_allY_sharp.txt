@@ -72,5 +72,65 @@ h=19 j=38: mu0 =  76 (odd m >= 113); range checked mu0..113
 h=20 j=40: mu0 =  79 (odd m >= 117); range checked mu0..119
       at mu0: bipartite by Lemmas 6.25, 6.26 (n1=47, B=48)
       fails at mu0-1 = 78: H1: B(|R|)=47 < n1=51
-mu0: [13, 16, 21, 26, 30, 34, 37, 41, 44, 48, 51, 55, 58, 62, 65, 69, 72, 76, 79]
-odd m >=: [21, 25, 33, 41, 47, 53, 57, 63, 67, 73, 77, 83, 87, 93, 97, 103, 107, 113, 117]
+h=21 j=42: mu0 =  83 (odd m >= 123); range checked mu0..125
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=47, B=51)
+      fails at mu0-1 = 82: H1: B(|R|)=50 < n1=51
+h=22 j=44: mu0 =  86 (odd m >= 127); range checked mu0..131
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=50, B=52)
+      fails at mu0-1 = 85: H1: B(|R|)=51 < n1=54
+h=23 j=46: mu0 =  89 (odd m >= 131); range checked mu0..137
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=54, B=54)
+      fails at mu0-1 = 88: H1: B(|R|)=53 < n1=58
+h=24 j=48: mu0 =  93 (odd m >= 137); range checked mu0..143
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=54, B=56)
+      fails at mu0-1 = 92: H1: B(|R|)=55 < n1=58
+h=25 j=50: mu0 =  96 (odd m >= 141); range checked mu0..149
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=57, B=58)
+      fails at mu0-1 = 95: H1: B(|R|)=57 < n1=62
+h=26 j=52: mu0 = 100 (odd m >= 147); range checked mu0..155
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=57, B=60)
+      fails at mu0-1 = 99: H1: B(|R|)=59 < n1=61
+h=27 j=54: mu0 = 103 (odd m >= 151); range checked mu0..161
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=61, B=62)
+      fails at mu0-1 = 102: H1: B(|R|)=61 < n1=66
+h=28 j=56: mu0 = 107 (odd m >= 157); range checked mu0..167
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=60, B=64)
+      fails at mu0-1 = 106: H1: B(|R|)=63 < n1=65
+h=29 j=58: mu0 = 110 (odd m >= 161); range checked mu0..173
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=64, B=66)
+      fails at mu0-1 = 109: H1: B(|R|)=65 < n1=69
+h=30 j=60: mu0 = 114 (odd m >= 167); range checked mu0..179
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=63, B=68)
+      fails at mu0-1 = 113: H1: B(|R|)=67 < n1=68
+h=31 j=62: mu0 = 117 (odd m >= 171); range checked mu0..185
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=67, B=70)
+      fails at mu0-1 = 116: H1: B(|R|)=69 < n1=72
+h=32 j=64: mu0 = 120 (odd m >= 175); range checked mu0..191
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=71, B=71)
+      fails at mu0-1 = 119: H1: B(|R|)=71 < n1=77
+h=33 j=66: mu0 = 124 (odd m >= 181); range checked mu0..197
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=70, B=74)
+      fails at mu0-1 = 123: H1: B(|R|)=73 < n1=75
+h=34 j=68: mu0 = 127 (odd m >= 185); range checked mu0..203
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=74, B=75)
+      fails at mu0-1 = 126: H1: B(|R|)=75 < n1=80
+h=35 j=70: mu0 = 131 (odd m >= 191); range checked mu0..209
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=73, B=78)
+      fails at mu0-1 = 130: H1: B(|R|)=77 < n1=78
+h=36 j=72: mu0 = 134 (odd m >= 195); range checked mu0..215
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=77, B=79)
+      fails at mu0-1 = 133: H1: B(|R|)=79 < n1=83
+h=37 j=74: mu0 = 138 (odd m >= 201); range checked mu0..221
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=76, B=82)
+      fails at mu0-1 = 137: H1: B(|R|)=81 < n1=82
+h=38 j=76: mu0 = 141 (odd m >= 205); range checked mu0..227
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=80, B=83)
+      fails at mu0-1 = 140: H1: B(|R|)=83 < n1=86
+h=39 j=78: mu0 = 144 (odd m >= 209); range checked mu0..233
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=84, B=85)
+      fails at mu0-1 = 143: H1: B(|R|)=84 < n1=91
+h=40 j=80: mu0 = 148 (odd m >= 215); range checked mu0..239
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=83, B=87)
+      fails at mu0-1 = 147: H1: B(|R|)=87 < n1=89
+mu0: [13, 16, 21, 26, 30, 34, 37, 41, 44, 48, 51, 55, 58, 62, 65, 69, 72, 76, 79, 83, 86, 89, 93, 96, 100, 103, 107, 110, 114, 117, 120, 124, 127, 131, 134, 138, 141, 144, 148]
+odd m >=: [21, 25, 33, 41, 47, 53, 57, 63, 67, 73, 77, 83, 87, 93, 97, 103, 107, 113, 117, 123, 127, 131, 137, 141, 147, 151, 157, 161, 167, 171, 175, 181, 185, 191, 195, 201, 205, 209, 215]
