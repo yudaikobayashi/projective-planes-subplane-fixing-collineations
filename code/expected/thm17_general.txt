@@ -1,0 +1,99 @@
+[T] Lemma 6.29: row types for m >= max(2j+4, 34)
+   (m^2-1) - g(lam/3), j = 2+J, m = 2j+4+t: OK   numerator 5 terms, constant 2; denominator 1 terms, constant 9
+   (m^2+8m-3)^2 - (3m-2)(4m-1)^2, m = 34+t: OK   numerator 5 terms, constant 208125; denominator 1 terms, constant 1
+   real roots of the second polynomial: [3.2999, 28.0157]
+[Y0] Lemma 6.30: no Y index, m >= 3j
+   (3), c* >= kappa: (1-eta)^2 - (a0+eta)(1/W+eta): OK   numerator 19 terms, constant 20274; denominator 20 terms, constant 369024
+   (3), c* = 1+u < kappa = 2+u+v: OK   numerator 74 terms, constant 48480; denominator 75 terms, constant 292032
+   exact: holds for all 2 <= j <= 40, 3j <= m <= 5j-1: True; fails at m = 3j-1 for j = 2..40: True
+[OD] Proposition 6.35, j odd (Lemma 6.32: y(m+1) = j(2j+1), y_Q = 0, w = x)
+   x - M(4j-y)/j = 0
+   sigma=-1, s=3/2, no penalty, j = 3+J, m = 3j+t: -V: OK   numerator 32 terms, constant 35616537; denominator 33 terms, constant 265358808
+      reduction sigma=-1, s=3/2: OK   numerator 9 terms, constant 3339; denominator 6 terms, constant 440
+   limit of V(sigma=-1, s=3/2) at m = 3j as j -> oo: 0; limit of j*V: -7/16 (the margin is of order 1/j)
+   sigma=+1, s=2, penalty, j = 3+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -291026210904; denominator 80 terms, constant 540534490353; negative coefficients 16, e.g. [((9, 0), -138029536), ((8, 0), -2634762608)]
+   sigma=+1, s=2, penalty, j = 5+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -56671531656600; denominator 80 terms, constant 176320774030275; negative coefficients 11, e.g. [((8, 0), -298101296), ((7, 0), -62526529688)]
+   sigma=+1, s=2, penalty, j = 7+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -1717724349356344; denominator 80 terms, constant 8475606552072653; negative coefficients 7, e.g. [((6, 0), -926669385992), ((5, 0), -17054399141622)]
+   sigma=+1, s=2, penalty, j = 9+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -19901374077531096; denominator 80 terms, constant 156995869459702815; negative coefficients 5, e.g. [((4, 0), -273159621422064), ((3, 0), -2270799092729430)]
+   sigma=+1, s=2, penalty, j = 11+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -121113343111167000; denominator 80 terms, constant 1637180618926631625; negative coefficients 4, e.g. [((3, 0), -2321539534399942), ((2, 0), -26685416787850072)]
+   sigma=+1, s=2, penalty, j = 13+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -408225574781776024; denominator 80 terms, constant 11619800657934431963; negative coefficients 2, e.g. [((1, 0), -173116117295589312), ((0, 0), -408225574781776024)]
+   sigma=+1, s=2, penalty, j = 15+J: pen - V: FAIL (expected: control)   numerator 80 terms, constant -334775031762641400; denominator 80 terms, constant 62582803632654106725; negative coefficients 1, e.g. [((0, 0), -334775031762641400)]
+   sigma=+1, s=2, penalty, j = 17+J: pen - V: OK   numerator 80 terms, constant 4986991543785526056; denominator 80 terms, constant 273854635444210453623
+      bracket of the penalty, j = 17+J: OK   numerator 9 terms, constant 114631; denominator 5 terms, constant 2941
+      reduction sigma=+1, s=2, j = 3+J: OK   numerator 9 terms, constant 686; denominator 6 terms, constant 110
+   exact, j=3: m with (m+1) | j(2j+1), m >= 3j: [20] -> all excluded: True
+   exact, j=5: m with (m+1) | j(2j+1), m >= 3j: [54] -> all excluded: True
+   exact, j=7: m with (m+1) | j(2j+1), m >= 3j: [34, 104] -> all excluded: True
+   exact, j=9: m with (m+1) | j(2j+1), m >= 3j: [56, 170] -> all excluded: True
+   exact, j=11: m with (m+1) | j(2j+1), m >= 3j: [252] -> all excluded: True
+   exact, j=13: m with (m+1) | j(2j+1), m >= 3j: [116, 350] -> all excluded: True
+   exact, j=15: m with (m+1) | j(2j+1), m >= 3j: [92, 154, 464] -> all excluded: True
+   exact, j=17: m with (m+1) | j(2j+1), m >= 3j: [84, 118, 594] -> all excluded: True
+   exact, j=19: m with (m+1) | j(2j+1), m >= 3j: [246, 740] -> all excluded: True
+   exact, j=21: m with (m+1) | j(2j+1), m >= 3j: [128, 300, 902] -> all excluded: True
+   exact, j=23: m with (m+1) | j(2j+1), m >= 3j: [1080] -> all excluded: True
+   exact, j=25: m with (m+1) | j(2j+1), m >= 3j: [84, 254, 424, 1274] -> all excluded: True
+   exact, j=27: m with (m+1) | j(2j+1), m >= 3j: [98, 134, 164, 296, 494, 1484] -> all excluded: True
+   exact, j=29: m with (m+1) | j(2j+1), m >= 3j: [1710] -> all excluded: True
+   exact, j=31: m with (m+1) | j(2j+1), m >= 3j: [216, 278, 650, 1952] -> all excluded: True
+   exact, j=33: m with (m+1) | j(2j+1), m >= 3j: [200, 736, 2210] -> all excluded: True
+   exact, j=35: m with (m+1) | j(2j+1), m >= 3j: [354, 496, 2484] -> all excluded: True
+   exact, j=37: m with (m+1) | j(2j+1), m >= 3j: [184, 554, 924, 2774] -> all excluded: True
+   exact, j=39: m with (m+1) | j(2j+1), m >= 3j: [236, 1026, 3080] -> all excluded: True
+   exact, j=41: m with (m+1) | j(2j+1), m >= 3j: [3402] -> all excluded: True
+[EV] Proposition 6.35, j even, m >= 4j (Lemma 6.33: cases E1, E2, E3)
+   Y4': delta=0, w=4m+2-2j, s=4/3, j = 2+J, m = 4j+t: -V: OK   numerator 8 terms, constant 801; denominator 9 terms, constant 8100
+      theta < 1/2: 1/2 - theta: OK   numerator 2 terms, constant 4; denominator 3 terms, constant 20
+      reduction Y4' (k = kappa; sigma=-1 has k >= kappa), s=4/3: OK   numerator 5 terms, constant 216; denominator 3 terms, constant 90
+      sigma=-1 in E3 reduces to Y4': 2x - 7(2j-1) with x >= 4m+3-2j: OK   numerator 3 terms, constant 41; denominator 1 terms, constant 1
+      sigma=-1 in E2 reduces to Y4': 2w - 7(2j-1) with w >= 4m+2-2j: OK   numerator 3 terms, constant 39; denominator 1 terms, constant 1
+   E1 (y = 1+u, j = 2y+2v, w = x), sigma=+1, s=4/3: -V: OK   numerator 31 terms, constant 2212; denominator 31 terms, constant 47880
+      reduction E1, sigma=+1, s=4/3: OK   numerator 9 terms, constant 110; denominator 4 terms, constant 90
+   E1 (y = 1+u, j = 2y+2v, w = x), sigma=-1, s=4/3: -V: OK   numerator 31 terms, constant 25830; denominator 31 terms, constant 95760
+      reduction E1, sigma=-1, s=4/3: OK   numerator 9 terms, constant 322; denominator 4 terms, constant 90
+   E3, sigma=+1, delta = z(2j-1)/x, z = (2j-3)r/(1+r), j = 4+J: -V: OK   numerator 134 terms, constant 862591800; denominator 135 terms, constant 13741087374
+   E3, sigma=+1, end z = 2j-3: -V: OK   numerator 27 terms, constant 1458585870; denominator 27 terms, constant 17539006464
+      E3: k_P - 17/7 >= kappa - (2j-3)(2j-1)/(4m+3-2j) - 17/7: OK   numerator 5 terms, constant 1643; denominator 3 terms, constant 413
+      reduction E3, sigma=+1, s=4/3, k = kappa - (2j-3)(2j-1)/(4m+3-2j): OK   numerator 9 terms, constant 47194; denominator 6 terms, constant 9558
+   E2, sigma=+1, delta = dmax r/(1+r), j = 5+J: pen - V: OK   numerator 196 terms, constant 886736471040; denominator 196 terms, constant 18676792442880
+      bracket of the penalty: OK   numerator 18 terms, constant 2880; denominator 10 terms, constant 2160
+   E2, sigma=+1, delta = dmax: pen - V: OK   numerator 49 terms, constant 679628445840; denominator 49 terms, constant 16082793492480
+      E2: k_P - 17/7 >= kappa - dmax - 17/7: OK   numerator 5 terms, constant 1341; denominator 3 terms, constant 252
+      reduction E2, sigma=+1, s=4/3, k = kappa - dmax: OK   numerator 9 terms, constant 41994; denominator 6 terms, constant 7128
+   exact, j=4, m=15: configurations {'E1': 2, 'E2': 10, 'E3': 3}, not excluded []
+   exact, j=4, m=16: configurations {'E1': 2, 'E2': 10, 'E3': 3}, not excluded []
+   exact, j=4, m=17: configurations {'E1': 2, 'E2': 10, 'E3': 3}, not excluded []
+   exact, j=6, m=23: configurations {'E1': 3, 'E2': 14, 'E3': 5}, not excluded []
+   exact, j=6, m=24: configurations {'E1': 3, 'E2': 14, 'E3': 5}, not excluded []
+   exact, j=6, m=25: configurations {'E1': 3, 'E2': 14, 'E3': 5}, not excluded []
+   exact, j=8, m=31: configurations {'E1': 4, 'E2': 18, 'E3': 7}, not excluded []
+   exact, j=8, m=32: configurations {'E1': 4, 'E2': 18, 'E3': 7}, not excluded []
+   exact, j=8, m=33: configurations {'E1': 4, 'E2': 18, 'E3': 7}, not excluded []
+   exact, j=10, m=39: configurations {'E1': 5, 'E2': 22, 'E3': 13}, not excluded []
+   exact, j=10, m=40: configurations {'E1': 5, 'E2': 22, 'E3': 13}, not excluded []
+   exact, j=10, m=41: configurations {'E1': 5, 'E2': 22, 'E3': 12}, not excluded []
+   exact, j=12, m=47: configurations {'E1': 6, 'E2': 26, 'E3': 17}, not excluded []
+   exact, j=12, m=48: configurations {'E1': 6, 'E2': 26, 'E3': 17}, not excluded []
+   exact, j=12, m=49: configurations {'E1': 6, 'E2': 26, 'E3': 17}, not excluded []
+   exact, j=14, m=55: configurations {'E1': 7, 'E2': 33, 'E3': 22}, not excluded []
+   exact, j=14, m=56: configurations {'E1': 7, 'E2': 30, 'E3': 21}, not excluded []
+   exact, j=14, m=57: configurations {'E1': 7, 'E2': 30, 'E3': 21}, not excluded []
+   exact, j=16, m=63: configurations {'E1': 8, 'E2': 68, 'E3': 27}, not excluded []
+   exact, j=16, m=64: configurations {'E1': 8, 'E2': 65, 'E3': 26}, not excluded []
+   exact, j=16, m=65: configurations {'E1': 8, 'E2': 61, 'E3': 26}, not excluded []
+   exact, j=18, m=71: configurations {'E1': 9, 'E2': 76, 'E3': 36}, not excluded []
+   exact, j=18, m=72: configurations {'E1': 9, 'E2': 76, 'E3': 35}, not excluded []
+   exact, j=18, m=73: configurations {'E1': 9, 'E2': 76, 'E3': 35}, not excluded []
+   exact, j=20, m=79: configurations {'E1': 10, 'E2': 84, 'E3': 43}, not excluded []
+   exact, j=20, m=80: configurations {'E1': 10, 'E2': 84, 'E3': 42}, not excluded []
+   exact, j=20, m=81: configurations {'E1': 10, 'E2': 84, 'E3': 42}, not excluded []
+[AY] Lemma 6.12(e): all rows Y, h >= 8, z0 = 44
+   8g^3+4g^2-4g-1 changes sign on [0.62348980, 0.62348981]: True
+   e = 2*0.62348981-1 = 0.24697962: f3(45,e) = 0.159779, f4(45,e) = 10.038964
+   d f3/de = -3*E**2 - 98*E - 137, d f4/de = -3*E**2 - 98*E - 97 (negative for e >= 0)
+   8.1g-5.05 > 0.00026738; g^2-3g+3/2 > 0.0182701; 52(8g-5)+g^2+2g-1 > 0.00748009
+   m >= max(4j+1, 81j/20-4) satisfies (i)-(iv) with z0 = 44 for every 8 <= h <= 20000: True
+   least h for which mu = 5h+1 violates (i): 53 (so 4j+1 alone suffices exactly for h <= 52)
+   asymptotic wall: m ~ 4.04892 j -4.1479
+summary: 39 of 39 as expected
+all as expected: True

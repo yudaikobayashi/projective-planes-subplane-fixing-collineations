@@ -1,0 +1,76 @@
+gamma = cos(2pi/7) in [0.623489801859, 0.623489801859]
+== controls
+   clique-lemma closed form vs exact minor test: 2754 cases, 0 mismatches
+   n=1: 1 labelled triangle-free graphs without induced 2P3
+   n=2: 2 labelled triangle-free graphs without induced 2P3
+   n=3: 7 labelled triangle-free graphs without induced 2P3
+   n=4: 41 labelled triangle-free graphs without induced 2P3
+   n=5: 388 labelled triangle-free graphs without induced 2P3
+   n=6: 5699 labelled triangle-free graphs without induced 2P3
+   n=7: 120796 labelled triangle-free graphs without induced 2P3
+   Lemma 6.25 on them: 126934 graphs, 0 violations, 44545 with equality
+   Petersen: triangle-free True, induced 2P3 False, alpha = 4, bound = 3
+   Clebsch: triangle-free True, induced 2P3 False, alpha = 5, bound = 5
+   (j,m)=(2,3) v=19 mu=3 h=1: T T^t = T^t T formula True; identities and (C2_h) at every vertex True, least slack 18; G_i with a triangle at 19/19 vertices (mu <= 3h: True)
+   (j,m)=(8,3) v=31 mu=6 h=4: T T^t = T^t T formula True; identities and (C2_h) at every vertex True, least slack 135/2; G_i with a triangle at 31/31 vertices (mu <= 3h: True)
+   (j,m)=(6,3) v=27 mu=5 h=3: T T^t = T^t T formula True; identities and (C2_h) at every vertex True, least slack 324/5; G_i with a triangle at 27/27 vertices (mu <= 3h: True)
+== mu0(h): all rows Y excluded for mu0(h) <= mu < mu_end(h) (Lemma 6.12 from mu_end on)
+h= 2 j= 4: mu0 =  13 (odd m >=  21); range checked mu0..13
+      at mu0: bipartite by Lemma 6.10(b) (mu > 5h)
+      fails at mu0-1 = 12: H2: configuration survives {'a': 13, 'b': 25, 'k2': 0, 'iota': 0, 'case': ('h_P,h_Q>=2', 2, 23)}
+h= 3 j= 6: mu0 =  16 (odd m >=  25); range checked mu0..17
+      at mu0: bipartite by Lemma 6.10(b) (mu > 5h)
+      fails at mu0-1 = 15: H1: B(|R|)=11 < n1=18
+h= 4 j= 8: mu0 =  21 (odd m >=  33); range checked mu0..23
+      at mu0: bipartite by Lemma 6.10(b) (mu > 5h)
+      fails at mu0-1 = 20: H1: B(|R|)=14 < n1=19
+h= 5 j=10: mu0 =  26 (odd m >=  41); range checked mu0..29
+      at mu0: bipartite by Lemma 6.10(b) (mu > 5h)
+      fails at mu0-1 = 25: H1: B(|R|)=17 < n1=20
+h= 6 j=12: mu0 =  30 (odd m >=  47); range checked mu0..35
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=20, B=20)
+      fails at mu0-1 = 29: H1: B(|R|)=19 < n1=22
+h= 7 j=14: mu0 =  34 (odd m >=  53); range checked mu0..41
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=22, B=23)
+      fails at mu0-1 = 33: H1: B(|R|)=22 < n1=23
+h= 8 j=16: mu0 =  37 (odd m >=  57); range checked mu0..47
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=24, B=24)
+      fails at mu0-1 = 36: H1: B(|R|)=23 < n1=26
+h= 9 j=18: mu0 =  41 (odd m >=  63); range checked mu0..53
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=26, B=27)
+      fails at mu0-1 = 40: H1: B(|R|)=26 < n1=27
+h=10 j=20: mu0 =  44 (odd m >=  67); range checked mu0..59
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=28, B=28)
+      fails at mu0-1 = 43: H1: B(|R|)=27 < n1=31
+h=11 j=22: mu0 =  48 (odd m >=  73); range checked mu0..65
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=29, B=31)
+      fails at mu0-1 = 47: H1: B(|R|)=30 < n1=32
+h=12 j=24: mu0 =  51 (odd m >=  77); range checked mu0..71
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=32, B=32)
+      fails at mu0-1 = 50: H1: B(|R|)=31 < n1=35
+h=13 j=26: mu0 =  55 (odd m >=  83); range checked mu0..77
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=33, B=35)
+      fails at mu0-1 = 54: H1: B(|R|)=34 < n1=36
+h=14 j=28: mu0 =  58 (odd m >=  87); range checked mu0..83
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=36, B=36)
+      fails at mu0-1 = 57: H1: B(|R|)=35 < n1=39
+h=15 j=30: mu0 =  62 (odd m >=  93); range checked mu0..89
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=37, B=39)
+      fails at mu0-1 = 61: H1: B(|R|)=38 < n1=39
+h=16 j=32: mu0 =  65 (odd m >=  97); range checked mu0..95
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=40, B=40)
+      fails at mu0-1 = 64: H1: B(|R|)=39 < n1=43
+h=17 j=34: mu0 =  69 (odd m >= 103); range checked mu0..101
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=40, B=43)
+      fails at mu0-1 = 68: H1: B(|R|)=42 < n1=43
+h=18 j=36: mu0 =  72 (odd m >= 107); range checked mu0..107
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=44, B=44)
+      fails at mu0-1 = 71: H1: B(|R|)=43 < n1=47
+h=19 j=38: mu0 =  76 (odd m >= 113); range checked mu0..113
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=44, B=47)
+      fails at mu0-1 = 75: H1: B(|R|)=46 < n1=47
+h=20 j=40: mu0 =  79 (odd m >= 117); range checked mu0..119
+      at mu0: bipartite by Lemmas 6.25, 6.26 (n1=47, B=48)
+      fails at mu0-1 = 78: H1: B(|R|)=47 < n1=51
+mu0: [13, 16, 21, 26, 30, 34, 37, 41, 44, 48, 51, 55, 58, 62, 65, 69, 72, 76, 79]
+odd m >=: [21, 25, 33, 41, 47, 53, 57, 63, 67, 73, 77, 83, 87, 93, 97, 103, 107, 113, 117]

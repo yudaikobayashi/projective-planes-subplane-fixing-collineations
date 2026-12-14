@@ -50,7 +50,9 @@ python thm17_allY.py > out/thm17_allY.txt                          # all rows of
 python thm17_global.py > out/thm17_global.txt                      # global argument for X rows (Lemmas 6.17, 6.20), about 2 min; numpy
 python thm17_lemL.py 3 4 5 > out/thm17_lemL.txt                    # Lemma 6.18(b) as a local CP-SAT model, under a minute; ortools
 python thm17_mtype.py 3 14 > out/thm17_mtype.txt                   # row types for j = 3..14 (second enumeration), seconds
-python thm17_table.py > out/thm17_table.txt                        # bounds m_k, mu0(h) for h <= 7, cases of Table 1; about 2 min
+python thm17_allY_sharp.py > out/thm17_allY_sharp.txt              # all rows of type Y, mu0(h) for h = 2..20 (Section 6.5), about 1 min
+python thm17_general.py > out/thm17_general.txt                    # Theorem 1.7(c): certificates for all j (Section 6.6), under a minute; sympy
+python thm17_table.py > out/thm17_table.txt                        # bounds m_k and (c), cases of Table 1; about 2 min
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt

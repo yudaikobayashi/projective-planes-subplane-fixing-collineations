@@ -4,7 +4,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
-\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes; version 6, December 2026},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, fixed subplane, collineation of prime order, finite projective plane, collineation, row types, Lean 4 formalization},pdfinfo={Version={6}}}
+\hypersetup{pdftitle={Collineations of prime order n-m fixing a subplane of order m in projective planes of order (m+2)\string^2+1},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes; version 7, December 2026},pdfkeywords={projective plane of order 26, collineation of order 23, Cigic conjecture, orbit matrix, subplane, fixed subplane, collineation of prime order, finite projective plane, collineation, row types, Lean 4 formalization},pdfinfo={Version={7}}}
 
 \setlength{\emergencystretch}{3em}
 
@@ -18,16 +18,16 @@
 \title{Collineations of prime order $n-m$ fixing a subplane of order $m$\\ in projective planes of order $(m+2)^2+1$}
 \author{Yudai Kobayashi}
 \newcommand{\repourl}{https://github.com/yudaikobayashi/projective-planes-subplane-fixing-collineations}
-\date{December 2026 (version 6)\\[4pt]\small Not peer reviewed. \url{\repourl}}
+\date{December 2026 (version 7)\\[4pt]\small Not peer reviewed. \url{\repourl}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. The first version of this paper assumed $m$ odd; the cases added in version~2 are $m\equiv0\pmod 6$; the first of them in which a plane of order $m$ is not excluded are $(n,p)=(401,383)$ and $(677,653)$. We also prove that if $p=n-m$ is prime and $(m+1)^2<n<(m+2)^2-1$, then not even a single row of the orbit matrix exists, so again there is no such collineation; at both ends of this range orbit matrices exist, so the range cannot be widened. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only). Version~3 added a result for $n=(m+2)^2+3$ and even $m\ge12$; version~4 extends it to all $m\ge12$: if $p=n-m$ is prime, there is again no such collineation. The first cases are $(n,m,p)=(292,15,277)$, $(327,16,311)$, $(364,17,347)$; planes of order $16$ and $17$ exist, and the Bruck--Ryser theorem never excludes a plane of order $n$ here. Version~5 treats all the curves $n=(m+2)^2+k$ with odd $k\ge5$ by one argument: if $m\ge\max\{15,(5k+3)/2\}$ and $p=n-m$ is prime, there is again no such collineation (for $k=5$, all $m\ge12$). The first cases in which the Bruck--Ryser theorem excludes neither a plane of order $n$ nor one of order $m$ are $(n,m,p)=(905,28,877)$ and $(4361,64,4297)$ for $k=5$, $(683,24,659)$ and $(848,27,821)$ for $k=7$, and $(685,24,661)$ for $k=9$. For even $k$ the number $p$ is even. Version~6 lowers these bounds for $7\le k\le27$ by a global argument for the rows of the first type (a quadratic form on the classes of indices and a test vector), with a finite final step in exact arithmetic: for example $m\ge16,18,24,22$ for $k=7,9,11,13$ (previously $19,24,29,34$). New first cases with content are $(n,m,p)=(407,18,389)$ for $k=7$, $(450,19,431)$ for $k=9$ and $(795,26,769)$ for $k=11$.
+Let $m\ge3$, $n=(m+2)^2+1$, and suppose that $p=n-m$ is prime. We prove that a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise. The proof shows that the corresponding orbit matrix, a $(4m+5)\times(4m+5)$ non-negative integer matrix $A$ with $AA^{\mathsf T}=A^{\mathsf T}A=nI+(2m+4)J$, does not exist. The first case is $m=3$: a projective plane of order $26$ has no collineation of order $23$, and with a theorem of Cigi\'c (1986) its full collineation group is a $\{3,5,13\}$-group, as Cigi\'c conjectured. The first version of this paper assumed $m$ odd; the cases added in version~2 are $m\equiv0\pmod 6$; the first of them in which a plane of order $m$ is not excluded are $(n,p)=(401,383)$ and $(677,653)$. We also prove that if $p=n-m$ is prime and $(m+1)^2<n<(m+2)^2-1$, then not even a single row of the orbit matrix exists, so again there is no such collineation; at both ends of this range orbit matrices exist, so the range cannot be widened. For $m=3$ the non-existence of $A$ is also confirmed by an exhaustive computer search with two separately written programs, and by a formalisation in Lean~4 of the proof (standard axioms only). Version~3 added a result for $n=(m+2)^2+3$ and even $m\ge12$; version~4 extends it to all $m\ge12$: if $p=n-m$ is prime, there is again no such collineation. The first cases are $(n,m,p)=(292,15,277)$, $(327,16,311)$, $(364,17,347)$; planes of order $16$ and $17$ exist, and the Bruck--Ryser theorem never excludes a plane of order $n$ here. Version~5 treats all the curves $n=(m+2)^2+k$ with odd $k\ge5$ by one argument: if $m\ge\max\{15,(5k+3)/2\}$ and $p=n-m$ is prime, there is again no such collineation (for $k=5$, all $m\ge12$). The first cases in which the Bruck--Ryser theorem excludes neither a plane of order $n$ nor one of order $m$ are $(n,m,p)=(905,28,877)$ and $(4361,64,4297)$ for $k=5$, $(683,24,659)$ and $(848,27,821)$ for $k=7$, and $(685,24,661)$ for $k=9$. For even $k$ the number $p$ is even. Version~6 lowers these bounds for $7\le k\le27$ by a global argument for the rows of the first type (a quadratic form on the classes of indices and a test vector), with a finite final step in exact arithmetic: for example $m\ge16,18,24,22$ for $k=7,9,11,13$ (previously $19,24,29,34$). New first cases with content are $(n,m,p)=(407,18,389)$ for $k=7$ and $(795,26,769)$ for $k=11$. Version~7 extends these bounds to all $k$: if $k\equiv1\pmod4$, $k\ge13$ and $m\ge3(k+1)/2$, or $k\equiv3\pmod4$, $k\ge19$ and $m\ge\max\{2k+3,\,81(k+1)/40-4\}$, and $p=n-m$ is prime, there is again no such collineation. It also lowers the bounds of version~6 for $k=9,13,21,23,25,27$ to $m\ge16,13,30,47,37,55$. The new ingredients are a count over the indices of the second row type, which fixes the size of the component in the test, a generalised clique lemma, a bound on the independence number of triangle-free graphs without an induced $2P_3$, and a proof that the local graphs are bipartite. New first cases with content include $(n,m,p)=(333,16,317)$ for $k=9$ and $(2424,47,2377)$ for $k=23$.
 \end{abstract}
 
-\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, version~6, 2026, \url{\repourl} (not peer reviewed).
+\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of prime order $n-m$ fixing a subplane of order $m$ in projective planes of order $(m+2)^2+1$}, version~7, 2026, \url{\repourl} (not peer reviewed).
 
 \section{Introduction}
 
@@ -98,14 +98,16 @@ Let $k\ge5$ be odd, $n=(m+2)^2+k$, and suppose that $p=n-m=m^2+3m+4+k$ is prime.
 \[
 \begin{array}{c|cccccccccccc}
 k&5&7&9&11&13&15&17&19&21&23&25&27\\\hline
-m_k&12&16&18&24&22&31&24&37&35&48&40&56
+m_k&12&16&16&24&13&31&24&37&30&47&37&55
 \end{array}
 \]
+or
+\item[(c)] $k\equiv1\pmod4$, $k\ge13$ and $m\ge3(k+1)/2$; or $k\equiv3\pmod4$, $k\ge19$ and $m\ge\max\{2k+3,\,81(k+1)/40-4\}$.
 \end{enumerate}
 Then a projective plane of order $n$ has no collineation of order $p$ that fixes a subplane of order $m$ pointwise.
 \end{theorem}
 
-With $k=2j-1$ the bound in (a) is $m\ge15$ for $k=5$ and $m\ge5j-1=(5k+3)/2$ for $k\ge7$. For $k=5$ the number $p=m^2+3m+9$ is divisible by $3$ when $3\mid m$, and $p=217=7\cdot31$ and $247=13\cdot19$ for $m=13,14$; so for $k=5$ Theorem~\ref{t:family} holds for all $m\ge12$. Part~(a) is the statement of version~5, and it is the form that is formalised in Lean (Section~\ref{s:lean}). Part~(b) is new in version~6; for $7\le k\le27$ it lowers the bound of (a), which is $19,24,29,\dots,69$, to $m_k$, for example from $34$ to $22$ for $k=13$ and from $44$ to $24$ for $k=17$. It rests on a global argument for the rows of the first type (Section~\ref{s:famglobal}), whose last step is a finite test in exact rational arithmetic; we have carried it out for $k\le29$, and part~(b) stops at $k=27$ because for $k=29$ we have not determined the row types below $5j-1$. We do not have a bound of the form of (b) for all $k$; the numbers suggest $m_k\approx3k/2$ for $k\equiv1\pmod4$ and $m_k\approx2k$ for $k\equiv3\pmod4$ (Remark~\ref{r:famglobal}). Table~\ref{tab:family} lists the bounds for small $k$, together with Theorems~\ref{t:main} and~\ref{t:three}. The proof (Section~\ref{s:family}) is again about the orbit matrix and does not use that $p$ is prime, except to skip finitely many $m$ just above $m_k$: under (a) the orbit matrix does not exist, except possibly for $k=7$ and $m=19,21$, where only the case ``all rows of type $Y$'' is open and $p=429,515$ is not prime (Proposition~\ref{p:family}); under (b) the exceptions are listed in Proposition~\ref{p:famsharp}. Orbit matrices with a row of the first type are excluded by a short count of arrows between classes of indices (Section~\ref{s:famX}), which for $k=3$ also gives a shorter proof of this case of Theorem~\ref{t:three}, and for smaller $m$ by the global argument of Section~\ref{s:famglobal}; orbit matrices all of whose rows have the second type can occur only for $k\equiv3\pmod4$ and odd $m$, and they are excluded by the spectral argument of Section~\ref{s:allY}, in which a parameter $h=(k+1)/4$ replaces $1$. Some lower bound on $m$ is needed even when $p$ is prime: for $(n,m,p)=(40,3,37)$, that is $k=15$, an orbit matrix exists (Remark~\ref{r:family}).
+With $k=2j-1$ the bound in (a) is $m\ge15$ for $k=5$ and $m\ge5j-1=(5k+3)/2$ for $k\ge7$. For $k=5$ the number $p=m^2+3m+9$ is divisible by $3$ when $3\mid m$, and $p=217=7\cdot31$ and $247=13\cdot19$ for $m=13,14$; so for $k=5$ Theorem~\ref{t:family} holds for all $m\ge12$. Part~(a) is the statement of version~5, and it is the form that is formalised in Lean (Section~\ref{s:lean}). Part~(b) was introduced in version~6 and is sharpened in version~7; for $7\le k\le27$ it lowers the bound of (a), which is $19,24,29,\dots,69$, to $m_k$, for example from $34$ to $13$ for $k=13$ (for $13\le m\le20$ the number $p$ is composite) and from $44$ to $24$ for $k=17$. Part~(c) is new in version~7 and gives bounds of this kind for all $k$: $m\ge3(k+1)/2$ for $k\equiv1\pmod4$ and $m\ge2k+3$ for $k\equiv3\pmod4$ (the term $81(k+1)/40-4$ exceeds $2k+3$ only from $k=203$ on). For $k\le27$, (c) gives nothing beyond (b). Both parts rest on a global argument for the rows of the first type (Sections~\ref{s:famglobal} and~\ref{s:famall}): a quadratic form on classes of indices evaluated at a test vector. For $k\le27$ some of its steps are finite tests in exact rational arithmetic; in Section~\ref{s:famall} they are replaced, for all $k$, by a count over the indices of the second type, which fixes the size of the component in the test, and by polynomial inequalities with certificates. For $k\equiv3\pmod4$ they also rest on a sharper treatment of the rows of the second type (Section~\ref{s:famYsharp}) and on Lemma~\ref{l:famrange}(e). Table~\ref{tab:family} lists the bounds for small $k$, together with Theorems~\ref{t:main} and~\ref{t:three}. The proof (Section~\ref{s:family}) is again about the orbit matrix and does not use that $p$ is prime, except to skip finitely many $m$ just above $m_k$: under (a) the orbit matrix does not exist, except possibly for $k=7$ and $m=19$, where only the case ``all rows of type $Y$'' is open and $p=429$ is not prime (Proposition~\ref{p:family}; the case $m=21$ left open there is settled by Proposition~\ref{p:famYsharp}); under (b) the exceptions are listed in Proposition~\ref{p:famsharp} and in the proof of (b); under (c) there are none. Orbit matrices with a row of the first type are excluded by a short count of arrows between classes of indices (Section~\ref{s:famX}), which for $k=3$ also gives a shorter proof of this case of Theorem~\ref{t:three}, and for smaller $m$ by the global argument; orbit matrices all of whose rows have the second type can occur only for $k\equiv3\pmod4$ and odd $m$, and they are excluded by the spectral argument of Section~\ref{s:allY}, in which a parameter $h=(k+1)/4$ replaces $1$, together with the lemmas of Section~\ref{s:famYsharp}. Some lower bound on $m$ is needed even when $p$ is prime: for $(n,m,p)=(40,3,37)$, that is $k=15$, an orbit matrix exists (Remark~\ref{r:family}).
 
 \begin{table}[ht]
 \centering
@@ -118,24 +120,30 @@ $1$ & $2m+4$ & $m\ge3$ & & $(26,3,23)$, $(122,9,113)$ & Theorem~\ref{t:main} \\
 $3$ & $2m+6$ & $m\ge12$ & & $(292,15,277)$, $(327,16,311)$ & Theorem~\ref{t:three} \\
 $5$ & $2m+8$ & $m\ge12$ & $m\ge12$ & $(905,28,877)$, $(4361,64,4297)$ & Theorem~\ref{t:family} \\
 $7$ & $2m+10$ & $m\ge16$ & $m\ge19$ & $(407,18,389)$, $(683,24,659)$ & Theorem~\ref{t:family}(b) \\
-$9$ & $2m+12$ & $m\ge18$ & $m\ge24$ & $(450,19,431)$, $(685,24,661)$ & Theorem~\ref{t:family}(b) \\
+$9$ & $2m+12$ & $m\ge16$ & $m\ge24$ & $(333,16,317)$, $(370,17,353)$ & Theorem~\ref{t:family}(b) \\
 $11$ & $2m+14$ & $m\ge24$ & $m\ge29$ & $(795,26,769)$, $(911,28,883)$ & Theorem~\ref{t:family}(b) \\
-$13$ & $2m+16$ & $m\ge22$ & $m\ge34$ & $(8477,90,8387)$, $(24977,156,24821)$ & Theorem~\ref{t:family}(b) \\
+$13$ & $2m+16$ & $m\ge13$ & $m\ge34$ & $(8477,90,8387)$, $(24977,156,24821)$ & Theorem~\ref{t:family}(b) \\
 $15$ & $2m+18$ & $m\ge31$ & $m\ge39$ & $(1311,34,1277)$, $(1459,36,1423)$ & Theorem~\ref{t:family}(b) \\
 $17$ & $2m+20$ & $m\ge24$ & $m\ge44$ & $(1313,34,1279)$, $(1781,40,1741)$ & Theorem~\ref{t:family}(b) \\
 $19$ & $2m+22$ & $m\ge37$ & $m\ge49$ & $(2828,51,2777)$, $(3863,60,3803)$ & Theorem~\ref{t:family}(b) \\
-$21$ & $2m+24$ & $m\ge35$ & $m\ge54$ & $(1465,36,1429)$, $(2521,48,2473)$ & Theorem~\ref{t:family}(b) \\
-$23$ & $2m+26$ & $m\ge48$ & $m\ge59$ & $(2727,50,2677)$, $(2939,52,2887)$ & Theorem~\ref{t:family}(b) \\
-$25$ & $2m+28$ & $m\ge40$ & $m\ge64$ & $(2525,48,2477)$, $(5954,75,5879)$ & Theorem~\ref{t:family}(b) \\
-$27$ & $2m+30$ & $m\ge56$ & $m\ge69$ & $(4516,65,4451)$, $(4788,67,4721)$ & Theorem~\ref{t:family}(b) \\
+$21$ & $2m+24$ & $m\ge30$ & $m\ge54$ & $(1465,36,1429)$, $(2521,48,2473)$ & Theorem~\ref{t:family}(b) \\
+$23$ & $2m+26$ & $m\ge47$ & $m\ge59$ & $(2424,47,2377)$, $(2727,50,2677)$ & Theorem~\ref{t:family}(b) \\
+$25$ & $2m+28$ & $m\ge37$ & $m\ge64$ & $(1706,39,1667)$, $(2525,48,2477)$ & Theorem~\ref{t:family}(b) \\
+$27$ & $2m+30$ & $m\ge55$ & $m\ge69$ & $(3276,55,3221)$, $(4516,65,4451)$ & Theorem~\ref{t:family}(b) \\
+$29$ & $2m+32$ & $m\ge45$ & $m\ge74$ & $(6113,76,6037)$, $(10433,100,10333)$ & Theorem~\ref{t:family}(c) \\
+$31$ & $2m+34$ & $m\ge65$ & $m\ge79$ & $(9635,96,9539)$, $(10232,99,10133)$ & Theorem~\ref{t:family}(c) \\
+$33$ & $2m+36$ & $m\ge51$ & $m\ge84$ & $(2842,51,2791)$, $(6922,81,6841)$ & Theorem~\ref{t:family}(c) \\
+$35$ & $2m+38$ & $m\ge73$ & $m\ge89$ & $(5811,74,5737)$, $(6119,76,6043)$ & Theorem~\ref{t:family}(c) \\
+$37$ & $2m+40$ & $m\ge57$ & $m\ge94$ & $(3881,60,3821)$, $(5513,72,5441)$ & Theorem~\ref{t:family}(c) \\
+$39$ & $2m+42$ & $m\ge81$ & $m\ge99$ & $(7095,82,7013)$, $(7435,84,7351)$ & Theorem~\ref{t:family}(c) \\
 \bottomrule
 \end{tabular}
-\caption{The curves $n=(m+2)^2+k$, $\lambda=2m+3+k$: a projective plane of order $n$ has no collineation of prime order $p=n-m$ fixing a subplane of order $m$ pointwise for the $m$ in the third column (the fourth column gives the bound of version~5, Theorem~\ref{t:family}(a)). The cases $(n,m,p)$ listed are the first with $p$ prime in which the Bruck--Ryser theorem excludes neither a plane of order $n$ nor one of order $m$. For even $k$, $p$ is even.}\label{tab:family}
+\caption{The curves $n=(m+2)^2+k$, $\lambda=2m+3+k$: a projective plane of order $n$ has no collineation of prime order $p=n-m$ fixing a subplane of order $m$ pointwise for the $m$ in the third column (for $7\le k\le27$ from Theorem~\ref{t:family}(b), for $k\ge29$ from Theorem~\ref{t:family}(c); the fourth column gives the bound of version~5, Theorem~\ref{t:family}(a)). The cases $(n,m,p)$ listed are the first with $p$ prime in which the Bruck--Ryser theorem excludes neither a plane of order $n$ nor one of order $m$. For even $k$, $p$ is even.}\label{tab:family}
 \end{table}
 
-For $k\equiv1\pmod4$ we have $n\equiv1$ or $2\pmod4$, and the Bruck--Ryser theorem often excludes a plane of order $n$. For $k=5$ it does so for every $m$ with $15\le m<28$ and $p$ prime ($m=16,17,23,25$), so these cases hold trivially; the first case with content is $(n,m,p)=(905,28,877)$ (a plane of order $28$ is open), then $(4361,64,4297)$ (a plane of order $64$ exists, and $4361=7^2\cdot89$). In $(5189,70,5119)$ the order $n$ is not excluded, but a plane of order $70$ is, so this case holds trivially. For $k\equiv3\pmod4$ we have $n\equiv0$ or $3\pmod4$, and the Bruck--Ryser theorem never excludes a plane of order $n$. For $k=7$ the $m\ge16$ with $p$ prime begin $m=18,24,27,42,48$; in $(407,18,389)$ the order $n=407=11\cdot37$ is not a prime power and a plane of order $18$ is open; in $(683,24,659)$ the order $n=683$ is prime, so planes of order $n$ exist, and a plane of order $24$ is open; in $(848,27,821)$ a plane of order $27$ exists and $848=2^4\cdot53$ is not a prime power; a plane of order $42$ is excluded. For $k=9$ the first cases are $(450,19,431)$, where a plane of order $19$ exists and $450=2\cdot3^2\cdot5^2=15^2+15^2$, then $(685,24,661)$ and $(850,27,823)$. Under the bound of version~5 the first cases for $k=7,9$ were $(683,24,659)$ and $(685,24,661)$.
+For $k\equiv1\pmod4$ we have $n\equiv1$ or $2\pmod4$, and the Bruck--Ryser theorem often excludes a plane of order $n$. For $k=5$ it does so for every $m$ with $15\le m<28$ and $p$ prime ($m=16,17,23,25$), so these cases hold trivially; the first case with content is $(n,m,p)=(905,28,877)$ (a plane of order $28$ is open), then $(4361,64,4297)$ (a plane of order $64$ exists, and $4361=7^2\cdot89$). In $(5189,70,5119)$ the order $n$ is not excluded, but a plane of order $70$ is, so this case holds trivially. For $k\equiv3\pmod4$ we have $n\equiv0$ or $3\pmod4$, and the Bruck--Ryser theorem never excludes a plane of order $n$. For $k=7$ the $m\ge16$ with $p$ prime begin $m=18,24,27,42,48$; in $(407,18,389)$ the order $n=407=11\cdot37$ is not a prime power and a plane of order $18$ is open; in $(683,24,659)$ the order $n=683$ is prime, so planes of order $n$ exist, and a plane of order $24$ is open; in $(848,27,821)$ a plane of order $27$ exists and $848=2^4\cdot53$ is not a prime power; a plane of order $42$ is excluded. For $k=9$ the first cases are $(333,16,317)$ and $(370,17,353)$, where planes of order $16$ and $17$ exist and $333=3^2\cdot37=18^2+3^2$ and $370=2\cdot5\cdot37=19^2+3^2$ are not prime powers, then $(450,19,431)$. For $k=23$ the first case is $(2424,47,2377)$, with $2424=2^3\cdot3\cdot101$ and $47$ prime. Under the bound of version~5 the first cases for $k=7,9$ were $(683,24,659)$ and $(685,24,661)$. For $k=13$ the new values $13\le m\le20$ have composite $p$, and for $m=21$ (now covered, $p=521$) a plane of order $21$ is excluded by the Bruck--Ryser theorem.
 
-\emph{Status.} Theorems~\ref{t:main}, \ref{t:band}, \ref{t:three} and~\ref{t:family} have proofs by hand, given below; each was re-derived and checked separately. The parts new in version~2 (even $m$ in Theorem~\ref{t:main}, the row type for $m=6$, and Theorem~\ref{t:band}) and Theorem~\ref{t:three} (version~3 for even $m$, version~4 for all $m$) were also checked by the scripts of Section~\ref{s:checks}; the two parts new in version~4 (Sections~\ref{s:Xcase} and~\ref{s:allY}) were each re-derived and checked in a separate, independent verification. Theorem~\ref{t:family} is new in version~5; its two parts, $k\equiv1$ and $k\equiv3\pmod4$, were each re-derived and checked in a separate, independent verification, and its computational steps are checked by the scripts of Section~\ref{s:checks}. Part~(b) of Theorem~\ref{t:family} is new in version~6; the global argument of Section~\ref{s:famglobal} was re-derived and checked in a separate, independent verification, which recomputed every bound $m_k$ with separately written scripts and found the same values; the scripts of Section~\ref{s:checks} carry out its finite tests. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main}, \ref{t:band}, \ref{t:three} or~\ref{t:family} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
+\emph{Status.} Theorems~\ref{t:main}, \ref{t:band}, \ref{t:three} and~\ref{t:family} have proofs by hand, given below; each was re-derived and checked separately. The parts new in version~2 (even $m$ in Theorem~\ref{t:main}, the row type for $m=6$, and Theorem~\ref{t:band}) and Theorem~\ref{t:three} (version~3 for even $m$, version~4 for all $m$) were also checked by the scripts of Section~\ref{s:checks}; the two parts new in version~4 (Sections~\ref{s:Xcase} and~\ref{s:allY}) were each re-derived and checked in a separate, independent verification. Theorem~\ref{t:family} is new in version~5; its two parts, $k\equiv1$ and $k\equiv3\pmod4$, were each re-derived and checked in a separate, independent verification, and its computational steps are checked by the scripts of Section~\ref{s:checks}. Part~(b) of Theorem~\ref{t:family} is new in version~6; the global argument of Section~\ref{s:famglobal} was re-derived and checked in a separate, independent verification, which recomputed every bound $m_k$ with separately written scripts and found the same values; the scripts of Section~\ref{s:checks} carry out its finite tests. Part~(c) and the lower values in part~(b) are new in version~7 (Sections~\ref{s:famYsharp} and~\ref{s:famall}, and Lemma~\ref{l:famrange}(e)); the new lemmas were re-derived and checked in separate, independent verifications, which rebuilt the polynomial certificates with different parametrisations and recomputed the bounds with separately written scripts; the scripts of Section~\ref{s:checks} check every computational step. For $m=3$ the non-existence of the orbit matrix was also confirmed in two further ways: by an exhaustive computer search with two separately written programs that use different symmetry reductions and agree at every stage (Section~\ref{s:search}), and by a Lean~4 formalisation of the derivation of the orbit matrix and of the proof of Section~\ref{s:proof} for $m=3$, which uses only Lean's standard axioms (Section~\ref{s:lean}). The programs and the formalisation were made by the same means, so these confirmations are not fully independent. Most derivations, programs and the formalisation were made by AI (Claude, Anthropic) under the author's direction. We found no proof of Cigi\'c's conjecture and no statement of Theorem~\ref{t:main}, \ref{t:band}, \ref{t:three} or~\ref{t:family} in the literature we could access, and we make no claim that the results are new. They do not decide whether a projective plane of order $26$ exists.
 
 \section{The orbit matrix of a collineation fixing a subplane}\label{s:orbit}
 
@@ -694,7 +702,7 @@ By Lemmas~\ref{l:fixed} and~\ref{l:orbit}, part~(a) of Theorem~\ref{t:family} fo
 Let $j\ge3$ and $m\ge\max\{15,5j-1\}$. There is no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} with $v=4m+3+2j$, $K=3m+3+2j$ and $\lambda=2m+2+2j$, except possibly for $j=4$ and $m\in\{19,21\}$; for these two there is none with a row of type $X$ (defined in Lemma~\ref{l:famtypes}).
 \end{proposition}
 
-The primality of $p$ is not used. As in Section~\ref{s:three}, Section~\ref{s:famtypes} reduces the rows to two types $X$ and $Y$, Section~\ref{s:famX} excludes every matrix with a row of type $X$, and Section~\ref{s:famY} the matrices all of whose rows have type $Y$; the last part is Section~\ref{s:allY} with $h$ in place of $1$. The conditions are symmetric in rows and columns. Proposition~\ref{p:family} gives Theorem~\ref{t:family}(a). Part~(b) is proved in Section~\ref{s:famsharp}, after Section~\ref{s:famglobal} has replaced the local Lemma~\ref{l:famclasses} by a global argument.
+The primality of $p$ is not used. As in Section~\ref{s:three}, Section~\ref{s:famtypes} reduces the rows to two types $X$ and $Y$, Section~\ref{s:famX} excludes every matrix with a row of type $X$, and Section~\ref{s:famY} the matrices all of whose rows have type $Y$; the last part is Section~\ref{s:allY} with $h$ in place of $1$. The conditions are symmetric in rows and columns. Proposition~\ref{p:family} gives Theorem~\ref{t:family}(a). Parts~(b) and~(c) are proved in Section~\ref{s:famsharp}, after Section~\ref{s:famglobal} has replaced the local Lemma~\ref{l:famclasses} by a global argument, Section~\ref{s:famYsharp} has sharpened the case that all rows have type $Y$, and Section~\ref{s:famall} has extended the global argument to all $j$.
 
 \subsection{Row types and normal form}\label{s:famtypes}
 
@@ -893,7 +901,8 @@ The conditions of Lemma~\ref{l:famspec} hold
 \item[(a)] for $h=2$, $\mu\ge14$, with $z_0=14$;
 \item[(b)] for $h=3$, $\mu\ge18$, with $z_0=19$;
 \item[(c)] for $h\ge4$, $\mu\ge6h$, with $z_0=23$;
-\item[(d)] for $4\le h\le7$ and $\mu\ge\mu_0(h)$, where $\mu_0(4),\dots,\mu_0(7)=22,26,31,36$.
+\item[(d)] for $4\le h\le7$ and $\mu\ge\mu_0(h)$, where $\mu_0(4),\dots,\mu_0(7)=22,26,31,36$;
+\item[(e)] for $h\ge8$, with $z_0=44$, if $\mu\ge5h+1$ and $\mu(2\gamma-1)>2\gamma h-\gamma^2$, where $\gamma=\cos(2\pi/7)$; in particular for $8\le h\le52$ and $\mu\ge5h+1$, and for all $h\ge8$ and $\mu\ge\max\{5h+1,(101h-30)/20\}$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -914,12 +923,18 @@ L'(c_0)(4\mu-2-4h)=\mu\bigl(16\mu-44-48h\bigr)+(6+6h)(2+4h)>0
 since $\mu>3h+3$ in all three cases.
 
 (d) For $\mu\ge6h$ this is (c). For $\mu_0(h)\le\mu<6h$ the conditions were checked by computer in exact rational arithmetic (\texttt{thm17\_table.py}, Section~\ref{s:checks}), with $\varepsilon$ replaced by its upper bound $\bar\varepsilon$ (which is allowed, since $f_3$, $f_4$ decrease with $\varepsilon$) and $z_0$ the least integer satisfying (ii); at $\mu=\mu_0(h)$ these are $z_0=24,29,31,33$. With these choices they fail for $\mu=\mu_0(h)-1$, and likewise for $\mu=13$ and $17$ when $h=2,3$.
+
+(e) (i) We have $\varepsilon<2\gamma-1$ if and only if $\sqrt q<\mu-h+\gamma$, that is $(\mu-h)^2+\mu<(\mu-h+\gamma)^2$, that is $\mu(2\gamma-1)>2\gamma h-\gamma^2$; the left side increases with $\mu$. Here $\gamma\in(0.62348980,0.62348981)$, as $\gamma$ is the root of $8x^3+4x^2-4x-1$ in $(0.62,0.63)$. At $\mu=5h+1$ the difference of the two sides is $h(8\gamma-5)+\gamma^2+2\gamma-1$, where $8\gamma-5\approx-0.0121$ and $\gamma^2+2\gamma-1\approx0.6357$; it is positive for $h\le52$ ($52(8\gamma-5)+\gamma^2+2\gamma-1>0.0074$) and negative for $h\ge53$. At $\mu=(101h-30)/20$ it is $h(8.1\gamma-5.05)+\gamma^2-3\gamma+1.5$, with $8.1\gamma-5.05>0.00026$ and $\gamma^2-3\gamma+1.5>0.018$, so it is positive for all $h$.
+(ii) $f_3$ and $f_4$ decrease with $\varepsilon$ on $[0,0.3]$ (at $s=45$ their derivatives are $-3\varepsilon^2-98\varepsilon-137$ and $-3\varepsilon^2-98\varepsilon-97$), and $f_3(45,2\gamma-1)>0.159$, $f_4(45,2\gamma-1)>10.03$.
+(iii) $|R_i|-z_0-2\mu=2\mu-46-4h\ge6h-44>0$, and $|R_i|\ge16h+2>87=2z_0-1$.
+(iv) As in (a)--(c), $\Phi_h$ increases for $\mu\ge(26+20h)/8$, and $\Phi_h(5h+1)=16h^2-74h-4>0$; and $\mu>3h+3$.
+For $5\le h\le7$ the values $\mu_0(h)$ of (d) are at most $5h+1$; \texttt{thm17\_general.py} checks (i)--(iv) with $z_0=44$ in exact arithmetic for $\mu$ given by the least odd $m\ge\max\{4j+1,81j/20-4\}$, $8\le h\le20\,000$.
 \end{proof}
 
 \emph{End of the proof of Proposition~\ref{p:family}.} Let $j\ge3$, $m\ge\max\{15,5j-1\}$, and suppose $A$ exists. By Lemma~\ref{l:famtypes} all rows and columns have type $X$ or $Y$ (for $j=3$, $m\ge15$; for $j\ge4$, $m\ge5j-1\ge19$). By Lemma~\ref{l:famX}, $x=0$. If $j$ is odd, or $j$ and $m$ are even, this is impossible, as shown at the beginning of Section~\ref{s:famY}. Let $j$ be even and $m$ odd, $h=j/2$, $\mu=(m+1+j)/2$. For $j=4$, $m\ge23$ means $\mu\ge14$; for $j=6$, $m\ge29$ means $\mu\ge18$; for $j\ge8$, $m\ge5j-1$ means $\mu\ge3j=6h$. In each case Lemmas~\ref{l:famspec} and~\ref{l:famrange} give a contradiction. What remains is $j=4$ and $m\in\{19,21\}$ with all rows of type $Y$. \qed
 
 \begin{remark}\label{r:family}
-Some lower bound on $m$ is needed in Section~\ref{s:famY}, even when $p$ is prime. For $j=8$, $m=3$, that is $(n,m,p)=(40,3,37)$ with $k=15$, $v=31$, $\lambda=24$, the matrix $A=4I+2T$, with $T$ the circulant on $\mathbb Z_{31}$ with connection set $\{1,3,5,8,9,11,13,14,15,24,25,27\}$ (four cosets of the subgroup $\{1,5,25\}$ of $\mathbb Z_{31}^\times$), satisfies $AA^{\mathsf T}=A^{\mathsf T}A=40I+24J$; all its rows have type $Y$. Here $\mu=6$, $h=4$, and it satisfies Lemmas~\ref{l:famallY}, \ref{l:spec} (with $\lambda_2(S)\approx1.511\le1+\varepsilon\approx2.325$) and parts (a), (c)--(e) of Lemma~\ref{l:famlocal}, with $|X_r\cap X_{r'}|=h$ attained; as $\mu<5h$, the other conclusions need not hold, and they do not. The circulant of Remark~\ref{r:allY} ($j=2$, $m=3$) is a second example. For $j=4$ and $m=19,21$ ($\mu=12,13$) condition (iii) of Lemma~\ref{l:famspec} fails for every $z_0$ that satisfies (ii); this case is open, but $p$ is not prime there. The hypotheses are used as follows: $m\ge\max\{5j-1,19\}$, or $m\ge15$ for $j=3$, in Lemma~\ref{l:famtypes}; $m\ge5j-2$ in Lemma~\ref{l:twins}; $m\ge5j-1$ in Lemmas~\ref{l:famclasses}--\ref{l:famX}; the parity of $j$ and $m$ only in Section~\ref{s:famY}; the bounds of Lemma~\ref{l:famrange} on $\mu$ only for odd $m$ and even $j$; the primality of $p$ only through Lemma~\ref{l:orbit}. Lemmas~\ref{l:twins} and~\ref{l:famclasses} are local statements about three $X$ indices; an exact integer model of their rows (\texttt{thm17\_xrows.py}) confirms them for $j=3,4$ already from $m=7,10$ (Lemma~\ref{l:twins}) and $m=12,17$ (Lemma~\ref{l:famclasses}) on, and finds solutions below these values and when the extra condition is removed.
+Some lower bound on $m$ is needed in Section~\ref{s:famY}, even when $p$ is prime. For $j=8$, $m=3$, that is $(n,m,p)=(40,3,37)$ with $k=15$, $v=31$, $\lambda=24$, the matrix $A=4I+2T$, with $T$ the circulant on $\mathbb Z_{31}$ with connection set $\{1,3,5,8,9,11,13,14,15,24,25,27\}$ (four cosets of the subgroup $\{1,5,25\}$ of $\mathbb Z_{31}^\times$), satisfies $AA^{\mathsf T}=A^{\mathsf T}A=40I+24J$; all its rows have type $Y$. Here $\mu=6$, $h=4$, and it satisfies Lemmas~\ref{l:famallY}, \ref{l:spec} (with $\lambda_2(S)\approx1.511\le1+\varepsilon\approx2.325$) and parts (a), (c)--(e) of Lemma~\ref{l:famlocal}, with $|X_r\cap X_{r'}|=h$ attained; as $\mu<5h$, the other conclusions need not hold, and they do not. The circulant of Remark~\ref{r:allY} ($j=2$, $m=3$) is a second example. For $j=4$ and $m=19,21$ ($\mu=12,13$) condition (iii) of Lemma~\ref{l:famspec} fails for every $z_0$ that satisfies (ii). The case $m=21$ is settled by Proposition~\ref{p:famYsharp}; $m=19$ (and $m=17$) remain open, but $p$ is not prime there. The hypotheses are used as follows: $m\ge\max\{5j-1,19\}$, or $m\ge15$ for $j=3$, in Lemma~\ref{l:famtypes}; $m\ge5j-2$ in Lemma~\ref{l:twins}; $m\ge5j-1$ in Lemmas~\ref{l:famclasses}--\ref{l:famX}; the parity of $j$ and $m$ only in Section~\ref{s:famY}; the bounds of Lemma~\ref{l:famrange} on $\mu$ only for odd $m$ and even $j$; the primality of $p$ only through Lemma~\ref{l:orbit}. Lemmas~\ref{l:twins} and~\ref{l:famclasses} are local statements about three $X$ indices; an exact integer model of their rows (\texttt{thm17\_xrows.py}) confirms them for $j=3,4$ already from $m=7,10$ (Lemma~\ref{l:twins}) and $m=12,17$ (Lemma~\ref{l:famclasses}) on, and finds solutions below these values and when the extra condition is removed.
 \end{remark}
 
 \subsection{Smaller \texorpdfstring{$m$}{m}: a global argument for rows of type \texorpdfstring{$X$}{X}}\label{s:famglobal}
@@ -1128,10 +1143,286 @@ For $m\ge5j-1$ this is Lemma~\ref{l:famX}. For $m_X(j)\le m\le5j-2$ we have $m\g
 \end{proof}
 
 \begin{remark}\label{r:famglobal}
-The test of Lemma~\ref{l:famy0} holds for all $3j\le m\le5j-1$ and fails for $m=3j-1$, for every $2\le j\le40$. It cannot reach much further: the path $C_1\sim C_2\sim C_3$ with class sizes $(2\kappa,3\kappa,2\kappa)$ has $r_i=-\kappa$ for all three classes, and at the real point $m=3j-5/2$, where $x=4m+3+2j=7\kappa$, the matrix $\Psi+\eta J$ is positive semidefinite, with eigenvalues $0$, about $1$ and about $2.45$ (\texttt{thm17\_global.py}). Lemma~\ref{l:famlink}(b) is sharp up to one: an exact integer model of the rows of $u$, $w$ and $r$ (\texttt{thm17\_lemL.py}) has solutions with $r$ linked to neither or to both for $m\le3j-3$, and none for $3j-2\le m\le3j+1$ ($j=3,4,5$). Just below $m_X(j)$ the test of Lemma~\ref{l:famy1} fails for pairs $(y_P,0)$ with small $y_P$ when $j$ is odd, and for $y$ near $2j$ when $j$ is even; so $m_X(j)$ is about $3j+2$ for odd $j$ and about $4j-1$ for even $j$. We have no proof of a bound of this kind for all $j$.
+The test of Lemma~\ref{l:famy0} holds for all $3j\le m\le5j-1$ and fails for $m=3j-1$, for every $2\le j\le40$. It cannot reach much further: the path $C_1\sim C_2\sim C_3$ with class sizes $(2\kappa,3\kappa,2\kappa)$ has $r_i=-\kappa$ for all three classes, and at the real point $m=3j-5/2$, where $x=4m+3+2j=7\kappa$, the matrix $\Psi+\eta J$ is positive semidefinite, with eigenvalues $0$, about $1$ and about $2.45$ (\texttt{thm17\_global.py}). Lemma~\ref{l:famlink}(b) is sharp up to one: an exact integer model of the rows of $u$, $w$ and $r$ (\texttt{thm17\_lemL.py}) has solutions with $r$ linked to neither or to both for $m\le3j-3$, and none for $3j-2\le m\le3j+1$ ($j=3,4,5$). Just below $m_X(j)$ the test of Lemma~\ref{l:famy1} fails for pairs $(y_P,0)$ with small $y_P$ when $j$ is odd, and for $y$ near $2j$ when $j$ is even; so $m_X(j)$ is about $3j+2$ for odd $j$ and about $4j-1$ for even $j$. Section~\ref{s:famall} proves bounds of this kind for all $j$, namely $m\ge3j$ for odd $j$ and $m\ge4j$ for even $j\ge6$ (Proposition~\ref{p:famall}); for odd $j$ this is below the values of the table.
 \end{remark}
 
-\subsection{Proof of Theorem~\texorpdfstring{\ref{t:family}}{1.7}(b)}\label{s:famsharp}
+\subsection{All rows of type \texorpdfstring{$Y$}{Y}: smaller \texorpdfstring{$\mu$}{mu}}\label{s:famYsharp}
+
+Lemma~\ref{l:famspec} needs $\mu>5h$ for two reasons: Lemma~\ref{l:famlocal}(b) shows that $G_i$ is bipartite only from $\mu>5h$ on, and the clique lemma is used only through its end $t=3$, which needs a large independent set when $\varepsilon$ is close to $0.25$. In this section we remove both restrictions. We keep the notation of Section~\ref{s:famY}: $j=2h$ is even, $m$ is odd, $T$ is as in Lemma~\ref{l:famallY}, $\theta=2+\varepsilon$ and $\alpha=1+\varepsilon$; for a fixed vertex $i$ we write $O$, $I$, $R$ for $O_i$, $I_i$, $R_i$, so $|R|=4\mu-2-4h$, and Lemma~\ref{l:spec} holds with this $\varepsilon$. Recall that two distinct vertices of $R$ are adjacent in $N$ if and only if they are not adjacent in $G_i$, and that $i$ is adjacent in $N$ to every vertex of $R$. For integers $s\ge4$ and $1\le t\le s$ put
+\[
+\chi_t(s)=t(\alpha+s-t)-\theta\alpha(\alpha+s),
+\]
+the value at $-\theta$ of the characteristic polynomial in the proof of Lemma~\ref{l:clique}. For $n\ge3$ let $\tau(n)$ be the least integer $\tau$ with $1\le\tau\le n-3$ such that $\chi_{\tau+2}(n+1)>0$ and $\chi_{n-1}(n+1)>0$, and $\tau(n)=\infty$ if there is none.
+
+\begin{lemma}[generalised clique lemma]\label{l:gcl}
+Let $Z\subseteq R$ be an independent set of $G_i$ with $n=|Z|\ge3$ and $\tau(n)<\infty$. Then every $r\in R\setminus Z$ has at most $1$ or at least $n-\tau(n)$ neighbours in $Z$.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{l:clique}, $K=\{i\}\cup Z$ is a clique of $N$ of size $s=n+1$; if $r$ has $t$ $N$-neighbours in $K$ (so $t\ge1$, as $i$ is one of them), it has $s-t$ neighbours in $Z$, and the subgraph of $N$ induced on $K\cup\{r\}$ has least eigenvalue less than $-\theta$ whenever $\chi_t(s)>0$. This part of that proof uses neither $\mu\ge9$ nor $|Z|\ge11$. The function $t\mapsto\chi_t(s)$ is concave and positive at $t=\tau(n)+2$ and at $t=s-2$, so it is positive for $\tau(n)+2\le t\le s-2$, which Lemma~\ref{l:spec}(c) excludes. So $t\le\tau(n)+1$, that is, $r$ has at least $n-\tau(n)$ neighbours in $Z$, or $t\ge s-1$, that is, at most $1$.
+\end{proof}
+
+The clique lemma used in Lemma~\ref{l:famspec} is the case $\tau(n)=1$. As $\varepsilon$ grows, the end $t=3$ fails first; a larger $\tau$ keeps the lemma useful for independent sets of moderate size.
+
+\begin{lemma}[degree form of (C$_h$)]\label{l:C2h}
+Let $c$ be the number of arrows from $O$ to $I$, and $d_r=\deg_{G_i}(r)$ for $r\in R$. Then $c=|E(G_i)|+2\mu(1+h)$ and
+\[
+2\rho\ge4\mu h^2+\frac{c^2}{\mu}+\frac12\sum_{r\in R}(2\mu-d_r)^2,\qquad \rho=4\mu^3+2\mu^2-4\mu h(\mu-h). \tag{C2$_h$}
+\]
+\end{lemma}
+\begin{proof}
+The first statement is Lemma~\ref{l:famlocal}(e). In its proof, $\sum_l(T^2)_{il}^2=\rho$. Dually, $(T^2)_{li}=|O_l\cap I|$, and $\sum_l(T^2)_{li}^2=\sum_{a,b\in I}(T^{\mathsf T}T)_{ab}=\rho$, since $T^{\mathsf T}T$ has the same form as $TT^{\mathsf T}$ (Lemma~\ref{l:famallY}) and $G_T[I]$ has $2\mu h$ edges (Lemma~\ref{l:famlocal}(c)). We add the two identities. The entries $(T^2)_{il}$ add up to $2\mu h$ over $l\in O$ and to $c$ over $l\in I$ (proof of Lemma~\ref{l:famlocal}(e)); the entries $(T^2)_{li}$ add up to $2\mu h$ over $l\in I$, by Lemma~\ref{l:famlocal}(c), and to $c$ over $l\in O$. By the Cauchy--Schwarz inequality on each of these four parts of $2\mu$ entries, they contribute at least $2(2\mu h)^2/(2\mu)+2c^2/(2\mu)=4\mu h^2+c^2/\mu$. On $R$, with $x_r=(T^2)_{ir}$ and $y_r=(T^2)_{ri}$, we have $x_r^2+y_r^2\ge(x_r+y_r)^2/2$ and $x_r+y_r=2\mu-d_r$ by Lemma~\ref{l:famlocal}(d). The entries at $l=i$ are $0$.
+\end{proof}
+
+Since $\sum_{r\in R}(2\mu-d_r)=2(4\mu^2-2\mu h-c)$, the Cauchy--Schwarz inequality over $R$ shows that (C2$_h$) implies twice (C$_h$); it is stronger when the degrees in $G_i$ are uneven.
+
+For a graph $H$ let $\alpha(H)$ be its independence number, and write $2P_3$ for the graph formed by two disjoint paths with three vertices and no edge between them. For $N\ge1$ put
+\[
+B(N)=\min\Bigl\{\Bigl\lceil\frac N2\Bigr\rceil,\ \min_{2\le\Delta\le N}\max\Bigl(\Delta,\ 2+\max\Bigl(0,\Bigl\lceil\frac{N-3\Delta+1}2\Bigr\rceil\Bigr)\Bigr)\Bigr\}.
+\]
+
+\begin{lemma}[independence number]\label{l:alpha}
+Let $H$ be a triangle-free graph on $N$ vertices without an induced subgraph $2P_3$, and let $\Delta$ be its largest degree. Then $\alpha(H)\ge\Delta$; if $\Delta\le1$, then $\alpha(H)\ge\lceil N/2\rceil$; and if $\Delta\ge2$, then $\alpha(H)\ge2+\lceil(N-3\Delta+1)/2\rceil$. In particular $\alpha(H)\ge B(N)$.
+\end{lemma}
+\begin{proof}
+The neighbours of a vertex of degree $\Delta$ are independent, as $H$ has no triangle; so $\alpha(H)\ge\Delta$. If $\Delta\le1$, $H$ is a matching with isolated vertices, and one end of each edge together with the isolated vertices is independent. Let $\Delta\ge2$, let $b$ be a vertex of degree at least $2$ and $a$, $c$ two of its neighbours; $a$ and $c$ are not adjacent. Let $W$ be the set of vertices outside $N(a)\cup N(b)\cup N(c)$. This union contains $a,b,c$, and $b$ lies in both $N(a)$ and $N(c)$, so it has at most $3\Delta-1$ elements and $|W|\ge N-3\Delta+1$. If a vertex $w\in W$ had two neighbours $x,y\in W$, then $x$ and $y$ would not be adjacent, and the paths $a,b,c$ and $x,w,y$ would induce $2P_3$, since no vertex of $W$ is adjacent to $a$, $b$ or $c$. So $H[W]$ has largest degree at most $1$ and an independent set of size at least $\lceil|W|/2\rceil$; adding $a$ and $c$, which have no neighbours in $W$, gives an independent set of size at least $2+\lceil|W|/2\rceil$.
+\end{proof}
+
+The bound is attained by the Clebsch graph ($16$ vertices, $5$-regular, triangle-free, $\lambda_2=1$, so without an induced $2P_3$), which has $\alpha=5=B(16)$. If $\mu>3h$, the graph $G_i$ is triangle-free, by Lemma~\ref{l:famlocal}(b); if $1+\varepsilon<\sqrt2$, it has no induced $2P_3$, as $\lambda_2(2P_3)=\sqrt2$ (Lemma~\ref{l:spec}(b)). Then $\alpha(G_i)\ge B(|R|)$.
+
+Two more graphs are needed. For $n\ge3$ and $2\le t\le n$ let $\Gamma_2(n,t)$ consist of a clique $K$ on $n+1$ vertices with a distinguished vertex $z$, a vertex $a$ adjacent to $z$ and to $t-1$ further vertices of $K$, and a vertex $\ell$ adjacent to all vertices of $K$ except $z$, with $a$ and $\ell$ not adjacent. Let $\Gamma_3(n)$ have a clique $V$ on $n-1$ vertices and five further vertices $i,z,a,b,\ell$: the vertex $i$ is adjacent to all other vertices, $z$ and $\ell$ are adjacent to all of $V$, and the remaining edges are $za$, $ab$ and $b\ell$. Both are \emph{cell graphs}: their vertex sets are partitioned into cliques (here of sizes $1$, $t-1$, $n+1-t$, resp.\ $1$ and $n-1$), and between two cells all or no edges are present. For such a graph the vectors that vanish outside one cell and have sum zero on it are eigenvectors for the eigenvalue $-1$, and the other eigenvalues are those of $D^{-1/2}PD^{-1/2}$, where $D=\mathrm{diag}(|C|)$ and $P_{CC'}=|C||C'|$ for joined cells, $P_{CC}=|C|(|C|-1)$, and $0$ otherwise. Hence, for $\theta>1$, the least eigenvalue is less than $-\theta$ if and only if $P+\theta D$ is not positive semidefinite, that is, if and only if one of its principal minors is negative. This is how the conditions below are decided, exactly.
+
+\begin{lemma}[bipartite lemma]\label{l:bip}
+Let $\mu>3h$ and $1+\varepsilon<\sqrt2$. Let $n_1$ be the least integer such that every $n$ with $n_1\le n\le|R|$ satisfies $\tau(n)<\infty$, $n\ge2\tau(n)+1$ and $n-\tau(n)\ge3$. Suppose that $B(|R|)\ge n_1$, and that for every $n$ with $\max\{n_1,\lceil|R|/3\rceil\}\le n\le|R|$
+\begin{enumerate}
+\item[(2v)] $\lambda_{\min}(\Gamma_2(n,t))<-\theta$ for every $3\le t\le\tau(n)+1$, and
+\item[(3v)] $\lambda_{\min}(\Gamma_3(n))<-\theta$.
+\end{enumerate}
+Then $G_i$ is bipartite.
+\end{lemma}
+\begin{proof}
+By the remark after Lemma~\ref{l:alpha}, $G_i$ is triangle-free and $\alpha(G_i)\ge B(|R|)\ge n_1$. Let $Z$ be a maximum independent set of $G_i$ and $n=|Z|$, so $n\ge n_1$, and $\tau=\tau(n)$ satisfies $\tau<\infty$, $n\ge2\tau+1$ and $n-\tau\ge3$.
+
+\emph{Step 1.} By maximality every $r\in R\setminus Z$ has a neighbour in $Z$, so by Lemma~\ref{l:gcl} it has exactly one (we write $r\in A_1$) or at least $n-\tau$ (we write $r\in A_2$).
+
+\emph{Step 2.} For $z\in Z$ at most one vertex of $A_1$ has $z$ as its neighbour in $Z$: two such vertices $\ell,\ell'$ are not adjacent (they have the common neighbour $z$), and $(Z\setminus\{z\})\cup\{\ell,\ell'\}$ would be a larger independent set. We call it $\ell_z$ if it exists; so $|A_1|\le n$.
+
+\emph{Step 3.} $A_2$ is independent: two adjacent vertices of $A_2$ would have at least $n-2\tau\ge1$ common neighbours in $Z$, giving a triangle. So $|A_2|\le n$, $|R|=n+|A_1|+|A_2|\le3n$, and $n\ge\lceil|R|/3\rceil$.
+
+\emph{Step 4.} $A_1$ is independent. Suppose $\ell_z$ and $\ell_{z'}$ are adjacent ($z\ne z'$). Then $Z_z=(Z\setminus\{z\})\cup\{\ell_z\}$ is a maximum independent set, and $\ell_{z'}$ has exactly the two neighbours $z'$ and $\ell_z$ in it. As $1<2<n-\tau$, this contradicts Lemma~\ref{l:gcl} for $Z_z$.
+
+\emph{Step 5.} So every edge of $G_i$ outside $Z$ joins $A_1$ and $A_2$; call such an edge \emph{bad}. Let $a\ell$ be a bad edge with $a\in A_2$ and $\ell=\ell_z\in A_1$. Then $a$ is not adjacent to $z$ (no triangle $a\ell z$). Let $t=1+|Z\setminus N(a)|$ be the number of $N$-neighbours of $a$ in $K=\{i\}\cup Z$; then $2\le t\le\tau+1$, since $z\notin N(a)$ and $a\in A_2$. In $N$, the set $K$ is a clique, $a$ is adjacent to $t$ of its vertices including $z$, $\ell$ is adjacent to all of $K$ except $z$ (its only neighbour in $Z$ in $G_i$ is $z$), and $a$, $\ell$ are not adjacent. So the subgraph of $N$ induced on $K\cup\{a,\ell\}$ is $\Gamma_2(n,t)$, and by (2v) and Lemma~\ref{l:spec}(c), $t=2$: \emph{$a$ is adjacent to every vertex of $Z\setminus\{z\}$.}
+
+\emph{Step 6.} Choose $Z$, among the maximum independent sets, with the least number of bad edges, and suppose there is a bad edge $a\ell$ as in Step~5. Let $Z'=(Z\setminus\{z\})\cup\{\ell\}$, again a maximum independent set, and define $A_1'$, $A_2'$ for $Z'$. A vertex of $A_2$ has at least $n-\tau-1\ge2$ neighbours in $Z'$, hence at least $n-\tau$ by Lemma~\ref{l:gcl}: it lies in $A_2'$. The vertex $z$ has the single neighbour $\ell$ in $Z'$, and $\ell_{z''}$ for $z''\ne z$ still has the single neighbour $z''$ ($A_1$ is independent). So $A_1'=(A_1\setminus\{\ell\})\cup\{z\}$, $A_2'=A_2$, and the number of bad edges changes by $\deg_{A_2}(z)-\deg_{A_2}(\ell)$. By the choice of $Z$, $\deg_{A_2}(z)\ge\deg_{A_2}(\ell)\ge1$, so some $b\in A_2$ is adjacent to $z$; $b$ is not adjacent to $\ell$ (no triangle $bz\ell$). Now $bz$ is a bad edge for $Z'$, with $z$ the vertex of $A_1'$ attached to $\ell$, so Step~5 for $Z'$ shows that $b$ is adjacent to all of $Z'\setminus\{\ell\}=Z\setminus\{z\}$; hence $b$ is adjacent to all of $Z$. Also $a$ and $b$ are not adjacent (Step~3). Put $V=Z\setminus\{z\}$. In $N$: $i$ is adjacent to everything; $V\cup\{i,z\}$ is a clique; $a$ is adjacent to $i,z,b$ only; $b$ to $i,a,\ell$ only; $\ell$ to $i$, $V$ and $b$; $z$ to $i$, $V$ and $a$. So the subgraph of $N$ induced on $\{i\}\cup Z\cup\{a,b,\ell\}$ is $\Gamma_3(n)$, contrary to (3v) and Lemma~\ref{l:spec}(c).
+
+\emph{Step 7.} So $Z$ has no bad edge, and $G_i$ is bipartite with sides $Z$ and $A_1\cup A_2$.
+\end{proof}
+
+Step~5 cannot exclude $t=2$ by eigenvalues alone: as $n\to\infty$ the least eigenvalue of $\Gamma_2(n,2)$ tends to about $-2.356$, which is above $-\theta$ when $\varepsilon>0.356$; the exchange of Step~6 is used instead.
+
+\begin{proposition}\label{p:famYsharp}
+Let $2\le h\le20$ and $\mu\ge\mu_0(h)$, where
+\[
+\begin{array}{c|cccccccccc}
+h&2&3&4&5&6&7&8&9&10&11\\\hline
+\mu_0(h)&13&16&21&26&30&34&37&41&44&48\\
+m\ge&21&25&33&41&47&53&57&63&67&73
+\end{array}
+\]
+\[
+\begin{array}{c|ccccccccc}
+h&12&13&14&15&16&17&18&19&20\\\hline
+\mu_0(h)&51&55&58&62&65&69&72&76&79\\
+m\ge&77&83&87&93&97&103&107&113&117
+\end{array}
+\]
+Then no $T$ as in Lemma~\ref{l:famallY} exists. In terms of $m$: for $j=2h$, there is no matrix $A$ all of whose rows and columns have type $Y$ for odd $m$ in the third row ($m=2\mu-1-j$).
+\end{proposition}
+\begin{proof}
+For $\mu\ge14$, $\mu\ge18$ and $\mu\ge6h$ in the cases $h=2$, $h=3$ and $h\ge4$, this is Lemmas~\ref{l:famspec} and~\ref{l:famrange}(a)--(c). For the finitely many $\mu$ with $\mu_0(h)\le\mu$ below these bounds, \texttt{thm17\_allY\_sharp.py} (Section~\ref{s:checks}) verifies the following three conditions in exact rational arithmetic, with $\varepsilon$ replaced by a rational upper bound (allowed: every condition becomes harder when $\varepsilon$ increases, since $\chi_t(s)$ decreases with $\varepsilon$ for $t\le s$).
+\begin{enumerate}
+\item[(H0)] $\mu>3h$ and $1+\varepsilon<\sqrt2$; in particular $\mu\ge2h+1$.
+\item[(H1)] $G_i$ is bipartite for every $i$: either $\mu>5h$ and $\varepsilon<2\cos(2\pi/7)-1$, so that Lemma~\ref{l:famlocal}(b) applies, or the hypotheses of Lemma~\ref{l:bip} hold. At $\mu=\mu_0(h)$ the first applies for $h\le5$ and the second for $h\ge6$.
+\item[(H2)] Step~1 below.
+\end{enumerate}
+Step~1 shows that every vertex of every $G_i$ has degree at most $1$; then Step~2 of the proof of Lemma~\ref{l:famspec}, which uses only $\mu\ge2h+1$, gives a contradiction.
+
+\emph{Step 1.} Suppose a vertex of $G_i$ has degree at least $2$. As in the proof of Lemma~\ref{l:famspec}, $G_i$ is bipartite and consists of one component $H_0$ with a vertex of degree at least $2$, with sides $P_0$, $Q_0$ of sizes $a\le b$ (by symmetry), of $k_2$ components $K_2$ and of $\iota$ isolated vertices; $\kappa=k_2+\iota$, $a+b+2k_2+\iota=|R|$, and the independent sets $Z_P$, $Z_Q$ have sizes $a+\kappa$, $b+\kappa$. Put $\tau_P=\tau(a+\kappa)$ and $\tau_Q=\tau(b+\kappa)$ (possibly $\infty$). By Lemma~\ref{l:gcl} for $Z_Q$, a vertex of $P_0$ has degree $1$ (\emph{low}) or degree at least $L_P=\max(2,b+\kappa-\tau_Q)$ (\emph{high}; $L_P=2$ if $\tau_Q=\infty$), and its degree is at most $U_P=\min(b,2\mu)$ by Lemma~\ref{l:famlocal}(d); likewise $L_Q=\max(2,a+\kappa-\tau_P)$ and $U_Q=\min(a,2\mu)$ for $Q_0$. Let $h_P$, $h_Q$ be the numbers of high vertices, $l_P=a-h_P$ and $l_Q=b-h_Q$. Then:
+\begin{enumerate}
+\item[(1)] If $P_0$ has a high vertex, then $\kappa\le\tau_Q$ when $\tau_Q<\infty$, as its degree is at most $b$; and $b+\kappa$ is less than the least $n_*$ with $\tau(n)<\infty$ for all $n_*\le n\le|R|+2$ when $\tau_Q=\infty$. Likewise for $Q_0$. So $\kappa$ is bounded.
+\item[(2)] If $h_Q=0$, then $H_0$ is a star with centre in $P_0$: $a=1$, $h_P=1$, and the centre has degree $b$. ($h_P=0$ is impossible, as it would give $b=1$ and $a+b\le2$.)
+\item[(3)] If $h_P=h_Q=1$, the two high vertices are adjacent and $H_0$ is a double star whose centres have degrees $b$ and $a$; it contains an induced double star $S(a-1,a-1)$, with second eigenvalue $(\sqrt{4a-3}-1)/2$, which must be at most $1+\varepsilon$ by Lemma~\ref{l:spec}(b).
+\item[(4)] If $h_Q\ge2$, two high vertices of $Q_0$ have at least $2L_Q-a$ common neighbours in $P_0$, all of degree at least $2$; so $h_P\ge2L_Q-a$. Likewise $h_Q\ge2L_P-b$ if $h_P\ge2$.
+\item[(5)] A low vertex of $P_0$ is not adjacent to at least $h_Q-1$ high vertices of $Q_0$, and a high vertex of $Q_0$ is not adjacent to at most $a-L_Q$ vertices of $P_0$; so $l_P(h_Q-1)\le h_Q(a-L_Q)$, and likewise $l_Q(h_P-1)\le h_P(b-L_P)$.
+\item[(6)] The number $E_0$ of edges of $H_0$ satisfies $a+b-1\le E_0\le ab$, $l_P+h_PL_P\le E_0\le l_P+h_PU_P$, and, if $h_Q\ge1$, $l_Q+h_QL_Q\le E_0\le l_Q+h_QU_Q$.
+\item[(7)] In (C2$_h$), $c=E_0+k_2+2\mu(1+h)$; isolated vertices have $d_r=0$, the ends of the $K_2$ and the low vertices have $d_r=1$, and by the Cauchy--Schwarz inequality the high vertices of $P_0$ contribute at least $(2\mu h_P+l_P-E_0)^2/h_P$ to $\sum_R(2\mu-d_r)^2$, those of $Q_0$ at least $(2\mu h_Q+l_Q-E_0)^2/h_Q$. So the right side of (C2$_h$) is at least
+\begin{multline*}
+4\mu h^2+\frac{(E_0+k_2+2\mu(1+h))^2}\mu+\frac12\Bigl[4\mu^2\iota+(2\mu-1)^2(l_P+l_Q+2k_2)\\
++\frac{(2\mu h_P+l_P-E_0)^2}{h_P}+\frac{(2\mu h_Q+l_Q-E_0)^2}{h_Q}\Bigr]
+\end{multline*}
+(the last term omitted if $h_Q=0$), a convex quadratic function of $E_0$.
+\end{enumerate}
+The script enumerates all $(k_2,\iota,a,b,h_P,h_Q)$ allowed by (1)--(5) and checks that the minimum of this quadratic over the interval (6) exceeds $2\rho$. So no configuration is possible.
+
+At $\mu=\mu_0(h)-1$ the conditions fail: for $h=2$ a configuration of Step~1 survives ($a=13$, $b=25$, $h_P=2$, $h_Q=23$, $k_2=\iota=0$), and for $3\le h\le20$ condition (H1) fails, since $\mu\le5h$ and $B(|R|)<n_1$. The script prints these failures.
+\end{proof}
+
+\begin{remark}\label{r:famYsharp}
+For $h\ge6$ the values $\mu_0(h)$ lie below $5h+1$, so Lemma~\ref{l:bip} replaces the $7$-cycle condition of Lemma~\ref{l:famlocal}(b), which gives the asymptotic bound $m\approx4.05j$ of Lemma~\ref{l:famrange}(e). The hypotheses of Lemmas~\ref{l:alpha} and~\ref{l:bip} fail for the known all-$Y$ examples, all with $m=3$ and $\mu\le3h$: the circulants of Remarks~\ref{r:allY} and~\ref{r:family}, and a third one, $A=4I+2T$ with $T$ the Cayley digraph on $\mathbb Z_3^3$ with connection set
+\[
+\{(0,1,2),(1,0,0),(1,0,1),(1,0,2),(1,1,0),(1,1,1),(1,2,1),(2,1,0),(2,1,1),(2,2,1)\},
+\]
+for which $(j,m)=(6,3)$, $\mu=5$, $h=3$ and $AA^{\mathsf T}=A^{\mathsf T}A=36I+20J$. In all three, every $G_i$ contains a triangle, and (C2$_h$) holds at every vertex (\texttt{thm17\_allY\_sharp.py}). Just below $\mu_0(h)$ the obstacle is the bound $B(|R|)\approx(|R|+5)/5$ of Lemma~\ref{l:alpha}, which uses only the absence of triangles and of induced $2P_3$; by the Clebsch graph it cannot be improved from these two properties alone.
+\end{remark}
+
+\subsection{Rows of type \texorpdfstring{$X$}{X} for all \texorpdfstring{$j$}{j}}\label{s:famall}
+
+Proposition~\ref{p:famglobal} rests on a finite computation for $j\le15$. In this section we prove bounds of the same kind for all $j$: the row types are $X$ and $Y$ for $m\ge\max\{2j+4,34\}$, and rows of type $X$ are excluded for $m\ge3j$ if $j$ is odd and for $m\ge4j$ if $j\ge6$ is even. The new ingredient is a count over the $Y$ indices (Lemmas~\ref{l:famone}--\ref{l:famB}), which fixes the size of the component used in the test of Lemma~\ref{l:famy1}.
+
+Several steps are inequalities in $j$ and $m$, which we prove by \emph{certificates}: an expression $E$ in non-negative real variables is written as a quotient of two polynomials all of whose coefficients have one sign and whose constant terms are non-zero; then $E>0$ on the closed non-negative orthant. We state the substitutions; \texttt{thm17\_general.py} (Section~\ref{s:checks}) computes and checks each certificate with sympy in exact rational arithmetic.
+
+\begin{lemma}[row types for all $j$]\label{l:famtypes2}
+Let $j\ge1$ and $m\ge\max\{2j+4,34\}$. Every row and every column of $A$ has type $X$ or $Y$.
+\end{lemma}
+\begin{proof}
+Let $a_1\ge a_2$ be the two largest entries of a row. If $a_1\ge m+1$, the proof of Lemma~\ref{l:famtypes} gives type $X$ or $Y$, since it uses only $m>2j-1$ there. Let $a_1\le m$. If $a_2\le2$, then $\sum a(a-2)\le a_1(a_1-2)\le m(m-2)<m^2-1$, as entries $0,1,2$ contribute $0,-1,0$; a contradiction. So $a_2\ge3$, and $a_1\le\lambda/a_2\le\lambda/3$. As in the proof of Lemma~\ref{l:famtypes}, if $a_1^2\le\lambda$, then $\sum a(a-2)\le(\sqrt\lambda-2)K$; if $a_1^2>\lambda$, the other entries are at most $\lambda/a_1$ and $\sum a(a-2)\le g(a_1)$ with $g(a)=a^2+\lambda K/a-2K-\lambda$, which is convex, so $g(a_1)\le\max(g(\sqrt\lambda),g(\lambda/3))$ with $g(\sqrt\lambda)=(\sqrt\lambda-2)K$ and $g(\lambda/3)=\lambda^2/9+K-\lambda$. We show that both bounds are less than $m^2-1$. First, with $m=2j+4+t$,
+\[
+9\bigl[(m^2-1)-g(\lambda/3)\bigr]=12jt+6j+5t^2+23t-10>0
+\]
+for $j\ge2$, $t\ge0$, and for $j=1$, $t\ge28$. Second, $2j\le m-4$ gives $\lambda\le3m-2$ and $K\le4m-1$, so it suffices that $(\sqrt{3m-2}-2)(4m-1)<m^2-1$, that is, $(3m-2)(4m-1)^2<(m^2+8m-3)^2$. The difference is $m^4-32m^3+114m^2-67m+11$, whose real roots are about $3.30$ and $28.02$; it is positive for $m\ge29$ (certificate with $m=34+t$). Columns are rows of $A^{\mathsf T}$.
+\end{proof}
+
+\begin{lemma}[no $Y$ index, all $j$]\label{l:famy0all}
+Let $j\ge2$ and $m\ge3j$. Then the hypotheses of Lemma~\ref{l:famy0} hold; so if all rows and columns of $A$ have type $X$ or $Y$ and $x\ge1$, then $y\ge1$.
+\end{lemma}
+\begin{proof}
+Inequality~\eqref{e:star0} has the form $(1-\eta)^2-(a_0+\eta)(1/W+\eta)>0$. For $(a_0,W)=(1+\theta/\kappa,2\varphi(\kappa))$ we substitute $j=2+J$, $m=3j+t$; for $(a_0,W)=(1+\theta/c_*,(c_*+\kappa)\varphi(c_*)/c_*)$ with $1\le c_*<\kappa$ we substitute $c_*=1+u$, $\kappa=2+u+v$, $m=3j+t$ with real $u,v,t\ge0$. Both expressions have certificates in $(J,t)$ and in $(u,v,t)$ (\texttt{thm17\_general.py}).
+\end{proof}
+
+By Remark~\ref{r:famglobal}, the test fails at $m=3j-1$ for $2\le j\le40$, so $3j$ is the limit of this method.
+
+From now on let $m\ge3j$, $x\ge1$ and $y\ge1$, and let all rows and columns have type $X$ or $Y$. We use Lemmas~\ref{l:famgram}, \ref{l:famlink} and~\ref{l:famstruct}. A $Y$ index $r$ has $M$ outgoing and $M$ incoming arrows, and there is at most one arrow between $r$ and any other index (Lemma~\ref{l:famlink}(a) for $X$ indices, Lemma~\ref{l:famrel}(b) for $Y$ indices). So $r$ is joined by an arrow to exactly $2M$ indices. For a component $\Gamma'$ of $H$ with an edge we use the notation of Lemma~\ref{l:famstruct}, with $y_P'$, $y_Q'$, $\delta'$, $w'$.
+
+\begin{lemma}[one component]\label{l:famone}
+\begin{enumerate}
+\item[(a)] $H$ has exactly one connected component $\Gamma$ with an edge.
+\item[(b)] A class without a neighbour in $H$ exists only if $y=2j$, and then it has size $1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the first paragraph of the proof of Lemma~\ref{l:famy1}, $H$ has an edge. We show that every component $\Gamma'$ with an edge has $\tilde R(\Gamma')<0$; by Lemma~\ref{l:famgram}(c) there is then only one. If $y=4j$, this is shown in the proof of Lemma~\ref{l:famy1}. Let $y<4j$. By Lemma~\ref{l:famstruct}(d), $\tilde R(\Gamma')=(m+2)R(\Gamma')+\kappa w'=w'\bigl[(m+2)\delta'^2/(4j-y)-\kappa(m+1)\bigr]$, so $\tilde R(\Gamma')\ge0$ would mean
+\[
+\delta'^2\ge\kappa(4j-y)\frac{m+1}{m+2},\qquad\text{where }|\delta'|\le\min(y,4j-y)\text{ and }y_P',y_Q'\le2j.
+\]
+\begin{itemize}
+\item $y\le2j-1$: then $\delta'^2\le(2j-1)^2$ and $4j-y\ge2j+1$, so $(2j-1)(m+2)\ge(2j+1)(m+1)$, that is $2m\le2j-3$, which is false.
+\item $y=2j$: $\delta'=y_P'-y_Q'$ is even. If $|\delta'|\le2j-2$, then $(2j-2)^2(m+2)\ge2j(2j-1)(m+1)$; but $2j(2j-1)(m+1)-(2j-2)^2(m+2)=(6j-4)(m+1)-(2j-2)^2>0$. If $|\delta'|=2j$, one side, say $P'$, has $y_P'=2j$ and $y_Q'=0$, and Lemma~\ref{l:famstruct}(d) gives $w_{Q'}\cdot2j=w_{P'}\cdot0$, so $Q'$ is empty, which is impossible.
+\item $y=2j+1$: here $|\delta'|\le2j-1$ and $\delta'$ is odd. Since $(2j-1)^2(m+1)-(2j-2)^2(m+2)=(4j-3)(m+1)-(2j-2)^2>0$, we have $\kappa(4j-y)(m+1)/(m+2)=(2j-1)^2(m+1)/(m+2)>(2j-2)^2$, so $|\delta'|=2j-1$. Then $\{y_P',y_Q'\}=\{2j,1\}$, and as before the side opposite to the one with $2j$ is empty.
+\item $2j+2\le y<4j$: then $(4j-y)^2\ge\delta'^2\ge(2j-1)(4j-y)(m+1)/(m+2)$ gives $4j-y\ge(2j-1)(m+1)/(m+2)>2j-2$ (as $m+3>2j$), so $y\le2j+1$, a contradiction.
+\end{itemize}
+(b) A class without a neighbour has size $2j+1-y$, so $y\le2j$ (Lemma~\ref{l:famstruct}(e)). Its indices $u$ have $s(u)=0$, so they are linked to $2j$ $Y$ indices (Lemma~\ref{l:famlink}(a)), and $y\ge2j$.
+\end{proof}
+
+Let $P$ and $Q$ be the sides of $\Gamma$, named so that $y_P\ge y_Q$, let $\delta=y_P-y_Q\ge0$, $w_P=|P|$, $w_Q=|Q|$ and $w=w_P+w_Q$, and let $n_I$ be the number of $X$ indices outside $\Gamma$; so $x=w+n_I$, and $n_I=0$ unless $y=2j$. If $y_P=2j$, then $y=4j$ by Lemma~\ref{l:famstruct}(d); so $y_P\le2j-1$ if $y<4j$.
+
+\begin{lemma}[odd $j$]\label{l:famA}
+Let $j$ be odd. Then $y_Q=0$, $n_I=0$, $w_P=2M$, $w_Q=M(2j-y)/j$, and
+\[
+y(m+1)=j(2j+1).
+\]
+In particular $m+1$ divides $j(2j+1)$, and $w=x$.
+\end{lemma}
+\begin{proof}
+For odd $j$ there is no arrow between two $Y$ indices (Lemma~\ref{l:famrel}(b)), so every $Y$ index is linked to exactly $2M$ $X$ indices. By Lemma~\ref{l:famstruct}(f), $y_Py_Q=0$, so $y_Q=0$, $y_P=y$ and $\delta=y$: every $Y$ index is linked to all of $P$ and to none of $Q$ (Lemma~\ref{l:famstruct}(a)). If $y=2j$, then Lemma~\ref{l:famstruct}(d) gives $w_P\cdot0=w_Q\cdot2j$, so $Q$ is empty, which is impossible; so $y\ne2j$, and $n_I=0$ by Lemma~\ref{l:famone}(b). A $Y$ index is then linked exactly to the indices of $P$, so $w_P=2M$, and Lemma~\ref{l:famstruct}(d), $w_P(2j-y)=w_Q\cdot2j$, gives $w_Q=M(2j-y)/j$. Hence $x=w=M(4j-y)/j$. Comparing with $x=4m+3+2j-y$: $M(4j-y)=j(4m+3+2j-y)$, which simplifies to $y(m+1)=j(2j+1)$.
+\end{proof}
+
+The same identity follows from Lemma~\ref{l:famstruct}(g) with $n_0=0$, one component, $e=0$, $\delta=y$ and $w=x$; the new information in Lemma~\ref{l:famA} is that there is one component and no class without a neighbour.
+
+\begin{lemma}[even $j$]\label{l:famB}
+Let $j$ be even. Then one of the following holds.
+\begin{enumerate}
+\item[(E1)] $y_Q=0$, $n_I=0$ and $y(m+1)\le j(2j+1)$; in particular $y\le j/2$ if $m\ge4j$.
+\item[(E2)] $y=2j$, $y_Q\ge1$, $n_I\le2j+1$, so $w\ge4m+2-2j$, and $\delta w\le2j(2j-1)$.
+\item[(E3)] $2j+3\le y\le4j$, $y_Q\ge1$, $n_I=0$, and $\delta x\le(4j-y)(2j-1)$; in particular $\delta=0$ if $y=4j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $Y_P$ and $Y_Q$ be the sets of $Y$ indices linked to $P$ and to $Q$. By Lemma~\ref{l:famlink}(c), applied to $u\in P$ with a partner in $Q$, every $r\in Y_P$ and $r'\in Y_Q$ are joined by an arrow. An $X$ index outside $\Gamma$ has $s=0$ (Lemma~\ref{l:famone}(b)) and is linked to all $y=2j$ $Y$ indices. So $r\in Y_P$ is linked to the $w_P+n_I$ $X$ indices of $P$ and outside $\Gamma$ and to none in $Q$, and it is joined by arrows to $d_P=2M-w_P-n_I$ $Y$ indices; likewise $r'\in Y_Q$ to $d_Q=2M-w_Q-n_I$. Clearly $d_P,d_Q\le y-1$, and $d_P\ge y_Q$, $d_Q\ge y_P$ when $Y_P$, $Y_Q$ are non-empty.
+
+If $y_Q=0$, then $y\ne2j$ as in the proof of Lemma~\ref{l:famA}, so $n_I=0$ and $w=x$; by Lemma~\ref{l:famstruct}(d), $w_P=2jx/(4j-y)$, and
+\[
+0\le d_P=2M-\frac{2jx}{4j-y}=\frac{2\bigl(j(2j+1)-y(m+1)\bigr)}{4j-y}.
+\]
+This is (E1); for $m\ge4j$, $y\le j(2j+1)/(4j+1)<j/2+1/8$.
+
+Let $y_Q\ge1$. Then $d_P+d_Q=4M-x-n_I=2j+1+y-n_I$. If $y\ne2j$, then $n_I=0$ and $2j+1+y\le2(y-1)$, so $y\ge2j+3$; and $y\le4j$ as $y_P,y_Q\le2j$. If $y=2j$, then $n_I=4j+1-d_P-d_Q\le4j+1-y_Q-y_P=2j+1$, and $w=x-n_I\ge(4m+3)-(2j+1)$. Finally, $d_Q-d_P=w_P-w_Q=\delta w/(4j-y)$ by Lemma~\ref{l:famstruct}(d), and $d_Q-d_P\le(y-1)-y_Q=y_P-1\le2j-1$; with $4j-y=2j$ and $w=x$ respectively this gives the bounds on $\delta$ in (E2) and (E3).
+\end{proof}
+
+Now we evaluate the test vector of Lemma~\ref{l:famy1} on $\Gamma$, using that its size $w$ is known (or bounded below) and that $\delta<\kappa$: indeed $\delta\le y_P\le2j-1$ for $y<4j$, with equality only if $y_Q=0$ and $y=2j-1$, which Lemmas~\ref{l:famA} and~\ref{l:famB}(E1) exclude for $m\ge3j$ ($y<(2j+1)/3$, resp.\ $y\le j(2j+1)/(m+1)<2j-1$). For $\sigma=\pm1$ and $s>0$ let $k_\sigma=\kappa-\sigma\delta>0$, let $F_\sigma(s)$ and $\mathrm{pen}_\sigma(s)$ be $F(s)$ and $\mathrm{pen}(s)$ of Section~\ref{s:famglobal} for this $\sigma$, and put
+\[
+V_\sigma(s,w)=1+\frac\theta{k_\sigma}+\frac{s^2(k_\sigma+\theta)}{2k_\sigma}-2s+\frac{F_\sigma(s)}w .
+\]
+
+\begin{lemma}[test with known weight]\label{l:famtest}
+Suppose that for $\sigma=+1$ and for $\sigma=-1$ there is an $s>0$ with
+\begin{enumerate}
+\item[(i)] $s^2k_\sigma\ge\theta(2+2k_\sigma+s^2)$, and
+\item[(ii)] $V_\sigma(s,w)<\mathrm{pen}_\sigma(s)$.
+\end{enumerate}
+Then $A$ does not exist. If $F_\sigma(s)\ge0$, (ii) may be checked with any $w_0\le w$ in place of $w$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:famone}, $\Gamma$ is the component with $\tilde R(\Gamma)<0$ in the proof of Lemma~\ref{l:famy1}, and $w_\Gamma=w$. Let $C_*$ be a class of $\Gamma$ of largest size $c_*$, and $\sigma=+1$ or $-1$ according as $C_*\subseteq P$ or $C_*\subseteq Q$. The proof of Lemma~\ref{l:famy1} gives a vector $\xi$ with $\mathrm{pen}_\sigma(s)\le\xi^{\mathsf T}\Psi\xi=a_0+s^2/W-2s+F_\sigma(s)/w$, where $a_0=1+\theta/c_*$, and $W\ge2\varphi(k)$ if $c_*\ge k$, $W\ge(c_*+k)\varphi(c_*)/c_*$ if $c_*<k$ ($k=k_\sigma$). If $c_*\ge k$, then $a_0+s^2/W\le1+\theta/k+s^2(k+\theta)/(2k)$. If $c=c_*<k$, then $a_0+s^2/W\le1+\theta/c+s^2(c+\theta)/(c+k)$, and
+\[
+\Bigl[1+\frac\theta c+\frac{s^2(c+\theta)}{c+k}\Bigr]-\Bigl[1+\frac\theta k+\frac{s^2(k+\theta)}{2k}\Bigr]=\frac{k-c}k\Bigl[\frac\theta c-\frac{s^2(k-\theta)}{2(c+k)}\Bigr].
+\]
+The bracket is at most $0$ if and only if $2\theta(c+k)/c\le s^2(k-\theta)$; the left side decreases with $c$, and for $c=1$ this is (i). So in all cases $\xi^{\mathsf T}\Psi\xi\le V_\sigma(s,w)$, contrary to (ii).
+\end{proof}
+
+\begin{proposition}\label{p:famall}
+Suppose all rows and columns of $A$ have type $X$ or $Y$.
+\begin{enumerate}
+\item[(a)] If $j\ge3$ is odd and $m\ge3j$, then $x=0$.
+\item[(b)] If $j\ge6$ is even and $m\ge4j$, then $x=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $x\ge1$. By Lemmas~\ref{l:famy0all} and~\ref{l:famy0}, $y\ge1$. In each case below we give, for each $\sigma$, an $s$ that satisfies (i) and (ii) of Lemma~\ref{l:famtest}; all inequalities are certificates of \texttt{thm17\_general.py}, unless stated otherwise.
+
+(a) By Lemma~\ref{l:famA}, $y_Q=0$, $\delta=y=j(2j+1)/(m+1)$, $w=x=M(4j-y)/j$, $k_{+1}=\kappa-y$ and $k_{-1}=\kappa+y$. We substitute $j=3+J$ (or $j=17+J$) and $m=3j+t$.
+
+$\sigma=-1$: $s=3/2$, ignoring the penalty ($\mathrm{pen}\ge0$). Both $-V_{-1}(3/2,x)>0$ and (i) have certificates for $j\ge3$. This inequality is tight: at $m=3j$, $V_{-1}(3/2,x)\to0$ as $j\to\infty$, and $j\,V_{-1}(3/2,x)\to-7/16$; its margin is of order $1/j$. The certificate is exact, but a check in floating point needs care.
+
+$\sigma=+1$: $s=2$, with the penalty. Here $t=(1+s)\cdot2j/(4j-y)>1$, so $|\beta|=t-1$; the bracket $(M-j)(t-1)-(1+t)$ is positive, and $\mathrm{pen}_{+1}(2)-V_{+1}(2,x)>0$, both with certificates for $j\ge17$; (i) has a certificate for $j\ge3$. For $j=3,5,\dots,15$ the certificate for (ii) fails (for $j=15$ in the constant term only). For these $j$, Lemma~\ref{l:famA} leaves only the $m\ge3j$ with $(m+1)\mid j(2j+1)$:
+\[
+\begin{array}{c|ccccccc}
+j&3&5&7&9&11&13&15\\\hline
+m&20&54&34,104&56,170&252&116,350&92,154,464
+\end{array}
+\]
+For each of them \texttt{thm17\_general.py} checks in exact rational arithmetic, for both $\sigma$ and every $c_*$ (without the reduction of Lemma~\ref{l:famtest}), that some $s\in\{i/60:1\le i\le240\}$ gives $a_0+s^2/W-2s+F_\sigma(s)/x<\mathrm{pen}_\sigma(s)$; it does the same for all odd $j\le41$.
+
+(b) Here $\theta=\kappa/(m+2)<1/2$; we use $s=4/3$ throughout and substitute $m=4j+t$. Let $V^0$ be $V_{+1}(4/3,4m+2-2j)$ with $\delta=0$, that is, with $k=\kappa$ and $F=(\kappa-\theta)(1+s)^2$. Then $-V^0>0$ and (i) for $k=\kappa$ have certificates for $j\ge2$ ($j=2+J$).
+
+\emph{$y=4j$.} Then $\delta=0$, $\mathrm{pen}=0$, $w=x=4m+3-2j$ and $F=(\kappa-\theta)(1+s)^2>0$, so $V_{\pm1}(4/3,w)\le V^0<0$.
+
+\emph{$\sigma=-1$ in (E2) and (E3).} Here $k_{-1}=\kappa+\delta\ge\kappa$; the terms $\theta/k$ and $s^2(k+\theta)/(2k)$ decrease with $k$, and (i) improves with $k$ (as $s^2>2\theta$). Further
+\[
+F_{-1}(s)=(\kappa-\theta)(1+s)^2+\delta\Bigl[\frac{\delta(1+s)^2}{4j-y}-2(s^2-1)\Bigr],
+\]
+and the bracket is at most $0$ if $\delta\le2(4j-y)(s-1)/(1+s)=2(4j-y)/7$. This follows from Lemma~\ref{l:famB}: in (E3), $\delta\le(4j-y)(2j-1)/x$ and $2x\ge2(4m+3-2j)>7(2j-1)$; in (E2), $\delta\le2j(2j-1)/w$ and $2w\ge2(4m+2-2j)>7(2j-1)$ (certificates). So $V_{-1}(4/3,w)\le V^0<0$.
+
+\emph{(E1), both $\sigma$.} Here $w=x$ and $1\le y\le j/2$. With $y=1+u$, $j=2y+2v$, $m=4j+t$, both $-V_{\pm1}(4/3,x)>0$ and (i) for $k_{\pm1}=\kappa\mp y$ have certificates.
+
+\emph{(E3), $\sigma=+1$.} Here $w=x$, $z=4j-y\in[1,2j-3]$ and $x=4m+3-2j+z$. The terms $\theta/k$, $(k+\theta)/k$ and $F_{+1}(s)$ increase with $\delta$, so we may replace $\delta$ by its upper bound $z(2j-1)/x$. With $z=(2j-3)r/(1+r)$, $r\ge0$, and $j=4+J$, the resulting $-V_{+1}$ has a certificate in $(J,t,r)$, and so has its value at $z=2j-3$. For (i): $k_{+1}\ge\kappa-(2j-3)(2j-1)/(4m+3-2j)$, and (i) holds for this value of $k$ (certificate; (i) improves with $k$); in particular $k_{+1}>17/7$.
+
+\emph{(E2), $\sigma=+1$.} Here $y=2j$, $y_P\ge j$ and $\delta\le\delta_{\max}=2j(2j-1)/(4m+2-2j)$. As $F_{+1}(s)=(\kappa-\theta+\delta^2/(2j))(1+s)^2+2\delta(s^2-1)>0$, we may use $w_0=4m+2-2j$. In the penalty, $t=(7/3)(j+\delta/2)/(2j)\ge7/6$, so $|\beta|=t-1$, the bracket $(M-j)(t-1)-(1+t)$ is positive (certificate), and $y_P/(y_P+1)\ge j/(j+1)$; so $\mathrm{pen}_{+1}(4/3)\ge2\frac{j}{j+1}\bigl[(M-j)(t-1)-(1+t)\bigr]^2/((m+2)M)$. With $\delta=\delta_{\max}r/(1+r)$, $r\ge0$, and $j=5+J$, this lower bound minus $V_{+1}(4/3,w_0)$ has a certificate in $(J,t,r)$, and so has its value at $\delta=\delta_{\max}$. Condition (i) holds for $k=\kappa-\delta_{\max}$ (certificate).
+
+So in every case Lemma~\ref{l:famtest} gives a contradiction.
+\end{proof}
+
+As a control, \texttt{thm17\_general.py} also enumerates, for even $4\le j\le20$ and $m\in\{4j-1,4j,4j+1\}$, every configuration $(y,y_P,y_Q,w)$ allowed by Lemma~\ref{l:famB}, and checks the test of Lemma~\ref{l:famtest} with exact $\delta$, $w$ and penalty, every $c_*$ and $s$ from a grid: all are excluded, also at $m=4j-1$. For odd $j$, the bound $3j$ of Proposition~\ref{p:famall}(a) is below the values $m_X(j)$ of Proposition~\ref{p:famglobal}; the gain comes from Lemma~\ref{l:famA}, which fixes $y$ and $w$, not from the test itself. For even $j$, $4j$ agrees with or is one above the values of Proposition~\ref{p:famglobal}.
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{t:family}}{1.7}(b) and (c)}\label{s:famsharp}
 
 The row types first. By exact enumeration (\texttt{thm17\_types.py} for $j\le12$, and the separately written \texttt{thm17\_mtype.py} for $3\le j\le14$), only $X$ and $Y$ occur for every $m\ge m_{\rm type}(j)$, where
 \[
@@ -1140,30 +1431,43 @@ j&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
 m_{\rm type}(j)&15&15&16&19&19&24&24&24&25&27&29&31
 \end{array}
 \]
-(for $m\ge\max\{5j-1,19\}$ by Lemma~\ref{l:famtypes}, and below by the enumeration, which finds for instance the row $(30,3^{20},2^{15},1)$ for $j=14$, $m=30$). For the case that all rows have type $Y$ we use Lemma~\ref{l:famrange}, including its part~(d).
-
-\begin{proposition}\label{p:famsharp}
-Let $3\le j\le14$ and $m\ge\max\{m_{\rm type}(j),m_X(j)\}$. There is no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} with $v=4m+3+2j$, $K=3m+3+2j$ and $\lambda=2m+2+2j$, except possibly for $j$ even, $m$ odd and $\mu=(m+1+j)/2<\mu_0(j/2)$, with $\mu_0(2),\dots,\mu_0(7)=14,18,22,26,31,36$; that is, for $(j,m)=(4,17)$, $(4,19)$, $(4,21)$, $(6,25)$, $(6,27)$, $(8,33)$, $(12,47)$, $(14,55)$. For these there is none with a row of type $X$.
-\end{proposition}
-\begin{proof}
-All rows and columns have type $X$ or $Y$, and $x=0$ by Proposition~\ref{p:famglobal}. If $j$ is odd, or $j$ and $m$ are even, this is impossible (beginning of Section~\ref{s:famY}). If $j$ is even and $m$ odd, Lemmas~\ref{l:famspec} and~\ref{l:famrange} exclude $\mu\ge\mu_0(j/2)$.
-\end{proof}
-
-\emph{Proof of Theorem~\ref{t:family}(b).} For $k=5$, part~(b) is part~(a) and the remark after Theorem~\ref{t:family}. Let $7\le k\le27$, $j=(k+1)/2$, and $m\ge m_k$ with $p$ prime. If $m\ge5j-1$, part~(a) applies. Otherwise $m\ge\max\{m_{\rm type}(j),m_X(j)\}$ and $(j,m)$ is not among the exceptions of Proposition~\ref{p:famsharp}, because for the $m$ with $m_k\le m<\max\{m_{\rm type}(j),m_X(j)\}$ and for the exceptions with $m\ge m_k$ the number $p=m^2+3m+3+2j$ is composite:
+(for $m\ge\max\{5j-1,19\}$ by Lemma~\ref{l:famtypes}, and below by the enumeration, which finds for instance the row $(30,3^{20},2^{15},1)$ for $j=14$, $m=30$). For $j\ge15$, Lemma~\ref{l:famtypes2} gives $m_{\rm type}(j)\le2j+4$. For rows of type $X$ let
 \[
-\begin{array}{ll}
-k=7:& p=351,429,515\ (m=17,19,21);\\
-k=11:& p=715,825\ (m=25,27);\\
-k=13:& p=567,615\ (m=22,23);\\
-k=15:& p=1073,1207\ (m=31,33);\\
-k=17:& p=669,721,775,831,889\ (m=24,\dots,28);\\
-k=19:& p=1503,1581,1661\ (m=37,38,39);\\
-k=25:& p=1749\ (m=40).
+\begin{array}{c|cccccccccccc}
+j&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
+m_X(j)&9&16&15&24&21&32&27&40&33&47&39&55
 \end{array}
 \]
-(For $k=9,21$ there is nothing to skip; for $k=23,27$ the exceptions $m=47,55$ lie below $m_k$, and there $p=2377,3221$ is prime.) By Proposition~\ref{p:famsharp} and Lemmas~\ref{l:fixed} and~\ref{l:orbit}, the collineation does not exist. \texttt{thm17\_table.py} recomputes $m_k$ from $m_{\rm type}$, $m_X$ and $\mu_0$, and lists these $m$. \qed
+that is, $m_X(j)=3j$ for odd $j$ (Proposition~\ref{p:famall}(a)) and the value of Proposition~\ref{p:famglobal} for even $j$. For the case that all rows have type $Y$ we use Proposition~\ref{p:famYsharp}.
 
-For $m<m_k$ with $p$ prime the question is open; for instance $m=12,15$ for $k=7$, $m=21$ for $k=13$, and $m=47$ for $k=23$, where only the case ``all rows of type $Y$'' is open.
+\begin{proposition}\label{p:famsharp}
+Let $3\le j\le14$ and $m\ge\max\{m_{\rm type}(j),m_X(j)\}$. There is no $v\times v$ matrix $A$ as in Lemma~\ref{l:orbit} with $v=4m+3+2j$, $K=3m+3+2j$ and $\lambda=2m+2+2j$, except possibly for $j=4$ and $m\in\{17,19\}$; for these there is none with a row of type $X$.
+\end{proposition}
+\begin{proof}
+All rows and columns have type $X$ or $Y$, and $x=0$ by Proposition~\ref{p:famall}(a) for odd $j$ and by Proposition~\ref{p:famglobal} for even $j$. If $j$ is odd, or $j$ and $m$ are even, this is impossible (beginning of Section~\ref{s:famY}). If $j$ is even and $m$ odd, Proposition~\ref{p:famYsharp} excludes $\mu=(m+1+j)/2\ge\mu_0(j/2)$, with $\mu_0(2),\dots,\mu_0(7)=13,16,21,26,30,34$. With $m\ge m_X(j)$ and $m$ odd, $\mu<\mu_0(j/2)$ happens only for $j=4$ and $m=17,19$ ($\mu=11,12$).
+\end{proof}
+
+\emph{Proof of Theorem~\ref{t:family}(b).} For $k=5$, part~(b) is part~(a) and the remark after Theorem~\ref{t:family}. Let $7\le k\le27$, $j=(k+1)/2$, and $m\ge m_k$ with $p$ prime. Then $m\ge\max\{m_{\rm type}(j),m_X(j)\}$ and $(j,m)$ is not among the exceptions of Proposition~\ref{p:famsharp}, because for the $m$ with $m_k\le m<\max\{m_{\rm type}(j),m_X(j)\}$ and for the exceptions the number $p=m^2+3m+3+2j$ is composite:
+\[
+\begin{array}{ll}
+k=7:& p=351,429\ (m=17,19);\\
+k=13:& p=225,255,287,321,357,395,435,477\ (m=13,\dots,20);\\
+k=15:& p=1073\ (m=31);\\
+k=17:& p=669,721,775\ (m=24,25,26);\\
+k=19:& p=1503,1581,1661\ (m=37,38,39);\\
+k=21:& p=1015,1079,1145\ (m=30,31,32);\\
+k=25:& p=1509,1587\ (m=37,38).
+\end{array}
+\]
+(For $k=9,11,23,27$ we have $m_k=\max\{m_{\rm type}(j),m_X(j)\}$, and there is nothing to skip.) By Proposition~\ref{p:famsharp} and Lemmas~\ref{l:fixed} and~\ref{l:orbit}, the collineation does not exist. \texttt{thm17\_table.py} recomputes $m_k$ from $m_{\rm type}$, $m_X$ and $\mu_0$, and lists these $m$. \qed
+
+\emph{Proof of Theorem~\ref{t:family}(c).} We show that the orbit matrix does not exist; the primality of $p$ is used only through Lemma~\ref{l:orbit}. Let $j=(k+1)/2$.
+
+Let $k\equiv1\pmod4$, $k\ge13$, so $j\ge7$ is odd, and $m\ge3j=3(k+1)/2$. The row types are $X$ and $Y$: for $j\le13$ because $m_{\rm type}(j)\le3j$ (the values $19,24,25,29$ for $j=7,9,11,13$), and for $j\ge15$ by Lemma~\ref{l:famtypes2}, as $\max\{2j+4,34\}\le3j$. By Proposition~\ref{p:famall}(a), $x=0$, which is impossible for odd $j$ (beginning of Section~\ref{s:famY}).
+
+Let $k\equiv3\pmod4$, $k\ge19$, so $j\ge10$ is even, and $m\ge\max\{4j+1,81j/20-4\}$; note $4j+1=2k+3$ and $81j/20-4=81(k+1)/40-4$. The row types are $X$ and $Y$, as $m_{\rm type}(j)\le4j$ for $j=10,12,14$ and $2j+4\le4j$. By Proposition~\ref{p:famall}(b), $x=0$, which is impossible for even $m$. For odd $m$ let $h=j/2\ge5$ and $\mu=(m+1+j)/2$. For $h=5,6,7$, $m\ge4j+1$ gives $\mu\ge5h+1\ge\mu_0(h)$ (Proposition~\ref{p:famYsharp}). For $h\ge8$, $m\ge4j+1$ and $m\ge81j/20-4$ mean $\mu\ge5h+1$ and $\mu\ge(101h-30)/20$, and Lemmas~\ref{l:famspec} and~\ref{l:famrange}(e) give a contradiction. \qed
+
+For $m<m_k$ with $p$ prime the question is open. The largest such $m$ are $11$, $15$, $15$, $23$, $12$, $30$, $23$, $36$, $29$, $46$, $36$, $54$ for $k=5,7,\dots,27$ (\texttt{thm17\_table.py}). Version~6 listed $m=21$ for $k=13$ and $m=47$ for $k=23$ as open; they are settled now ($p=521$ and $2377$).
 
 \section{Computer confirmation for \texorpdfstring{$m=3$}{m=3}}\label{s:search}
 
@@ -1254,7 +1558,9 @@ The proofs of Theorems~\ref{t:main}, \ref{t:band}, \ref{t:three} and~\ref{t:fami
 \item Theorem~\ref{t:family}, at least one row of type $X$ (Lemmas~\ref{l:twins}--\ref{l:famX}): \texttt{thm17\_xrows.py} verifies the identity behind the final inequality of Lemma~\ref{l:famX} with sympy and its positivity for $2\le j\le300$; enumerates, without the step $2\tau\le\sigma(|C|+|D|)/2$, all class sizes and values $s_C$ that satisfy Lemma~\ref{l:famsizes} and the count $E=jx-My+e$: such data exist only for $m\le6$ (for $j=1,3,5,7$, and for $j=2,4$ with $e\ge0$); tests Lemmas~\ref{l:twins} and~\ref{l:famclasses} in an exact CP-SAT model of three $X$ rows (Remark~\ref{r:family}); checks the identity $\sum_wG(u,w)=4m+2+2s(u)$ on $(m+2)I+T$ with $T$ the Paley tournament on $\mathbb F_{11}$ ($j=0$, every class unpaired of size $2j+1-y=1$); and lists the cases of Table~\ref{tab:family} with the Bruck--Ryser test for $n$ and $m$.
 \item Theorem~\ref{t:family}, all rows of type $Y$ (Section~\ref{s:famY}): \texttt{thm17\_allY.py} checks, for the two circulants of Remarks~\ref{r:allY} and~\ref{r:family} ($(j,m)=(2,3)$ and $(8,3)$), all identities of Lemmas~\ref{l:famallY} and~\ref{l:famlocal}(a), (c)--(e), (C$_h$) and the spectral bounds at every vertex (positive controls; the conclusions that need $\mu>5h$ fail there); the clique-lemma formulas with sympy and against numerical eigenvalues; and the conditions of Lemma~\ref{l:famspec} in exact rational arithmetic in the three ranges of Lemma~\ref{l:famrange} (for $h\ge4$: $4\le h\le200$, $6h\le\mu\le6h+300$). For each $h\le15$ it also computes the least $\mu_0$ from which on the conditions hold with the least possible $z_0$: $\mu_0=9,14,18$ for $h=1,2,3$, which are the bounds used, and $\mu_0<6h$ for $4\le h\le15$.
 \item Theorem~\ref{t:family}(b), global argument for rows of type $X$ (Section~\ref{s:famglobal}): \texttt{thm17\_global.py} carries out, in exact rational arithmetic, the test of Lemma~\ref{l:famy0} for $2\le j\le40$ and $3j\le m\le5j-1$ (it holds for all of them and fails at $m=3j-1$), and the test of Lemma~\ref{l:famy1} for all admissible pairs, $3\le j\le15$ and $3j\le m\le5j-1$, with $s\in\{i/20:1\le i\le80\}$; it prints the least $m_X(j)$ of Proposition~\ref{p:famglobal} and, as a control of the method, the pairs for which the test fails at $m_X(j)-1$. Positive control: the weighted path of Remark~\ref{r:famglobal} gives a positive semidefinite $\Psi+\eta J$ at $m=3j-5/2$. \texttt{thm17\_lemL.py} is an exact CP-SAT model of the rows of two partners $u$, $w$ and a $Y$ index $r$ (only the row types and the three inner-product equations): $r$ linked to neither or to both has solutions for $m\le3j-3$ and none for $3j-2\le m\le3j+1$ ($j=3,4,5$), and without a condition on the links there are solutions for every $m$ (positive control).
-\item Theorem~\ref{t:family}(b), row types and bounds (Section~\ref{s:famsharp}): \texttt{thm17\_mtype.py}, written separately from \texttt{thm17\_types.py}, enumerates the row types for $3\le j\le14$ downward from $m=5j-1$ and finds $m_{\rm type}(j)$ (for $j\le12$ the values of \texttt{thm17\_types.py}), printing the extra row type found just below. \texttt{thm17\_table.py} recomputes $\mu_0(h)$ for $h\le7$ (Lemma~\ref{l:famrange}(d)) with $\bar\varepsilon$ and checks that the conditions fail at $\mu_0(h)-1$; recomputes $m_X(j)$ with \texttt{thm17\_global.py}; derives the bounds $m_k$ of Theorem~\ref{t:family}(b) and the composite $p$ used in its proof; and lists the first cases of Table~\ref{tab:family} with the Bruck--Ryser test for $n$ and $m$.
+\item Theorem~\ref{t:family}(b), row types and bounds (Section~\ref{s:famsharp}): \texttt{thm17\_mtype.py}, written separately from \texttt{thm17\_types.py}, enumerates the row types for $3\le j\le14$ downward from $m=5j-1$ and finds $m_{\rm type}(j)$ (for $j\le12$ the values of \texttt{thm17\_types.py}), printing the extra row type found just below. \texttt{thm17\_table.py} takes $\mu_0(h)$ for $h\le7$ from \texttt{thm17\_allY\_sharp.py} and the even values of $m_X(j)$ from \texttt{thm17\_global.py}; derives the bounds $m_k$ of Theorem~\ref{t:family}(b), the composite $p$ used in its proof and the largest open $m$ with $p$ prime; checks for $k\le201$ that the bound of Theorem~\ref{t:family}(c) is at least the least $m_0$ from which on all parts apply; and lists the first cases of Table~\ref{tab:family} with the Bruck--Ryser test for $n$ and $m$.
+\item Theorem~\ref{t:family}(b), (c), all rows of type $Y$ (Section~\ref{s:famYsharp}): \texttt{thm17\_allY\_sharp.py} computes $\mu_0(h)$ of Proposition~\ref{p:famYsharp} for $2\le h\le20$ in exact rational arithmetic (conditions (H0)--(H2), with the eigenvalue tests of Lemma~\ref{l:bip} by principal minors), and prints why $\mu_0(h)-1$ fails. Controls: the closed form $\chi_t(s)>0$ against the exact minor test for $K_s$ plus one vertex ($2754$ cases, no mismatch); Lemma~\ref{l:alpha} on all $126\,934$ labelled triangle-free graphs without induced $2P_3$ on at most $7$ vertices (no violation, $44\,545$ with equality), on the Petersen graph and on the Clebsch graph (equality); and the identities behind (C2$_h$) and (C2$_h$) itself at every vertex of the three known all-$Y$ examples of Remark~\ref{r:famYsharp}, where every $G_i$ has a triangle (so no contradiction is claimed there). It runs in about a minute.
+\item Theorem~\ref{t:family}(c), inequalities for all $j$ (Section~\ref{s:famall} and Lemma~\ref{l:famrange}(e)): \texttt{thm17\_general.py} computes with sympy, in exact rational arithmetic, the certificates of Lemmas~\ref{l:famtypes2} and~\ref{l:famy0all} and of the proof of Proposition~\ref{p:famall}, and checks that each numerator and denominator has coefficients of one sign and a non-zero constant term; the certificates for $\sigma=+1$, odd $j$, starting at $j=3,5,\dots,15$ are printed as expected failures. It carries out the exact finite tests of Proposition~\ref{p:famall}(a) for odd $j\le41$ and the control enumeration for even $j\le20$, the exact test of Lemma~\ref{l:famy0} for $j\le40$, and the checks of Lemma~\ref{l:famrange}(e), including the bracket for $\gamma=\cos(2\pi/7)$ and the range $8\le h\le20\,000$. It runs in under a minute.
 \end{itemize}
 
 \section{Formalisation in Lean for \texorpdfstring{$m=3$}{m=3}}\label{s:lean}
@@ -1264,7 +1570,7 @@ The folder \texttt{lean/} contains a Lean~4 / Mathlib formalisation of the case 
 \item the fixed structure and the orbit matrix with $AA^{\mathsf T}=A^{\mathsf T}A=26I+10J$ and row and column sums $14$ (Lemma~\ref{l:orbit} for $m=3$), from the axioms of a projective plane;
 \item the proof of Section~\ref{s:proof} for $m=3$: the row types $X$, $Y$, $Z$ (Lemma~\ref{l:types}), at most one $Y$ row (by the parity argument for odd $m$ after Lemma~\ref{l:Y}), no $Z$ row, the complement property, and the final count. Two steps are organised differently: $Z$ rows are excluded by counting instead of the Fano plane (if $R$ is the set of $Z$ rows with their $1$ in a given column, then $|R|\ge6$, while each column satisfies $3\cdot\#\{2\text{s of }R\}+\#\{3\text{s of }R\}\le3$, so $9|R|\le51$); and the complement property already puts the entry $2$ of every $X$ row into the $Y$ column, so the injection of the last step is not needed.
 \end{itemize}
-A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13}) replaces the hand proof by the correctness of a search with the same pruning as Implementation~1 (including a direct proof that a doubly lexical ordering exists), and checks the run of the search by \texttt{native\_decide}, which trusts the Lean compiler; the search reproduces the node counts of Implementation~1 at every level. The reduction to $13$ fixed points (Cigi\'c~\cite{Cig}, see Section~\ref{s:cor}) is not formalised. For Theorem~\ref{t:band}, the row statement (Lemma~\ref{l:band}: no vector satisfies the row conditions in the band) is formalised for all $m$ and $n$ as \texttt{Band.no\_row} in \texttt{Plane26/Band.lean}, again with only the three standard axioms; its proof replaces the convexity step by an integer inequality. The passage from a collineation to the orbit matrix is formalised for every $m$ in \texttt{Plane26/BandPlane.lean} (Lemma~\ref{l:orbit} as \texttt{orbit\_matrix}, assuming $(m+1)^2\le n$, which Theorem~\ref{t:band} provides; Lemma~\ref{l:fixed} for points), so Theorem~\ref{t:band} is formalised in full as \texttt{Plane26.BandPlane.no\_collineation}, again with only the three standard axioms. Theorem~\ref{t:main} for every $m\ge3$, including Lemma~\ref{l:Z6}, is formalised as \texttt{Plane26.Family.no\_collineation} in \texttt{Plane26/Family.lean} (standard axioms only); there the convexity argument and the computer enumeration of row types are replaced by an inequality in the two largest entries of a row, and the case $m=3$ is reduced to the hand proof above. Theorem~\ref{t:three} is formalised for every $m\ge12$ as \texttt{Plane26.Three.no\_collineation} (\texttt{Plane26/Three.lean} and \texttt{Plane26/ThreeAllY.lean}, standard axioms only); the interlacing and eigenvalue steps of the all-$Y$ case are replaced by one quadratic-form inequality and explicit test vectors. Theorem~\ref{t:family}(a), the bound $m\ge\max\{15,(5k+3)/2\}$ of version~5, is formalised as \texttt{Plane26.Family7.no\_collineation} (\texttt{Plane26/Family7.lean} and \texttt{Plane26/Family7AllY.lean}, standard axioms only); the computer enumeration in Lemma~\ref{l:famtypes} for $j=3$ is replaced by a case analysis, and an induced $7$-cycle is excluded by an explicit test vector. Part~(b) of Theorem~\ref{t:family} (version~6, Sections~\ref{s:famglobal} and~\ref{s:famsharp}) is not formalised.
+A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13}) replaces the hand proof by the correctness of a search with the same pruning as Implementation~1 (including a direct proof that a doubly lexical ordering exists), and checks the run of the search by \texttt{native\_decide}, which trusts the Lean compiler; the search reproduces the node counts of Implementation~1 at every level. The reduction to $13$ fixed points (Cigi\'c~\cite{Cig}, see Section~\ref{s:cor}) is not formalised. For Theorem~\ref{t:band}, the row statement (Lemma~\ref{l:band}: no vector satisfies the row conditions in the band) is formalised for all $m$ and $n$ as \texttt{Band.no\_row} in \texttt{Plane26/Band.lean}, again with only the three standard axioms; its proof replaces the convexity step by an integer inequality. The passage from a collineation to the orbit matrix is formalised for every $m$ in \texttt{Plane26/BandPlane.lean} (Lemma~\ref{l:orbit} as \texttt{orbit\_matrix}, assuming $(m+1)^2\le n$, which Theorem~\ref{t:band} provides; Lemma~\ref{l:fixed} for points), so Theorem~\ref{t:band} is formalised in full as \texttt{Plane26.BandPlane.no\_collineation}, again with only the three standard axioms. Theorem~\ref{t:main} for every $m\ge3$, including Lemma~\ref{l:Z6}, is formalised as \texttt{Plane26.Family.no\_collineation} in \texttt{Plane26/Family.lean} (standard axioms only); there the convexity argument and the computer enumeration of row types are replaced by an inequality in the two largest entries of a row, and the case $m=3$ is reduced to the hand proof above. Theorem~\ref{t:three} is formalised for every $m\ge12$ as \texttt{Plane26.Three.no\_collineation} (\texttt{Plane26/Three.lean} and \texttt{Plane26/ThreeAllY.lean}, standard axioms only); the interlacing and eigenvalue steps of the all-$Y$ case are replaced by one quadratic-form inequality and explicit test vectors. Theorem~\ref{t:family}(a), the bound $m\ge\max\{15,(5k+3)/2\}$ of version~5, is formalised as \texttt{Plane26.Family7.no\_collineation} (\texttt{Plane26/Family7.lean} and \texttt{Plane26/Family7AllY.lean}, standard axioms only); the computer enumeration in Lemma~\ref{l:famtypes} for $j=3$ is replaced by a case analysis, and an induced $7$-cycle is excluded by an explicit test vector. Parts~(b) and~(c) of Theorem~\ref{t:family} (versions~6 and~7, Sections~\ref{s:famglobal}--\ref{s:famsharp}) are not formalised.
 
 \section{Proofs of the corollaries}\label{s:cor}
 
@@ -1274,7 +1580,7 @@ A second, older version (\texttt{Plane26.no\_collineation\_order23\_fixing\_13})
 
 \section*{Files}
 {\raggedright
-\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/typelib.py}, \texttt{code/check\_thm.py}, \texttt{code/types\_line.py}, \texttt{code/typefree\_map.py}, \texttt{code/vtypes2.py}, \texttt{code/controls2.py} (checks of Section~\ref{s:checks}), \texttt{code/thm16\_types.py}, \texttt{code/thm16\_local.py}, \texttt{code/thm16\_count.py}, \texttt{code/thm16\_digraphs.c}, \texttt{code/thm16\_allY.py} (checks for Theorem~\ref{t:three}), \texttt{code/thm17\_types.py}, \texttt{code/thm17\_xrows.py}, \texttt{code/thm17\_allY.py}, \texttt{code/thm17\_global.py}, \texttt{code/thm17\_lemL.py}, \texttt{code/thm17\_mtype.py}, \texttt{code/thm17\_table.py} (checks for Theorem~\ref{t:family}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).\par}
+\texttt{code/rowtypes.py} (row types in Lemma~\ref{l:types}), \texttt{code/typelib.py}, \texttt{code/check\_thm.py}, \texttt{code/types\_line.py}, \texttt{code/typefree\_map.py}, \texttt{code/vtypes2.py}, \texttt{code/controls2.py} (checks of Section~\ref{s:checks}), \texttt{code/thm16\_types.py}, \texttt{code/thm16\_local.py}, \texttt{code/thm16\_count.py}, \texttt{code/thm16\_digraphs.c}, \texttt{code/thm16\_allY.py} (checks for Theorem~\ref{t:three}), \texttt{code/thm17\_types.py}, \texttt{code/thm17\_xrows.py}, \texttt{code/thm17\_allY.py}, \texttt{code/thm17\_global.py}, \texttt{code/thm17\_lemL.py}, \texttt{code/thm17\_mtype.py}, \texttt{code/thm17\_allY\_sharp.py}, \texttt{code/thm17\_general.py}, \texttt{code/thm17\_table.py} (checks for Theorem~\ref{t:family}), \texttt{code/enumA.c} (Implementation~1), \texttt{code/isoA.py} (Implementation~2), \texttt{code/stages.py} (stage-by-stage comparison), \texttt{code/posctl.py} and \texttt{code/canon7.py} (positive controls), \texttt{code/run.sh} (all runs), \texttt{code/expected/} (the output of the runs reported here), \texttt{lean/} (the formalisation for $m=3$; main file \texttt{Plane26/HandProof.lean}).\par}
 
 \begin{thebibliography}{9}
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
