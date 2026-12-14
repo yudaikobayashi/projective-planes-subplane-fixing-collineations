@@ -9,3 +9,5 @@ import Plane26.BandPlane
 import Plane26.Family
 import Plane26.Three
 import Plane26.ThreeAllY
+import Plane26.Family7
+import Plane26.Family7AllY
