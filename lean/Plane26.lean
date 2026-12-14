@@ -4,3 +4,4 @@ import Plane26.Basic
 import Plane26.Derivation
 import Plane26.Main
 import Plane26.HandProof
+import Plane26.Band
