@@ -85,6 +85,43 @@ the computer search:
 
 A kernel-only `decide` is out of reach (about 1.7·10⁷ candidate tests).
 
+## Theorem 1.7(c) for k ≡ 1 (mod 4)
+
+`Plane26/Family7Odd.lean` formalises Theorem 1.7(c) of the paper in the case `k ≡ 1 (mod 4)`:
+
+```lean
+theorem Plane26.Family7.no_collineation_c1 {P L : Type*} [Fintype P] [Fintype L] {n : ℕ}
+    (pl : ProjectivePlane P L n) (σ : Collineation pl) (k m p : ℕ) [Fact p.Prime]
+    (hk : k % 4 = 1) (hk13 : 13 ≤ k) (hmk : 3 * (k + 1) ≤ 2 * m) (hn : n = (m + 2) ^ 2 + k)
+    (hp : p = n - m) (hσ : σ.toP ^ p = 1) (hσ1 : σ.toP ≠ 1)
+    (S : Finset P) (T : Finset L) (hS : BandPlane.IsSubplane pl S T m)
+    (hfix : ∀ x ∈ S, σ.toP x = x) : False
+```
+
+```
+#print axioms Plane26.Family7.no_collineation_c1
+  [propext, Classical.choice, Quot.sound]
+```
+
+The orbit matrix part is `Plane26.Family7Odd.no_matrix` (`k = 2j - 1`, odd `j ≥ 7`, `m ≥ 3j`).
+
+| Paper | Lean |
+|---|---|
+| Lemma `l:famtypes2` (row types for `m ≥ 3(k+1)/2`) | `Family7Odd.types`, `arith17`, `arith_poly` |
+| Lemmas `l:famtri`, `l:famtwo`(b) (classes, no partner triangle) | `Family7Odd.NF.tri_ineq`, `no_tri`, `hyp` |
+| Lemma `l:famgram` (Gram identity; `r(u)` is the class size minus the number of partners) | `Family7Odd.NF.gram`, `quad_nonneg`, `ClassTest.Hyp.rs_eq` |
+| Lemmas `l:famy0`, `l:famy1`, `l:famtest` (test vector, bound `V`) | `ClassTest.Hyp.quad_zeta`, `ClassTest.famtest_bound`, `ClassTest.Hyp.test_le` |
+| Lemma `l:famrel`(b) (no arrow between `Y` indices, odd `j`) | `Family7Odd.NF.YY_zero` |
+| Lemma `l:famlink` (links to `Y` indices) | `Family7Odd.NF.sX_link`, `link_all`, `link_xor`, `card_link` |
+| Lemma `l:famA` (`y(m+1) = j(2j+1)`) | `Family7Odd.NF.famA` |
+| Lemma `l:famy0all`, Proposition `p:famall`(a) (the test for all `j`; penalty for `σ = +1`) | `Family7Odd.NF.no_X`, `penalty`, `Cert17.passA`, `passB`, `passC` |
+| Section `s:famY` for odd `j` (all rows `Y`) | `Family7Odd.no_allY` |
+
+The sympy certificates of the paper are replaced by polynomial identities in `J, t ≥ 0`
+(`j = j0 + J`, `m = 3j + t`) with positive coefficients, proved by `ring` and `positivity`
+(`Plane26/Cert17.lean`); for `σ = +1` and `j = 7, …, 15` the finitely many `(m, y)` are checked in
+exact arithmetic by `norm_num`. Part (b) and the case `k ≡ 3 (mod 4)` of part (c) are not formalised.
+
 ## Files
 
 | File | Content |
@@ -95,6 +132,10 @@ A kernel-only `decide` is out of reach (about 1.7·10⁷ candidate tests).
 | `Plane26/SearchSpec.lean` | `IsSol`, doubly lexical normal form, correctness of the search |
 | `Plane26/Search.lean` | the search (plain Lean, no Mathlib) |
 | `Plane26/Main.lean` | `native_decide` step and the search version of the main theorem |
+| `Plane26/ClassTest.lean` | the class matrix `Φ`, the test vector and the bound of Lemma `l:famtest` (abstract) |
+| `Plane26/Cert17.lean` | polynomial certificates for Theorem 1.7(c), `k ≡ 1 (mod 4)` |
+| `Plane26/Cert17Pass.lean` | the inequalities of Proposition `p:famall`(a) for natural `j`, `m`, `y` |
+| `Plane26/Family7Odd.lean` | Theorem 1.7(c) for `k ≡ 1 (mod 4)` (`Family7.no_collineation_c1`) |
 | `tools/` | C models of the search used to choose the pruning (`filt2.c`) and to compare node counts with `../code/enumA.c` |
 
 ## Build

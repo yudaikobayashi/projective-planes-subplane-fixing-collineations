@@ -11,3 +11,7 @@ import Plane26.Three
 import Plane26.ThreeAllY
 import Plane26.Family7
 import Plane26.Family7AllY
+import Plane26.ClassTest
+import Plane26.Cert17
+import Plane26.Cert17Pass
+import Plane26.Family7Odd
