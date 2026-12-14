@@ -1,0 +1,23 @@
+== (A) y = 0: star test (Lemma 6.17), j = 2..40
+   closes for every 3j <= m <= 5j-1: True []
+   fails at m = 3j-1 for j = all 2..40
+== (B) y >= 1 (Lemma 6.20) together with (A): least m_X with x = 0 for all m_X <= m <= 5j-1
+   j= 3 (k= 5): m_X = 10 (3j = 9, 5j-1 = 14); control m = 9: fails for [(1, 0, 'star P c*=c*>=kp'), (2, 0, 'star P c*=c*>=kp')]
+   j= 4 (k= 7): m_X = 16 (3j = 12, 5j-1 = 19); control m = 15: fails for [(4, 4, 'star P c*=c*>=kp'), (5, 3, 'star P c*=c*>=kp'), (5, 4, 'star P c*=c*>=kp'), (6, 3, 'star Q c*=c*>=kp')]
+   j= 5 (k= 9): m_X = 18 (3j = 15, 5j-1 = 24); control m = 17: fails for [(3, 0, 'star P c*=c*>=kp')]
+   j= 6 (k=11): m_X = 24 (3j = 18, 5j-1 = 29); control m = 23: fails for [(6, 6, 'star P c*=c*>=kp'), (7, 6, 'star P c*=c*>=kp'), (8, 4, 'star Q c*=c*>=kp'), (8, 5, 'star Q c*=c*>=kp')]
+   j= 7 (k=13): m_X = 24 (3j = 21, 5j-1 = 34); control m = 23: fails for [(4, 0, 'star P c*=c*>=kp')]
+   j= 8 (k=15): m_X = 32 (3j = 24, 5j-1 = 39); control m = 31: fails for [(9, 8, 'star Q c*=c*>=kp'), (10, 7, 'star Q c*=c*>=kp'), (11, 6, 'star Q c*=c*>=kp')]
+   j= 9 (k=17): m_X = 29 (3j = 27, 5j-1 = 44); control m = 28: fails for [(4, 0, 'star P c*=c*>=kp'), (5, 0, 'star P c*=c*>=kp'), (6, 0, 'star P c*=c*>=kp')]
+   j=10 (k=19): m_X = 40 (3j = 30, 5j-1 = 49); control m = 39: fails for [(11, 10, 'star Q c*=c*>=kp'), (13, 8, 'star Q c*=c*>=kp')]
+   j=11 (k=21): m_X = 35 (3j = 33, 5j-1 = 54); control m = 34: fails for [(5, 0, 'star P c*=c*>=kp'), (6, 0, 'star P c*=c*>=kp'), (7, 0, 'star P c*=c*>=kp')]
+   j=12 (k=23): m_X = 47 (3j = 36, 5j-1 = 59); control m = 46: fails for [(13, 11, 'star Q c*=c*>=kp'), (13, 12, 'star Q c*=c*>=kp'), (14, 10, 'star Q c*=c*>=kp'), (14, 11, 'star Q c*=c*>=kp')]
+   j=13 (k=25): m_X = 41 (3j = 39, 5j-1 = 64); control m = 40: fails for [(7, 0, 'star P c*=c*>=kp'), (8, 0, 'star P c*=c*>=kp')]
+   j=14 (k=27): m_X = 55 (3j = 42, 5j-1 = 69); control m = 54: fails for [(15, 13, 'star Q c*=c*>=kp'), (15, 14, 'star Q c*=c*>=kp'), (16, 12, 'star Q c*=c*>=kp'), (16, 13, 'star Q c*=c*>=kp')]
+   j=15 (k=29): m_X = 46 (3j = 45, 5j-1 = 74); control m = 45: fails for [(5, 0, 'star P c*=c*>=kp'), (6, 0, 'star P c*=c*>=kp'), (7, 0, 'star P c*=c*>=kp'), (8, 0, 'star P c*=c*>=kp')]
+   m_X for j = 3..15: [10, 16, 18, 24, 24, 32, 29, 40, 35, 47, 41, 55, 46]
+== (C) positive control: P3 with class sizes (2kappa, 3kappa, 2kappa), x = 7kappa
+   j=3: r = -kappa: True; m = 6.5: eigenvalues of Q [0.     1.0588 2.4762], PSD: True
+   j=5: r = -kappa: True; m = 12.5: eigenvalues of Q [0.     1.0345 2.4565], PSD: True
+   j=8: r = -kappa: True; m = 21.5: eigenvalues of Q [-0.      1.0213  2.4458], PSD: True
+   j=12: r = -kappa: True; m = 33.5: eigenvalues of Q [-0.      1.0141  2.44  ], PSD: True

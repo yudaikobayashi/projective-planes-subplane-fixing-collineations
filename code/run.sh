@@ -46,6 +46,11 @@ python thm16_allY.py > out/thm16_allY.txt                         # all rows of 
 python thm17_types.py > out/thm17_types.txt                        # row types (Lemma 6.2), seconds
 python thm17_xrows.py > out/thm17_xrows.txt                        # rows of type X (Lemmas 6.4-6.7), cases; under a minute; sympy, ortools
 python thm17_allY.py > out/thm17_allY.txt                          # all rows of type Y (Section 6.3), seconds; numpy, sympy
+# Theorem 1.7(b) (version 6, Sections 6.4 and 6.5).
+python thm17_global.py > out/thm17_global.txt                      # global argument for X rows (Lemmas 6.17, 6.20), about 2 min; numpy
+python thm17_lemL.py 3 4 5 > out/thm17_lemL.txt                    # Lemma 6.18(b) as a local CP-SAT model, under a minute; ortools
+python thm17_mtype.py 3 14 > out/thm17_mtype.txt                   # row types for j = 3..14 (second enumeration), seconds
+python thm17_table.py > out/thm17_table.txt                        # bounds m_k, mu0(h) for h <= 7, cases of Table 1; about 2 min
 
 # Implementation 1 (about 20 s): node counts per number of rows, 0 solutions.
 ./enumA 17 14 22 10 > out/enumA_17_14_22_10.txt

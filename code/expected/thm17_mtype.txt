@@ -1,0 +1,13 @@
+j= 3: largest m <= 5j-1 with another type: m=14 (6^8,3) (row conditions: True) -> m_type = 15
+j= 4: largest m <= 5j-1 with another type: m=14 (6^8,3,2) (row conditions: True) -> m_type = 15
+j= 5: largest m <= 5j-1 with another type: m=15 (6^9,4) (row conditions: True) -> m_type = 16
+j= 6: largest m <= 5j-1 with another type: m=18 (7^9,4,2) (row conditions: True) -> m_type = 19
+j= 7: largest m <= 5j-1 with another type: m=18 (7^9,4,2^2) (row conditions: True) -> m_type = 19
+j= 8: largest m <= 5j-1 with another type: m=23 (8^11) (row conditions: True) -> m_type = 24
+j= 9: largest m <= 5j-1 with another type: m=23 (8^11,2) (row conditions: True) -> m_type = 24
+j=10: largest m <= 5j-1 with another type: m=23 (8^11,2^2) (row conditions: True) -> m_type = 24
+j=11: largest m <= 5j-1 with another type: m=24 (8^12,1) (row conditions: True) -> m_type = 25
+j=12: largest m <= 5j-1 with another type: m=26 (26,3^17,2^14) (row conditions: True) -> m_type = 27
+j=13: largest m <= 5j-1 with another type: m=28 (28,3^19,2^13,1^2) (row conditions: True) -> m_type = 29
+j=14: largest m <= 5j-1 with another type: m=30 (30,3^20,2^15,1) (row conditions: True) -> m_type = 31
+m_type for j = 3..14: [15, 15, 16, 19, 19, 24, 24, 24, 25, 27, 29, 31]

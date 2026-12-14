@@ -1,0 +1,37 @@
+== all rows Y: mu0(h) (Lemma 6.12), and the conditions at mu0 - 1 (control)
+   h=1 (j=2): mu0 = 9 (odd m >= 15), z0 at mu0 = 11; conditions at mu0-1: False
+   h=2 (j=4): mu0 = 14 (odd m >= 23), z0 at mu0 = 14; conditions at mu0-1: False
+   h=3 (j=6): mu0 = 18 (odd m >= 29), z0 at mu0 = 19; conditions at mu0-1: False
+   h=4 (j=8): mu0 = 22 (odd m >= 35), z0 at mu0 = 24; conditions at mu0-1: False
+   h=5 (j=10): mu0 = 26 (odd m >= 41), z0 at mu0 = 29; conditions at mu0-1: False
+   h=6 (j=12): mu0 = 31 (odd m >= 49), z0 at mu0 = 31; conditions at mu0-1: False
+   h=7 (j=14): mu0 = 36 (odd m >= 57), z0 at mu0 = 33; conditions at mu0-1: False
+== m_X(j) from thm17_global.py
+   {3: 10, 4: 16, 5: 18, 6: 24, 7: 24, 8: 32, 9: 29, 10: 40, 11: 35, 12: 47, 13: 41, 14: 55}
+== Theorem 1.7(b): m_k
+   k= 5 (j= 3): m_k = 12  [m_type 15, m_X 10, all-Y odd m >= -]; not covered but p composite: [(12, 189), (13, 217), (14, 247)]; p prime and not covered, 3j <= m < m_k: [10, 11]
+   k= 7 (j= 4): m_k = 16  [m_type 15, m_X 16, all-Y odd m >= 23]; not covered but p composite: [(17, 351), (19, 429), (21, 515)]; p prime and not covered, 3j <= m < m_k: [12, 15]
+   k= 9 (j= 5): m_k = 18  [m_type 16, m_X 18, all-Y odd m >= -]; not covered but p composite: []; p prime and not covered, 3j <= m < m_k: [15, 16, 17]
+   k=11 (j= 6): m_k = 24  [m_type 19, m_X 24, all-Y odd m >= 29]; not covered but p composite: [(25, 715), (27, 825)]; p prime and not covered, 3j <= m < m_k: [19, 23]
+   k=13 (j= 7): m_k = 22  [m_type 19, m_X 24, all-Y odd m >= -]; not covered but p composite: [(22, 567), (23, 615)]; p prime and not covered, 3j <= m < m_k: [21]
+   k=15 (j= 8): m_k = 31  [m_type 24, m_X 32, all-Y odd m >= 35]; not covered but p composite: [(31, 1073), (33, 1207)]; p prime and not covered, 3j <= m < m_k: [25, 26, 27, 28, 29, 30]
+   k=17 (j= 9): m_k = 24  [m_type 24, m_X 29, all-Y odd m >= -]; not covered but p composite: [(24, 669), (25, 721), (26, 775), (27, 831), (28, 889)]; p prime and not covered, 3j <= m < m_k: []
+   k=19 (j=10): m_k = 37  [m_type 24, m_X 40, all-Y odd m >= 41]; not covered but p composite: [(37, 1503), (38, 1581), (39, 1661)]; p prime and not covered, 3j <= m < m_k: [30, 36]
+   k=21 (j=11): m_k = 35  [m_type 25, m_X 35, all-Y odd m >= -]; not covered but p composite: []; p prime and not covered, 3j <= m < m_k: [33, 34]
+   k=23 (j=12): m_k = 48  [m_type 27, m_X 47, all-Y odd m >= 49]; not covered but p composite: []; p prime and not covered, 3j <= m < m_k: [40, 41, 46, 47]
+   k=25 (j=13): m_k = 40  [m_type 29, m_X 41, all-Y odd m >= -]; not covered but p composite: [(40, 1749)]; p prime and not covered, 3j <= m < m_k: [39]
+   k=27 (j=14): m_k = 56  [m_type 31, m_X 55, all-Y odd m >= 57]; not covered but p composite: []; p prime and not covered, 3j <= m < m_k: [44, 47, 49, 53, 54, 55]
+   m_k: [12, 16, 18, 24, 22, 31, 24, 37, 35, 48, 40, 56]
+== Table 1: first cases (n, m, p), m >= m_k, p prime, neither order excluded by Bruck-Ryser
+   k= 5, m >= 12: (905,28,877) (4361,64,4297)[m pp] (8105,88,8017);  earlier m with p prime (BR excludes n or m): [16, 17, 23, 25]
+   k= 7, m >= 16: (407,18,389) (683,24,659)[n pp] (848,27,821)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k= 9, m >= 18: (450,19,431)[m pp] (685,24,661) (850,27,823)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k=11, m >= 24: (795,26,769) (911,28,883)[n pp] (1100,31,1069)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k=13, m >= 22: (8477,90,8387) (24977,156,24821)[n pp] (33137,180,32957);  earlier m with p prime (BR excludes n or m): [27, 42, 60, 72, 75]
+   k=15, m >= 31: (1311,34,1277) (1459,36,1423)[n pp] (1536,37,1499)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k=17, m >= 24: (1313,34,1279) (1781,40,1741) (2042,43,1999)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k=19, m >= 37: (2828,51,2777) (3863,60,3803)[n pp] (6908,81,6827)[m pp];  earlier m with p prime (BR excludes n or m): [42]
+   k=21, m >= 35: (1465,36,1429) (2521,48,2473)[n pp] (3385,56,3329);  earlier m with p prime (BR excludes n or m): []
+   k=23, m >= 48: (2727,50,2677) (2939,52,2887)[n pp] (3272,55,3217);  earlier m with p prime (BR excludes n or m): []
+   k=25, m >= 40: (2525,48,2477) (5954,75,5879) (6914,81,6833)[m pp];  earlier m with p prime (BR excludes n or m): []
+   k=27, m >= 56: (4516,65,4451) (4788,67,4721)[m pp] (5503,72,5431)[n pp];  earlier m with p prime (BR excludes n or m): []
