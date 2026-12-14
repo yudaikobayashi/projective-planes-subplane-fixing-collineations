@@ -7,3 +7,4 @@ import Plane26.HandProof
 import Plane26.Band
 import Plane26.BandPlane
 import Plane26.Family
+import Plane26.Three
